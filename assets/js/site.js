@@ -77,7 +77,7 @@
     const box = $('#mu-l');
     if (box) {
       box.innerHTML = !l.length
-        ? '<p class="mu-vacio">Tocá una opción del catálogo o del ambiente 3D y la guardás acá, para pedirla o verla en el showroom.</p>'
+        ? '<p class="mu-vacio">Tocá una opción del catálogo o del simulador y la guardás acá, para pedirla o verla en el showroom.</p>'
         : '<ul class="mu-ul">' + l.map(id => { const p = prods[id]; return `<li><img src="${esc(p.t)}" alt=""><span><small>${esc(p.linea)}</small>${esc(p.n)}</span><button type="button" class="mu-x" data-quitar="${esc(id)}" aria-label="Quitar ${esc(p.n)}">×</button></li>`; }).join('') + '</ul>'
           + '<label class="fld"><span>Tu nombre</span><input id="mu-nombre" autocomplete="name"></label>'
           + `<a class="btn btn-wa btn-block" id="mu-wa" target="_blank" rel="noopener" data-ev="generate_lead" href="${esc(wa('Hola! Me gustaría ver estas muestras en el showroom: ' + nombres(l).join(', ') + '.'))}">Pedir estas muestras por WhatsApp</a>`

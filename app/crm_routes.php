@@ -500,24 +500,6 @@ function crm_settings(): void
         if ($act === 'general') {
             foreach (['notify_email', 'quote_prefix', 'quote_valid_days', 'quote_tax', 'followup_days', 'quote_intro', 'quote_conditions', 'gtm_id', 'meta_pixel_id'] as $k) setting_set($k, (string)input($k));
             flash('Ajustes guardados.');
-        } elseif ($act === 'user_add') {
-            $email = strtolower(input('email'));
-            $pass = (string)($_POST['password'] ?? '');
-            if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($pass) < 10 || input('name') === '') {
-                flash('Completá nombre, email válido y una contraseña de al menos 10 caracteres.', 'err');
-            } elseif (val('SELECT id FROM users WHERE email = ?', [$email])) {
-                flash('Ya existe un usuario con ese email.', 'err');
-            } else {
-                insert('users', ['name' => input('name'), 'email' => $email, 'password_hash' => password_hash($pass, PASSWORD_DEFAULT), 'role' => input('role') === 'admin' ? 'admin' : 'vendedor', 'active' => 1, 'created_at' => now()]);
-                flash('Usuario creado.');
-            }
-        } elseif ($act === 'user_toggle') {
-            $uid = (int)input('id');
-            if ($uid !== (int)$me['id']) q('UPDATE users SET active = 1 - active WHERE id = ?', [$uid]);
-        } elseif ($act === 'password') {
-            $pass = (string)($_POST['password'] ?? '');
-            if (strlen($pass) < 10) flash('La contraseña necesita al menos 10 caracteres.', 'err');
-            else { update('users', (int)$me['id'], ['password_hash' => password_hash($pass, PASSWORD_DEFAULT)]); flash('Contraseña actualizada.'); }
         } elseif ($act === 'media') {
             require_once APP . '/lib/medios.php';
             @set_time_limit(300);
@@ -529,8 +511,56 @@ function crm_settings(): void
         }
         redirect('crm/ajustes');
     }
+    crm_render('settings', ['nav' => 'ajustes', 'title' => 'Presupuestos y avisos']);
+}
+
+function crm_users(): void
+{
+    $me = require_admin();
+    if (method() === 'POST') {
+        csrf_check();
+        $act = input('act');
+        $uid = (int)input('id');
+        $role = array_key_exists(input('role'), ROLES) ? input('role') : 'vendedor';
+        if ($act === 'add') {
+            $email = strtolower(input('email'));
+            $pass = (string)($_POST['password'] ?? '');
+            if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($pass) < 10 || input('name') === '') {
+                flash('Completá nombre, email válido y una contraseña de al menos 10 caracteres.', 'err');
+            } elseif (val('SELECT id FROM users WHERE email = ?', [$email])) {
+                flash('Ya existe un usuario con ese email.', 'err');
+            } else {
+                insert('users', ['name' => input('name'), 'email' => $email, 'password_hash' => password_hash($pass, PASSWORD_DEFAULT), 'role' => $role, 'active' => 1, 'created_at' => now()]);
+                flash('Usuario creado con rol ' . ROLES[$role] . '.');
+            }
+        } elseif ($act === 'role' && $uid !== (int)$me['id']) {
+            q('UPDATE users SET role = ? WHERE id = ?', [$role, $uid]);
+            flash('Rol actualizado: ' . ROLES[$role] . '.');
+        } elseif ($act === 'toggle' && $uid !== (int)$me['id']) {
+            q('UPDATE users SET active = 1 - active WHERE id = ?', [$uid]);
+        }
+        redirect('crm/usuarios');
+    }
     $users = rows('SELECT * FROM users ORDER BY active DESC, name');
-    crm_render('settings', ['users' => $users, 'nav' => 'ajustes', 'title' => 'Ajustes']);
+    crm_render('users', ['users' => $users, 'nav' => 'usuarios', 'title' => 'Usuarios']);
+}
+
+function crm_account(): void
+{
+    $me = require_login();
+    if (method() === 'POST') {
+        csrf_check();
+        if (input('act') === 'datos' && input('name') !== '') {
+            update('users', (int)$me['id'], ['name' => input('name')]);
+            flash('Datos guardados.');
+        } elseif (input('act') === 'password') {
+            $pass = (string)($_POST['password'] ?? '');
+            if (strlen($pass) < 10) flash('La contraseña necesita al menos 10 caracteres.', 'err');
+            else { update('users', (int)$me['id'], ['password_hash' => password_hash($pass, PASSWORD_DEFAULT)]); flash('Contraseña actualizada.'); }
+        }
+        redirect('crm/cuenta');
+    }
+    crm_render('account', ['nav' => 'cuenta', 'title' => 'Mi cuenta']);
 }
 
 /* ---------- Búsqueda global ---------- */

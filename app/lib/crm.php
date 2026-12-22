@@ -1,4 +1,5 @@
 <?php
+const ROLES = ['vendedor' => 'Ventas', 'admin' => 'Administración'];
 /** Lógica de negocio del CRM. */
 
 const CLIENT_TYPES = ['particular' => 'Particular', 'empresa' => 'Empresa', 'estudio' => 'Estudio / profesional'];

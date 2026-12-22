@@ -39,7 +39,7 @@ function require_admin(): array
     $u = require_login();
     if ($u['role'] !== 'admin') {
         http_response_code(403);
-        exit('Esta sección es solo para administradores.');
+        exit('Esta sección es para el rol Administración.');
     }
     return $u;
 }

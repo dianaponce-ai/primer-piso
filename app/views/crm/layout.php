@@ -1,4 +1,5 @@
 <?php
+$isAdmin = ($me['role'] ?? '') === 'admin';
 $items = [
     'tablero' => ['crm', 'Tablero', 'home'],
     'consultas' => ['crm/consultas', 'Consultas', 'mail'],
@@ -7,6 +8,11 @@ $items = [
     'seguimientos' => ['crm/seguimientos', 'Seguimientos', 'cal'],
     'catalogo' => ['crm/catalogo', 'Catálogo', 'box'],
 ];
+$conf = $isAdmin ? [
+    'usuarios' => ['crm/usuarios', 'Usuarios', 'users'],
+    'ajustes' => ['crm/ajustes', 'Presupuestos y avisos', 'gear'],
+    'cuenta' => ['crm/cuenta', 'Mi cuenta', 'eye'],
+] : ['cuenta' => ['crm/cuenta', 'Mi cuenta', 'eye']];
 $fl = flash();
 ?><!doctype html>
 <html lang="es-AR">
@@ -30,18 +36,22 @@ $fl = flash();
       <?= icon('search', 16) ?><input name="q" placeholder="Buscar cliente o presupuesto" aria-label="Buscar" value="<?= e($_GET['q'] ?? '') ?>">
     </form>
     <a class="side-new" href="<?= url('crm/presupuestos/nuevo') ?>"><?= icon('plus', 16) ?> Nuevo presupuesto</a>
-    <nav class="side-nav">
+    <nav class="side-nav" aria-label="CRM">
+      <p class="side-g">CRM</p>
       <?php foreach ($items as $k => [$href, $label, $ic]): ?>
         <a href="<?= url($href) ?>"<?= $nav === $k ? ' aria-current="page"' : '' ?>><?= icon($ic) ?><span><?= e($label) ?></span>
           <?php if ($k === 'consultas' && $badges['consultas']): ?><b class="badge"><?= $badges['consultas'] ?></b><?php endif; ?>
           <?php if ($k === 'seguimientos' && $badges['seguimientos']): ?><b class="badge badge-a"><?= $badges['seguimientos'] ?></b><?php endif; ?>
         </a>
       <?php endforeach; ?>
+      <p class="side-g">Configuraciones</p>
+      <?php foreach ($conf as $k => [$href, $label, $ic]): ?>
+        <a href="<?= url($href) ?>"<?= $nav === $k ? ' aria-current="page"' : '' ?>><?= icon($ic) ?><span><?= e($label) ?></span></a>
+      <?php endforeach; ?>
     </nav>
     <div class="side-foot">
-      <?php if (($me['role'] ?? '') === 'admin'): ?><a href="<?= url('crm/ajustes') ?>"<?= $nav === 'ajustes' ? ' aria-current="page"' : '' ?>><?= icon('gear') ?><span>Ajustes</span></a><?php endif; ?>
       <a href="<?= url() ?>" target="_blank" rel="noopener"><?= icon('link') ?><span>Ver sitio</span></a>
-      <div class="me"><span class="av"><?= e(iniciales($me['name'] ?? '')) ?></span><div><b><?= e($me['name'] ?? '') ?></b><small><?= e($me['email'] ?? '') ?></small></div><a href="<?= url('crm/salir') ?>" title="Salir" aria-label="Salir"><?= icon('out', 18) ?></a></div>
+      <div class="me"><span class="av"><?= e(iniciales($me['name'] ?? '')) ?></span><div><b><?= e($me['name'] ?? '') ?></b><small><?= e(ROLES[$me['role'] ?? 'vendedor'] ?? '') ?></small></div><a href="<?= url('crm/salir') ?>" title="Salir" aria-label="Salir"><?= icon('out', 18) ?></a></div>
     </div>
   </aside>
   <div class="main">

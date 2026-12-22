@@ -2,7 +2,7 @@
 $E = $c['empresa']; $H = $c['hero']; $C = $c['categorias']; $O = $c['obras']; $A = $c['ambiente'];
 $tablas = [
   ['k' => 'Showroom', 'h1' => true, 't' => $H['titulo'], 'd' => $H['texto'], 'video' => $H['video'], 'img' => $H['poster'],
-   'b' => [['#cotizar', 'Cotizar mi proyecto'], ['#ambiente', 'Probar pisos en 3D']]],
+   'b' => [['#cotizar', 'Cotizar mi proyecto'], ['#ambiente', 'Abrir el simulador']]],
   ['k' => 'Pisos', 't' => 'Pisos', 'd' => $C['pisos']['resumen'], 'img' => $O[0]['img'], 'b' => [[url('categoria/pisos'), 'Ver pisos'], ['#cotizar', 'Cotizar']]],
   ['k' => 'Exteriores', 't' => 'Exteriores', 'd' => $C['exteriores']['resumen'], 'img' => $C['exteriores']['img'], 'b' => [[url('categoria/exteriores'), 'Ver exteriores'], ['#cotizar', 'Cotizar']]],
   ['k' => 'Revestimientos', 't' => 'Revestimientos de interior', 'd' => $C['revestimientos']['resumen'], 'img' => $C['revestimientos']['img'], 'b' => [[url('categoria/revestimientos'), 'Ver revestimientos'], ['#cotizar', 'Cotizar']]],
@@ -35,22 +35,21 @@ $total = array_sum(array_map(fn($l) => count($l['items']), $cat));
 </section>
 
 <section class="amb" id="ambiente" aria-labelledby="amb-t">
-  <div class="wrap">
-    <header class="amb-h">
-      <h2 id="amb-t"><?= e($A['titulo']) ?></h2>
-      <p><?= e($A['texto']) ?></p>
-    </header>
-    <div class="esc">
-      <canvas id="lienzo" aria-label="Ambiente en 3D con el piso y la pared elegidos"></canvas>
-      <p class="carga" id="amb-carga">Preparando el ambiente…</p>
-      <label class="hora">
-        <span><?= icon('sun', 18) ?><output id="hora-t">16:30</output><em id="hora-n">Tarde</em></span>
+  <div class="wrap amb-in">
+    <figure class="esc">
+      <canvas id="lienzo" data-foto="<?= e(media($A['foto'], 1800)) ?>" role="img" aria-label="Render del ambiente con el piso y la pared elegidos"></canvas>
+      <p class="carga" id="amb-carga">Preparando el render…</p>
+      <figcaption class="hora">
+        <label for="hora"><?= icon('sun', 18) ?><output id="hora-t">16:30</output><em id="hora-n">Tarde</em></label>
         <input type="range" id="hora" min="7" max="22" step="0.25" value="16.5" aria-label="Hora del día">
-      </label>
-    </div>
+      </figcaption>
+    </figure>
     <div class="mesa">
+      <p class="kicker"><?= e($A['kicker']) ?></p>
+      <h2 id="amb-t"><?= e($A['titulo']) ?></h2>
+      <p class="amb-x"><?= e($A['texto']) ?></p>
       <div class="mesa-c">
-        <div class="seg" role="group" aria-label="Qué querés cambiar">
+        <div class="seg" role="group" aria-label="Superficie">
           <button type="button" data-sup="piso" aria-pressed="true">Piso</button>
           <button type="button" data-sup="pared" aria-pressed="false">Pared</button>
         </div>
@@ -60,12 +59,10 @@ $total = array_sum(array_map(fn($l) => count($l['items']), $cat));
         </label>
       </div>
       <div class="tira" id="tira" role="group" aria-label="Opciones"></div>
-      <div class="mesa-p">
-        <p id="amb-sel" aria-live="polite"></p>
-        <div class="actions">
-          <button class="btn btn-line" type="button" id="amb-guardar"><?= icon('stack') ?><span>Guardar muestras</span></button>
-          <a class="btn btn-wa" id="amb-wa" target="_blank" rel="noopener" data-ev="whatsapp_click" href="<?= e(wa_link()) ?>"><?= icon('wa') ?><span>Consultar esta combinación</span></a>
-        </div>
+      <p id="amb-sel" class="amb-sel" aria-live="polite"></p>
+      <div class="actions">
+        <button class="btn btn-line" type="button" id="amb-guardar"><?= icon('stack') ?><span>Guardar muestras</span></button>
+        <a class="btn btn-wa" id="amb-wa" target="_blank" rel="noopener" data-ev="whatsapp_click" href="<?= e(wa_link()) ?>"><?= icon('wa') ?><span>Consultar</span></a>
       </div>
       <p class="nota"><?= e($A['nota']) ?></p>
     </div>

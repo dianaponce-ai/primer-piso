@@ -61,6 +61,8 @@ $routes = [
     'crm/seguimientos/(\d+)/eliminar' => 'crm_activity_delete',
     'crm/catalogo'           => 'crm_catalog',
     'crm/ajustes'            => 'crm_settings',
+    'crm/usuarios'           => 'crm_users',
+    'crm/cuenta'             => 'crm_account',
     'crm/buscar'             => 'crm_search',
     'crm/api/productos'      => 'crm_api_products',
 ];

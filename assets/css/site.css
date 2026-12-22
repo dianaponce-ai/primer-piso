@@ -507,38 +507,45 @@ dialog .x { position: absolute; top: 14px; right: 14px; z-index: 2; width: 46px;
 
 /* Ambiente 3D */
 .amb { background: var(--papel); padding: clamp(72px, 9vw, 120px) 0; }
-.amb-h { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px 64px; align-items: end; margin-bottom: 36px; }
-.amb-h p { margin: 0; font-size: 17px; }
-.esc { position: relative; aspect-ratio: 16/8.2; background: #d9d4cb; overflow: hidden; }
-#lienzo { display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
-#lienzo:active { cursor: grabbing; }
-.carga { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: var(--suave); background: var(--piedra); }
+.amb-in { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(320px, 1fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+.esc { position: sticky; top: 110px; margin: 0; background: var(--piedra); overflow: hidden; box-shadow: 0 30px 60px -40px rgba(46,56,47,.45); }
+#lienzo { display: block; width: 100%; aspect-ratio: 1780 / 1320; }
+.carga { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 24px; text-align: center; color: var(--suave); background: var(--piedra); }
 .carga[hidden] { display: none; }
-.hora { position: absolute; left: 20px; right: 20px; bottom: 18px; display: flex; align-items: center; gap: 18px; padding: 12px 18px; background: rgba(255,255,255,.9); backdrop-filter: blur(8px); max-width: 560px; }
-.hora span { display: inline-flex; align-items: center; gap: 8px; color: var(--tinta); font-size: 14px; white-space: nowrap; }
+.hora { position: absolute; left: 16px; right: 16px; bottom: 16px; display: flex; align-items: center; gap: 16px; padding: 10px 16px; background: rgba(255,255,255,.88); backdrop-filter: blur(8px); max-width: 460px; }
+.hora label { display: inline-flex; align-items: center; gap: 8px; color: var(--tinta); font-size: 14px; white-space: nowrap; }
 .hora output { font: 500 16px var(--f-txt); font-variant-numeric: tabular-nums; }
 .hora em { font-style: normal; color: var(--suave); }
 .hora input { flex: 1; accent-color: var(--verde); min-width: 0; height: 28px; }
-.mesa { background: #fff; padding: 22px clamp(18px, 3vw, 32px) 26px; display: grid; grid-template-columns: auto 1fr; gap: 18px 28px; align-items: center; }
-.mesa-c { display: flex; flex-direction: column; gap: 12px; }
-.mesa .seg { display: inline-flex; border: 1px solid var(--linea); border-radius: var(--r); padding: 3px; gap: 0; }
-.mesa .seg button { border: 0; background: none; padding: 10px 20px; min-height: 40px; color: var(--texto); border-radius: var(--r); }
+.mesa { display: flex; flex-direction: column; gap: 18px; }
+.mesa .kicker { margin: 0; }
+.mesa h2 { margin: 0; }
+.amb-x { margin: 0; font-size: 16px; }
+.mesa-c { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.mesa .seg { display: inline-flex; border: 1px solid var(--linea); border-radius: var(--r); padding: 3px; background: #fff; }
+.mesa .seg button { border: 0; background: none; padding: 9px 18px; min-height: 40px; color: var(--texto); border-radius: var(--r); }
 .mesa .seg button[aria-pressed="true"] { background: var(--grafito); color: #fff; }
+.sel { flex: 1; min-width: 180px; }
 .sel select { width: 100%; font: 400 15px var(--f-txt); padding: 11px 12px; border: 1px solid var(--linea); background: #fff; color: var(--tinta); border-radius: var(--r); }
-.tira { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x proximity; padding: 4px 2px 8px; scrollbar-width: thin; scrollbar-color: var(--linea) transparent; }
-.op { flex: 0 0 92px; scroll-snap-align: start; background: none; border: 0; padding: 0; text-align: left; display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; line-height: 1.25; color: var(--texto); }
-.op img { width: 92px; height: 92px; object-fit: cover; background: var(--piedra); outline: 2px solid transparent; outline-offset: 2px; transition: outline-color .2s; }
-.op.on img { outline-color: var(--verde); }
+.tira { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 12px 10px; max-height: 236px; overflow-y: auto; padding: 4px 4px 4px 2px; scrollbar-width: thin; scrollbar-color: var(--linea) transparent; }
+.op { background: none; border: 0; padding: 0; text-align: left; display: flex; flex-direction: column; gap: 6px; font-size: 12px; line-height: 1.25; color: var(--texto); }
+.op img, .op i { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--piedra); outline: 2px solid transparent; outline-offset: 2px; transition: outline-color .2s; }
+.op i { background: #f3f1ec; box-shadow: inset 0 0 0 1px var(--linea); }
+.op.on img, .op.on i { outline-color: var(--verde); }
 .op.on span { color: var(--tinta); font-weight: 500; }
-.mesa-p { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; padding-top: 18px; border-top: 1px solid var(--piedra); }
-.mesa-p p { margin: 0; color: var(--tinta); font-size: 15px; }
-.mesa-p .actions { margin: 0; }
-.nota { grid-column: 1 / -1; margin: 0; font-size: 13px; color: var(--suave); }
-@media (max-width: 900px) {
-  .amb-h { grid-template-columns: 1fr; }
-  .esc { aspect-ratio: 4/3.4; }
-  .mesa { grid-template-columns: 1fr; }
-  .hora { left: 10px; right: 10px; bottom: 10px; gap: 10px; padding: 10px 12px; }
+.amb-sel { margin: 0; padding-top: 16px; border-top: 1px solid var(--piedra); color: var(--tinta); font-size: 14.5px; line-height: 1.6; }
+.amb-sel b { display: inline-block; min-width: 46px; font-weight: 500; color: var(--suave); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
+.mesa .actions { margin: 0; }
+.nota { margin: 0; font-size: 13px; color: var(--suave); }
+@media (max-width: 960px) {
+  .amb-in { grid-template-columns: 1fr; }
+  .esc { order: 2; position: relative; top: 0; overflow: visible; box-shadow: none; background: none; }
+  .mesa { display: contents; }
+  .mesa > .kicker, .mesa > h2, .mesa > .amb-x { order: 1; }
+  .mesa > .mesa-c, .mesa > .tira, .mesa > .amb-sel, .mesa > .actions, .mesa > .nota { order: 3; }
+  .tira { display: flex; overflow-x: auto; max-height: none; }
+  .tira .op { flex: 0 0 84px; }
+  .hora { position: static; max-width: none; background: #fff; gap: 10px; padding: 10px 12px; }
 }
 
 /* Un piso se elige mejor en persona */

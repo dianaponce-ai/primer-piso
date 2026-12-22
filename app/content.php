@@ -41,9 +41,11 @@ return [
   ],
 
   'ambiente' => [
-    'titulo' => 'El color cambia con la luz. Mirá cómo.',
-    'texto'  => 'Elegí un piso y una pared de nuestro catálogo, y mové la hora para verlos de la mañana a la noche.',
-    'nota'   => 'Vista orientativa: el tono y la escala reales se aprecian en el showroom.',
+    'kicker' => 'Render',
+    'titulo' => 'Simulador de materiales',
+    'texto' => 'Elegí un piso y una pared del catálogo, y mové la hora para verlos con la luz de la mañana, la tarde y la noche.',
+    'nota' => 'Vista orientativa: el tono y la escala reales se aprecian en el showroom.',
+    'foto' => 'PrDbizU4wsflSPmAahtH3UIMOJY.webp',
     'pisos'  => ['ingenieria', 'spc', 'maciza', 'melaminicos-agua', 'melaminicos'],
     'paredes'=> ['wall-panel', 'placas-pvc'],
   ],
