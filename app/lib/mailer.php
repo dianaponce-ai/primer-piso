@@ -30,7 +30,10 @@ function send_mail(string $to, string $subject, string $html, ?string $replyTo =
     if (cfg('mail.smtp_host')) {
         return smtp_send($to, $encSubject, $headers, $body, $fromEmail);
     }
-    return @mail($to, $encSubject, $body, implode("\r\n", $headers), '-f' . $fromEmail);
+    $ok = @mail($to, $encSubject, $body, implode("\r\n", $headers), '-f' . $fromEmail);
+    if (!$ok) $ok = @mail($to, $encSubject, $body, implode("\r\n", $headers));
+    if (!$ok) error_log('mail() falló para ' . $to . ': ' . (error_get_last()['message'] ?? 'sin detalle'));
+    return $ok;
 }
 
 function smtp_send(string $to, string $subject, array $headers, string $body, string $from): bool
