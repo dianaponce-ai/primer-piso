@@ -43,7 +43,7 @@ $donde = ['Casa', 'Departamento', 'Local u oficina', 'Obra en construcción'];
         <legend>¿Algo más para contarnos?</legend>
         <div class="datos">
           <label>Tu nombre<input id="c-nombre" name="nombre" autocomplete="name"></label>
-          <label>Tu WhatsApp o email (opcional)<input id="c-contacto" name="contacto" autocomplete="tel"></label>
+          <label>Tu WhatsApp o email<input id="c-contacto" name="contacto" autocomplete="tel"></label>
           <label class="full">Comentario (opcional)<input id="c-msg" name="mensaje" placeholder="Plazos, estilo, piso actual"></label>
           <label class="chk full"><input type="checkbox" id="c-pro" name="pro" value="1"> Soy arquitecto, diseñador o constructor</label>
           <input type="text" name="sitio_web" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -53,8 +53,9 @@ $donde = ['Casa', 'Departamento', 'Local u oficina', 'Obra en construcción'];
         <p id="resumen" aria-live="polite"></p>
         <div class="actions">
           <a class="btn btn-wa" id="cot-wa" target="_blank" rel="noopener" data-ev="generate_lead" href="<?= e(wa_link()) ?>"><?= icon('wa') ?><span>Enviar por WhatsApp</span></a>
-          <a class="btn btn-line" id="cot-mail" data-ev="generate_lead" href="mailto:<?= e($c['empresa']['email']) ?>"><?= icon('mail') ?><span>Enviar por email</span></a>
+          <button class="btn btn-line" id="cot-mail" type="submit"><?= icon('mail') ?><span>Enviar por email</span></button>
         </div>
+        <p class="cot-err" id="cot-err" role="alert" hidden></p>
       </div>
     </form>
   </div>

@@ -4,7 +4,6 @@ $S = $c['showroom'];
 $canales = [
     'web' => ['sub' => 'Recibimos tu consulta', 'txt' => 'Te respondemos a la brevedad. Si preferís, podemos seguir por WhatsApp.', 'btn' => 'Seguir por WhatsApp', 'href' => wa_link('Hola! Acabo de enviar una consulta desde la web y quiero seguir por acá.')],
     'whatsapp' => ['sub' => 'Falta un solo paso: enviar el mensaje', 'txt' => 'Te abrimos WhatsApp con tu consulta ya escrita. Tocá enviar para que nos llegue. Si no se abrió o lo cerraste, volvé a abrirlo desde acá.', 'btn' => 'Abrir WhatsApp de nuevo', 'href' => wa_link()],
-    'email' => ['sub' => 'Falta un solo paso: enviar el email', 'txt' => 'Te abrimos tu correo con la consulta ya escrita. Tocá enviar para que nos llegue. Si no se abrió, escribinos a ' . $E['email'] . '.', 'btn' => 'Abrir el email de nuevo', 'href' => 'mailto:' . $E['email']],
 ];
 $G = $canales[$via];
 $pasos = [
@@ -21,7 +20,7 @@ $pasos = [
       <h2><?= e($G['sub']) ?></h2>
       <p class="lead"><?= e($G['txt']) ?></p>
       <div class="actions">
-        <a class="btn btn-wa" id="gr-a" href="<?= e($G['href']) ?>"<?= $via === 'email' ? '' : ' target="_blank" rel="noopener" data-ev="whatsapp_click"' ?>><?= icon($via === 'email' ? 'mail' : 'wa') ?> <?= e($G['btn']) ?></a>
+        <a class="btn btn-wa" id="gr-a" href="<?= e($G['href']) ?>" target="_blank" rel="noopener" data-ev="whatsapp_click"><?= icon('wa') ?> <?= e($G['btn']) ?></a>
         <a class="btn btn-line" href="<?= url('obras') ?>">Ver obras terminadas <?= icon('arrow') ?></a>
       </div>
     </div>

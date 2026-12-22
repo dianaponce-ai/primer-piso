@@ -59,6 +59,25 @@ function redirect(string $to): never
     exit;
 }
 
+/**
+ * Entrega la respuesta al visitante y deja seguir el script (por ejemplo, para mandar un mail).
+ * Cierra la sesión: mientras está abierta, la página siguiente del mismo visitante queda esperando.
+ */
+function finish_response(string $body = ''): void
+{
+    session_write_close();
+    ignore_user_abort(true);
+    $fin = function_exists('fastcgi_finish_request') ? 'fastcgi_finish_request' : (function_exists('litespeed_finish_request') ? 'litespeed_finish_request' : null);
+    if (!$fin) {
+        header('Content-Length: ' . strlen($body));
+        header('Connection: close');
+    }
+    echo $body;
+    if ($fin) { $fin(); return; }
+    while (ob_get_level()) ob_end_flush();
+    flush();
+}
+
 function method(): string
 {
     return strtoupper($_SERVER['REQUEST_METHOD'] ?? 'GET');

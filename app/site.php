@@ -72,6 +72,10 @@ function site_contacto(): void
                 'utm' => $utm ? mb_substr(http_build_query($utm), 0, 255) : null, 'status' => 'nueva', 'created_at' => now(),
             ]);
             log_activity($cid, 'sistema', 'Consulta desde el sitio' . ($old['interest'] ? ' · ' . $old['interest'] : '') . "\n" . $old['message']);
+            $_SESSION['gracias'] = ['nombre' => mb_substr(explode(' ', $old['name'])[0], 0, 40), 'nueva' => true];
+            // Primero la página de gracias; el aviso por mail sale después, sin hacer esperar
+            header('Location: ' . url('gracias'), true, 302);
+            finish_response();
             $to = notify_email();
             if ($to) {
                 $html = mail_layout('Nueva consulta desde el sitio',
@@ -82,18 +86,17 @@ function site_contacto(): void
                     . '<p><a href="' . e(rtrim((string)cfg('app_url'), '/') . '/crm/clientes/' . $cid) . '" style="color:#4e8a2f">Abrir la ficha en el CRM</a></p>');
                 send_mail($to, 'Nueva consulta · ' . $old['name'], $html, $old['email']);
             }
-            $_SESSION['gracias'] = ['nombre' => mb_substr(explode(' ', $old['name'])[0], 0, 40), 'nueva' => true];
-            redirect('gracias');
+            exit;
         }
         if ($bot) redirect('gracias');
     }
     site_render('contacto', ['nav' => 'contacto', 'errors' => $errors, 'old' => $old, 'title' => 'Contacto | Primer Piso', 'desc' => 'Contanos sobre tu proyecto. Av. del Libertador 6600, Núñez, CABA. WhatsApp +54 9 11 6541 9681.']);
 }
 
-/** Página de gracias. Con ?via=whatsapp|email el mensaje todavía lo tiene que enviar el visitante. */
+/** Página de gracias. Con ?via=whatsapp el mensaje todavía lo tiene que enviar el visitante. */
 function site_gracias(): void
 {
-    $via = in_array($_GET['via'] ?? '', ['whatsapp', 'email'], true) ? $_GET['via'] : 'web';
+    $via = ($_GET['via'] ?? '') === 'whatsapp' ? 'whatsapp' : 'web';
     $g = $via === 'web' ? ($_SESSION['gracias'] ?? []) : [];
     // La conversión se mide una sola vez: recargar la página no vuelve a contarla
     if ($g) $_SESSION['gracias']['nueva'] = false;
@@ -110,6 +113,9 @@ function site_consulta(): void
     if (input('sitio_web') !== '' || ($nombre === '' && $contacto === '')) { echo '{"ok":true}'; exit; }
     $email = filter_var($contacto, FILTER_VALIDATE_EMAIL) ? $contacto : '';
     $phone = $email === '' && preg_match('/\d{6,}/', preg_replace('/\D+/', '', $contacto)) ? $contacto : '';
+    $canal = input('canal') === 'email' ? 'email' : 'whatsapp';
+    // Por email la consulta termina acá: sin un dato de contacto no habría cómo responder
+    if ($canal === 'email' && $email === '' && $phone === '') { http_response_code(422); echo '{"ok":false}'; exit; }
     $que = mb_substr(input('que'), 0, 60);
     $donde = mb_substr(input('donde'), 0, 60);
     $m2 = input('m2_no') ? 'a definir' : ((int)input('m2') ?: '') . ' m²';
@@ -123,22 +129,22 @@ function site_consulta(): void
         'name' => $nombre ?: ($phone ?: $email), 'email' => $email, 'phone' => $phone,
         'type' => input('pro') ? 'estudio' : 'particular', 'source' => isset($utm['gclid']) ? 'google' : 'web',
     ]);
-    $canal = input('canal') === 'email' ? 'email' : 'whatsapp';
     insert('inquiries', [
         'client_id' => $cid, 'channel' => $canal, 'interest' => mb_substr($que ?: ($muestras ? 'Muestras' : ''), 0, 120),
         'message' => $msg ?: 'Consulta rápida desde el sitio', 'page' => mb_substr((string)($_SERVER['HTTP_REFERER'] ?? ''), 0, 255),
         'utm' => $utm ? mb_substr(http_build_query($utm), 0, 255) : null, 'status' => 'nueva', 'created_at' => now(),
     ]);
-    log_activity($cid, 'sistema', 'Consulta desde el cotizador del sitio (sigue por ' . ($canal === 'email' ? 'email' : 'WhatsApp') . ")\n" . $msg);
+    log_activity($cid, 'sistema', 'Consulta desde el cotizador del sitio (' . ($canal === 'email' ? 'espera respuesta' : 'sigue por WhatsApp') . ")\n" . $msg);
+    if ($canal === 'email') $_SESSION['gracias'] = ['nombre' => mb_substr(explode(' ', $nombre)[0], 0, 40), 'nueva' => true];
+    finish_response('{"ok":true}');
     if ($to = notify_email()) {
         $html = mail_layout($muestras && !$que ? 'Nuevo pedido de muestras' : 'Nueva consulta desde el cotizador',
             '<p><b>' . e($nombre ?: 'Sin nombre') . '</b>' . ($contacto ? '<br>' . e($contacto) : '') . (input('pro') ? '<br>Profesional' : '') . '</p>'
             . '<p style="white-space:pre-line">' . e($msg ?: 'Consulta rápida desde el sitio') . '</p>'
-            . '<p>Sigue por ' . ($canal === 'email' ? 'email' : 'WhatsApp') . '.</p>'
+            . '<p>' . ($canal === 'email' ? 'Espera tu respuesta.' : 'Sigue por WhatsApp.') . '</p>'
             . '<p><a href="' . e(rtrim((string)cfg('app_url'), '/') . '/crm/clientes/' . $cid) . '" style="color:#4e8a2f">Abrir la ficha en el CRM</a></p>');
         send_mail($to, ($muestras && !$que ? 'Pedido de muestras · ' : 'Nueva consulta · ') . ($nombre ?: $contacto), $html, $email ?: null);
     }
-    echo '{"ok":true}';
     exit;
 }
 

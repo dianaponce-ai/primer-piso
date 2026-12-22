@@ -42,15 +42,19 @@
   $$('[data-ev-submit]').forEach(f => f.addEventListener('submit', () => track(f.dataset.evSubmit)));
   $$('[data-ev-load]').forEach(el => track(el.dataset.evLoad));
 
-  // Registro en el CRM, sin frenar la salida a WhatsApp o email
-  const registrar = data => {
-    if (!PP.consulta) return;
+  // Registro en el CRM, sin frenar la salida a WhatsApp
+  const formData = data => {
     const fd = new FormData();
     Object.entries(data).forEach(([k, v]) => Array.isArray(v) ? v.forEach(x => fd.append(k + '[]', x)) : fd.append(k, v ?? ''));
+    return fd;
+  };
+  const registrar = data => {
+    if (!PP.consulta) return;
+    const fd = formData(data);
     try { navigator.sendBeacon ? navigator.sendBeacon(PP.consulta, fd) : fetch(PP.consulta, { method: 'POST', body: fd, keepalive: true }); } catch (_) {}
   };
 
-  // Página de gracias: se abre WhatsApp o el correo y esta pestaña pasa a /gracias
+  // Página de gracias: se abre WhatsApp y esta pestaña pasa a /gracias
   const GR = 'pp_gracias';
   const agradecer = (canal, href, nombre) => {
     if (!PP.gracias) return;
@@ -64,7 +68,7 @@
       const g = JSON.parse(sessionStorage.getItem(GR) || 'null');
       if (g && g.canal === gr.dataset.gracias) {
         if (g.nombre) $('#gr-n').textContent = ', ' + g.nombre;
-        if (/^(https:\/\/wa\.me\/|mailto:)/.test(g.href)) $('#gr-a').href = g.href;
+        if (/^https:\/\/wa\.me\//.test(g.href)) $('#gr-a').href = g.href;
       }
     } catch (_) {}
   }
@@ -200,7 +204,6 @@
       if (msg) t += ' ' + msg;
       $('#resumen').textContent = (que || 'Tu proyecto') + (donde ? ' · ' + donde : '') + ' · ' + (no.checked ? 'superficie a definir' : m2.value + ' m²') + (mu.length ? ' · ' + mu.length + (mu.length === 1 ? ' muestra' : ' muestras') : '');
       $('#cot-wa').href = wa(t);
-      $('#cot-mail').href = 'mailto:info@primerpiso.ar?subject=' + encodeURIComponent('Consulta desde la web') + '&body=' + encodeURIComponent(t);
     };
     const upd = () => {
       m2t.textContent = no.checked ? 'A definir' : m2.value + ' m²';
@@ -213,14 +216,38 @@
       texto();
     };
     f.addEventListener('input', upd); f.addEventListener('change', upd);
-    f.addEventListener('submit', e => e.preventDefault());
-    const enviar = canal => () => {
+    const datos = canal => ({ que: val('que'), donde: val('donde'), m2: m2.value, m2_no: no.checked ? '1' : '', nombre: $('#c-nombre').value.trim(), contacto: $('#c-contacto').value.trim(), mensaje: $('#c-msg').value.trim(), pro: $('#c-pro').checked ? '1' : '', muestras: nombres(leer()), sitio_web: f.sitio_web.value, canal });
+    $('#cot-wa').addEventListener('click', () => {
       texto();
-      registrar({ que: val('que'), donde: val('donde'), m2: m2.value, m2_no: no.checked ? '1' : '', nombre: $('#c-nombre').value.trim(), contacto: $('#c-contacto').value.trim(), mensaje: $('#c-msg').value.trim(), pro: $('#c-pro').checked ? '1' : '', muestras: nombres(leer()), sitio_web: f.sitio_web.value, canal });
-      agradecer(canal, $(canal === 'email' ? '#cot-mail' : '#cot-wa').href, $('#c-nombre').value.trim());
-    };
-    $('#cot-wa').addEventListener('click', enviar('whatsapp'));
-    $('#cot-mail').addEventListener('click', enviar('email'));
+      registrar(datos('whatsapp'));
+      agradecer('whatsapp', $('#cot-wa').href, $('#c-nombre').value.trim());
+    });
+    // Envío directo desde la web, sin depender de que haya un programa de correo
+    const err = $('#cot-err'), bot = $('#cot-mail'), contacto = $('#c-contacto');
+    const avisar = txt => { err.textContent = txt; err.hidden = !txt; contacto.removeAttribute('aria-invalid'); };
+    contacto.addEventListener('input', () => avisar(''));
+    f.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (bot.disabled) return;
+      const v = contacto.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) && v.replace(/\D/g, '').length < 6) {
+        avisar('Dejanos tu WhatsApp o email para poder responderte.');
+        contacto.setAttribute('aria-invalid', 'true');
+        contacto.focus();
+        return;
+      }
+      avisar('');
+      const lbl = $('span', bot), antes = lbl.textContent;
+      bot.disabled = true; lbl.textContent = 'Enviando…';
+      try {
+        const r = await fetch(PP.consulta, { method: 'POST', body: formData(datos('email')) });
+        if (!r.ok || !(await r.json()).ok) throw new Error('consulta');
+        location.href = PP.gracias;
+      } catch (_) {
+        avisar('No pudimos enviar la consulta. Probá de nuevo o escribinos por WhatsApp.');
+      }
+      setTimeout(() => { bot.disabled = false; lbl.textContent = antes; }, err.hidden ? 4000 : 0);
+    });
     PP.cotizar = upd;
   }
   pintar();
