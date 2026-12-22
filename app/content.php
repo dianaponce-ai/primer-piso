@@ -194,7 +194,7 @@ return [
         ['id' => 'melaminicos', 'n' => 'Melamínicos tradicionales', 'd' => 'Diseños que reproducen la textura y la apariencia de la madera, combinados con una estructura resistente al uso diario. Una alternativa versátil y accesible, con diferentes formatos y terminaciones para crear ambientes cálidos y contemporáneos.', 'items' => [
           ['Bamboo','d1D9rkQwuE3hcWcASU0ZoYtnps.webp'],['Blanco Océano','fWMT8UujgkntMug7rJt6YBwy2cg.webp'],['Blanco','P3MCQ9Re1T80J1ioncqduwys.webp'],['Gris Rústico','ELpGUFJg1svZL1jf9swu2ppcY40.webp'],['Incienso Pardo','Hl5cWh5wp511G5Y6bFSOjZnqipU.webp'],['Incienso','Paggo5P015vfhQT9WZ7UGxzfhXU.webp'],['Lapacho Brown','HgB3oSDMF07rkJKwJrE038ZrpM.webp'],['Lapacho','ycAYsdsnSBFYDC7acsb9wdRSwaU.webp'],['Nogal','Qs6okd4qCSKKHVriZERce6MpqI.webp'],['Roble americano','CtqosEZckskcDr7oVKoGclzVk.webp'],['Roble premium','YHm0awRraUCYAmbbRGRZjoTAtcg.webp'],['Roble suizo','jO3ohaMb2k0DHjySB9pTgAoWt4U.webp'],['Tamarindo','1hxBb3d1rThwm1A7tXiPvGgJ9iU.webp'],['Viraró','gqTSmPzlRy2HwU65uutXpZryWaI.webp'],
         ]],
-        ['id' => 'escaleras', 'n' => 'Escaleras', 'd' => 'Diseñamos y fabricamos escaleras a medida utilizando los materiales que comercializamos. Desde madera maciza hasta otros pisos de nuestra colección, podemos revestir cada escalón y crear narices personalizadas para lograr una terminación integrada y única.', 'img' => 'pp-escaleras.webp', 'items' => []],
+        ['id' => 'escaleras', 'n' => 'Escaleras', 'd' => 'Diseñamos y fabricamos escaleras a medida utilizando los materiales que comercializamos. Desde madera maciza hasta otros pisos de nuestra colección, podemos revestir cada escalón y crear narices personalizadas para lograr una terminación integrada y única.', 'img' => 'pp-escaleras.webp', 'img2' => 'pp-escaleras-voladizo.webp', 'items' => []],
         ['id' => 'marqueteria', 'n' => 'Marquetería, filetes y guardas', 'd' => 'Creamos pisos únicos en madera maciza con diseños totalmente personalizados. Desarrollamos cada proyecto junto a arquitectos, diseñadores y constructores para lograr piezas exclusivas que combinan artesanía, diseño y la belleza atemporal de la madera natural.', 'items' => []],
         ['id' => 'terminaciones', 'n' => 'Terminaciones', 'd' => 'Los detalles que completan cada proyecto. La terminación ideal para acompañar tu piso y lograr un resultado prolijo y completo: zócalos y perfiles en distintos materiales y alturas.', 'items' => []],
       ],
@@ -215,6 +215,7 @@ return [
       'img'    => 'pp-exteriores.webp',
       'hero'   => 'pp-exteriores.webp',
       'hero_pos' => '50% 72%',
+      'ambiente' => ['img' => 'pp-exteriores-terraza.webp', 'alt' => 'Terraza', 'pos' => '50% 62%'],
       'lineas' => [
         ['id' => 'deck-madera', 'n' => 'Decks de madera', 'd' => 'Revestimientos para exteriores que combinan estética, resistencia y durabilidad. Ideales para terrazas, balcones, jardines y áreas de piscina, ofrecen una excelente performance frente al sol, la humedad y el uso diario. Destacamos el Lapacho Natural Importado, una de las maderas más nobles y valoradas del mercado.', 'img' => 'mGmXnKxfMQXqmB9mQbkN53qB3Lo.webp', 'items' => [
           ['Lapacho','FU8gPFDT64Ijws0YwZ1mrxOm8Jo.webp'],

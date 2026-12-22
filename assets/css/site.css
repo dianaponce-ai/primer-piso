@@ -672,3 +672,15 @@ dialog .x { position: absolute; top: 14px; right: 14px; z-index: 2; width: 46px;
 .fin p { margin: 0; color: var(--tinta); font: 400 19px var(--f-tit); }
 .fin .actions { margin: 0; }
 @media (max-width: 900px) { .tiles { grid-template-columns: 1fr 1fr; } .metros { grid-template-columns: 1fr; } .datos { grid-template-columns: 1fr; } .fin .actions, .fin .btn { width: 100%; } }
+
+/* Foto de ambiente en la categoría */
+.cat-amb { padding-top: clamp(40px, 5vw, 72px); }
+.cat-amb figure { margin: 0; position: relative; }
+.cat-amb img { display: block; width: 100%; aspect-ratio: 16 / 7; object-fit: cover; background: var(--piedra); }
+.cat-amb figcaption { position: absolute; left: 18px; bottom: 16px; padding: 6px 12px; background: rgba(255,255,255,.9); color: var(--tinta); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+@media (max-width: 760px) { .cat-amb img { aspect-ratio: 4 / 3; } }
+
+.line-dos { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 1.6vw, 24px); }
+.line-dos .line-img { margin: 0; }
+.line-dos .line-img img { aspect-ratio: 4 / 5; max-height: none; height: 100%; }
+@media (max-width: 760px) { .line-dos { grid-template-columns: 1fr; } .line-dos .line-img img { aspect-ratio: 1; } }

@@ -14,6 +14,11 @@
   </div>
 </nav>
 
+<?php if (!empty($cat['ambiente'])): $am = $cat['ambiente']; ?>
+<section class="cat-amb">
+  <div class="wrap"><figure><img src="<?= e(media($am['img'], 1600)) ?>" alt="<?= e($am['alt']) ?>" style="object-position: <?= e($am['pos'] ?? '50% 50%') ?>" loading="lazy"><figcaption><?= e($am['alt']) ?></figcaption></figure></div>
+</section>
+<?php endif; ?>
 
 <?php foreach ($cat['lineas'] as $i => $l): $n = count($l['items']); ?>
 <section class="line" id="<?= e($l['id']) ?>">
@@ -38,6 +43,11 @@
             <span class="sw-n"><?= e($nom) ?></span>
           </button>
         <?php endforeach; ?>
+      </div>
+    <?php elseif (!empty($l['img']) && !empty($l['img2'])): ?>
+      <div class="line-dos">
+        <figure class="line-img"><img src="<?= e(media($l['img'], 1200)) ?>" alt="<?= e($l['n']) ?>" loading="lazy"></figure>
+        <figure class="line-img"><img src="<?= e(media($l['img2'], 1200)) ?>" alt="<?= e($l['n']) ?>" loading="lazy"></figure>
       </div>
     <?php elseif (!empty($l['img'])): ?>
       <figure class="line-img"><img src="<?= e(media($l['img'], 1600)) ?>" alt="<?= e($l['n']) ?>" loading="lazy"></figure>
