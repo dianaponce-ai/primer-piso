@@ -101,9 +101,11 @@ function crm_client(int $id): void
     $pending = array_values(array_filter($acts, fn($a) => !$a['done_at']));
     $done = array_values(array_filter($acts, fn($a) => $a['done_at']));
     $inq = rows('SELECT * FROM inquiries WHERE client_id = ? ORDER BY created_at DESC', [$id]);
+    correo_schema();
+    $mails = rows('SELECT id, subject, created_at, status, test_mode FROM emails WHERE client_id = ? ORDER BY created_at DESC, id DESC LIMIT 8', [$id]);
     $won = array_sum(array_map(fn($q) => $q['status'] === 'aceptado' && $q['currency'] === 'ARS' ? (float)$q['total'] : 0, $quotes));
     $open = array_sum(array_map(fn($q) => in_array($q['status'], QUOTE_OPEN, true) && $q['currency'] === 'ARS' ? (float)$q['total'] : 0, $quotes));
-    crm_render('client', compact('c', 'quotes', 'pending', 'done', 'inq', 'won', 'open') + ['nav' => 'clientes', 'title' => $c['name']]);
+    crm_render('client', compact('c', 'quotes', 'pending', 'done', 'inq', 'won', 'open', 'mails') + ['nav' => 'clientes', 'title' => $c['name']]);
 }
 
 function crm_client_form(?int $id = null): void
@@ -311,13 +313,13 @@ function crm_quote_send(int $id): void
             . '<p style="margin:28px 0"><a href="' . e($link) . '" style="background:#2e382f;color:#fff;padding:14px 22px;text-decoration:none;display:inline-block">Ver presupuesto</a></p>'
             . '<p style="color:#7b847e;font-size:13px">Total: ' . e(money($q['total'], $q['currency'])) . ($q['valid_until'] ? ' · Válido hasta ' . e(fecha($q['valid_until'])) : '') . '</p>'
             . '<p>' . e($me['name']) . '<br>Primer Piso</p>');
-        if (!send_mail($to, 'Presupuesto ' . $q['number'] . ' · Primer Piso', $html, $me['email'])) {
+        [$ok, $dest] = correo_send($client, $q, $me, $to, 'Presupuesto ' . $q['number'] . ' · Primer Piso', $msg, null, $html);
+        if (!$ok) {
             flash('No se pudo enviar el mail. Revisá la configuración de correo en Ajustes.', 'err');
             redirect('crm/presupuestos/' . $id);
         }
         update('quotes', $id, $set);
-        log_activity((int)$client['id'], 'email', 'Presupuesto ' . $q['number'] . ' enviado por email a ' . $to, $id);
-        flash('Presupuesto enviado a ' . $to . '.');
+        flash(correo_prueba() ? 'Modo prueba: el presupuesto te llegó a ' . $dest . ', no al cliente.' : 'Presupuesto enviado a ' . $to . '.');
     } else {
         update('quotes', $id, $set);
         log_activity((int)$client['id'], 'whatsapp', 'Presupuesto ' . $q['number'] . ' compartido por WhatsApp', $id);
@@ -580,4 +582,97 @@ function crm_search(): void
     if (count($clients) === 1 && !$quotes) redirect('crm/clientes/' . $clients[0]['id']);
     if (count($quotes) === 1 && !$clients) redirect('crm/presupuestos/' . $quotes[0]['id']);
     crm_render('search', ['s' => $s, 'clients' => $clients, 'quotes' => $quotes, 'title' => 'Buscar']);
+}
+
+/* ---------- Correo ---------- */
+
+function crm_mail_list(): void
+{
+    require_login();
+    correo_schema();
+    $f = input('f');
+    $sql = 'SELECT m.*, c.name client_name, q.number quote_number, u.name user_name FROM emails m LEFT JOIN clients c ON c.id = m.client_id LEFT JOIN quotes q ON q.id = m.quote_id LEFT JOIN users u ON u.id = m.user_id';
+    $p = [];
+    if ($f !== '') { $sql .= ' WHERE m.subject LIKE ? OR c.name LIKE ? OR m.to_email LIKE ?'; $p = ["%$f%", "%$f%", "%$f%"]; }
+    $mails = rows($sql . ' ORDER BY m.created_at DESC, m.id DESC LIMIT 200', $p);
+    crm_render('mail', ['mails' => $mails, 'f' => $f, 'test' => correo_prueba(), 'nav' => 'correo', 'title' => 'Correo']);
+}
+
+function crm_mail_compose(): void
+{
+    $me = require_login();
+    correo_schema();
+    $cid = (int)input('cliente');
+    $qid = (int)input('presupuesto');
+    $backIn = (string)input('back');
+    $safeBack = preg_match('#^crm(/[a-z0-9/_-]*)?$#', $backIn) ? $backIn : '';
+    $client = $cid ? row('SELECT * FROM clients WHERE id = ?', [$cid]) : null;
+    $quote = $qid ? row('SELECT * FROM quotes WHERE id = ?', [$qid]) : null;
+    if ($quote && !$client) $client = row('SELECT * FROM clients WHERE id = ?', [$quote['client_id']]);
+    $templates = rows('SELECT * FROM mail_templates ORDER BY position, id');
+
+    if (method() === 'POST') {
+        csrf_check();
+        if (!$client) { flash('Elegí un cliente.', 'err'); redirect('crm/correo/nuevo'); }
+        $to = trim((string)input('to'));
+        $subject = trim((string)input('subject'));
+        $body = trim((string)input('body'));
+        $back = 'crm/correo/nuevo?cliente=' . $client['id'] . ($quote ? '&presupuesto=' . $quote['id'] : '');
+        if (!filter_var($to, FILTER_VALIDATE_EMAIL)) { flash('Revisá el email del destinatario.', 'err'); redirect($back); }
+        if ($subject === '' || $body === '') { flash('Completá el asunto y el mensaje.', 'err'); redirect($back); }
+        $vars = correo_vars($client, $quote, $me);
+        [$ok, $dest] = correo_send($client, $quote, $me, $to, correo_fill($subject, $vars), correo_fill($body, $vars), (int)input('template_id') ?: null);
+        if (!$ok) { flash('No se pudo enviar. Revisá la configuración de correo.', 'err'); redirect($back); }
+        flash(correo_prueba() ? 'Modo prueba: el correo te llegó a ' . $dest . '.' : 'Correo enviado a ' . $dest . '.');
+        redirect($safeBack ?: 'crm/clientes/' . $client['id']);
+    }
+
+    $tpl = null;
+    $tid = (int)input('plantilla');
+    foreach ($templates as $t) if ((int)$t['id'] === $tid) $tpl = $t;
+    $vars = correo_vars($client, $quote, $me);
+    $clientQuotes = $client ? rows('SELECT id, number, title FROM quotes WHERE client_id = ? ORDER BY created_at DESC', [$client['id']]) : [];
+    $clients = $client ? [] : rows("SELECT id, name, email FROM clients WHERE email IS NOT NULL AND email <> '' ORDER BY name");
+    crm_render('mail_compose', [
+        'client' => $client, 'quote' => $quote, 'templates' => $templates, 'tpl' => $tpl, 'clients' => $clients, 'clientQuotes' => $clientQuotes,
+        'subject' => $tpl ? correo_fill($tpl['subject'], $vars) : '', 'body' => $tpl ? correo_fill($tpl['body'], $vars) : '',
+        'test' => correo_prueba(), 'back' => $safeBack, 'nav' => 'correo', 'title' => 'Nuevo correo',
+    ]);
+}
+
+function crm_mail_view(int $id): void
+{
+    require_login();
+    correo_schema();
+    $m = row('SELECT m.*, c.name client_name, q.number quote_number, u.name user_name FROM emails m LEFT JOIN clients c ON c.id = m.client_id LEFT JOIN quotes q ON q.id = m.quote_id LEFT JOIN users u ON u.id = m.user_id WHERE m.id = ?', [$id]);
+    if (!$m) site_404();
+    crm_render('mail_view', ['m' => $m, 'nav' => 'correo', 'title' => $m['subject']]);
+}
+
+function crm_mail_templates(): void
+{
+    require_admin();
+    correo_schema();
+    if (method() === 'POST') {
+        csrf_check();
+        $act = input('act');
+        $id = (int)input('id');
+        if ($act === 'modo') {
+            setting_set('correo_modo', input('modo') === 'real' ? 'real' : 'prueba');
+            flash(input('modo') === 'real' ? 'Los correos ahora llegan a los clientes.' : 'Modo prueba activado: los correos te llegan a vos.');
+        } elseif ($act === 'save') {
+            $d = ['name' => mb_substr(trim((string)input('name')), 0, 120), 'subject' => mb_substr(trim((string)input('subject')), 0, 200), 'body' => trim((string)input('body')), 'updated_at' => now()];
+            if ($d['name'] === '' || $d['subject'] === '' || $d['body'] === '') { flash('Completá nombre, asunto y mensaje.', 'err'); redirect('crm/correo/plantillas' . ($id ? '?editar=' . $id : '?nueva=1')); }
+            if ($id) { update('mail_templates', $id, $d); flash('Plantilla guardada.'); }
+            else { insert('mail_templates', $d + ['position' => (int)val('SELECT COALESCE(MAX(position), 0) + 1 FROM mail_templates'), 'created_at' => now()]); flash('Plantilla creada.'); }
+        } elseif ($act === 'delete' && $id) {
+            q('DELETE FROM mail_templates WHERE id = ?', [$id]);
+            flash('Plantilla eliminada.');
+        }
+        redirect('crm/correo/plantillas');
+    }
+    $templates = rows('SELECT * FROM mail_templates ORDER BY position, id');
+    $edit = null;
+    if ((int)input('editar')) $edit = row('SELECT * FROM mail_templates WHERE id = ?', [(int)input('editar')]);
+    crm_render('mail_templates', ['templates' => $templates, 'edit' => $edit, 'nueva' => (bool)input('nueva'), 'test' => correo_prueba(), 'nav' => 'plantillas', 'title' => 'Plantillas de correo']);
 }

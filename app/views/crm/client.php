@@ -13,7 +13,7 @@ $back = 'crm/clientes/' . $c['id'];
   </div>
   <div class="ph-act">
     <?php if ($wa): ?><a class="b b-wa" href="<?= e($wa) ?>" target="_blank" rel="noopener"><?= icon('wa', 16) ?> WhatsApp</a><?php endif; ?>
-    <?php if ($c['email']): ?><a class="b" href="mailto:<?= e($c['email']) ?>"><?= icon('mail', 16) ?> Email</a><?php endif; ?>
+    <?php if ($c['email']): ?><a class="b" href="<?= url('crm/correo/nuevo') ?>?cliente=<?= $c['id'] ?>"><?= icon('mail', 16) ?> Correo</a><?php endif; ?>
     <a class="b" href="<?= url('crm/clientes/' . $c['id'] . '/editar') ?>"><?= icon('edit', 16) ?> Editar</a>
     <a class="b b-primary" href="<?= url('crm/presupuestos/nuevo') ?>?cliente=<?= $c['id'] ?>"><?= icon('plus', 16) ?> Presupuesto</a>
   </div>
@@ -106,6 +106,14 @@ $back = 'crm/clientes/' . $c['id'];
       </ul>
     </section>
     <?php if ($inq): ?>
+    <section class="card">
+      <header class="card-h"><h2>Correos</h2><?php if ($c['email']): ?><a class="lnk" href="<?= url('crm/correo/nuevo') ?>?cliente=<?= $c['id'] ?>"><?= icon('plus', 14) ?> Escribir</a><?php endif; ?></header>
+      <?php if (!$mails): ?><p class="empty"><?= $c['email'] ? 'Todavía no le escribiste.' : 'Cargá un email en los datos para poder escribirle.' ?></p><?php else: ?>
+      <ul class="mail-list">
+        <?php foreach ($mails as $m): ?><li><a href="<?= url('crm/correo/' . $m['id']) ?>"><b><?= e(mb_strimwidth($m['subject'], 0, 46, '…')) ?><?php if ($m['test_mode']): ?> <span class="tag-test">Prueba</span><?php endif; ?></b><span><?= e(hace($m['created_at'])) ?></span></a></li><?php endforeach; ?>
+      </ul>
+      <?php endif; ?>
+    </section>
     <section class="card">
       <header class="card-h"><h2>Consultas</h2></header>
       <ul class="feed feed-s">

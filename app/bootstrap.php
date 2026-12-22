@@ -30,6 +30,7 @@ require APP . '/lib/db.php';
 require APP . '/lib/auth.php';
 require APP . '/lib/mailer.php';
 require APP . '/lib/crm.php';
+require APP . '/lib/correo.php';
 
 function cfg(string $key, $default = null)
 {

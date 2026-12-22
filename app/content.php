@@ -213,8 +213,8 @@ return [
       'lead'   => 'Decks y revestimientos que llevan la textura y apariencia de la madera a terrazas, balcones, jardines y fachadas. Distintas opciones según el uso, el clima y el mantenimiento que quieras.',
       'resumen'=> 'Productos para exteriores que combinan diseño, resistencia y bajo mantenimiento. Ideales para terrazas, balcones, jardines, fachadas y espacios al aire libre.',
       'img'    => 'pp-exteriores.webp',
-      'hero'   => 'pp-exteriores.webp',
-      'hero_pos' => '50% 72%',
+      'hero'   => 'pp-exteriores-banner.webp',
+      'hero_pos' => '74% 50%',
       'ambiente' => ['img' => 'pp-exteriores-terraza.webp', 'alt' => 'Terraza', 'pos' => '50% 62%'],
       'lineas' => [
         ['id' => 'deck-madera', 'n' => 'Decks de madera', 'd' => 'Revestimientos para exteriores que combinan estética, resistencia y durabilidad. Ideales para terrazas, balcones, jardines y áreas de piscina, ofrecen una excelente performance frente al sol, la humedad y el uso diario. Destacamos el Lapacho Natural Importado, una de las maderas más nobles y valoradas del mercado.', 'img' => 'mGmXnKxfMQXqmB9mQbkN53qB3Lo.webp', 'items' => [

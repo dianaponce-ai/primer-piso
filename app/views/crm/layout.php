@@ -6,11 +6,13 @@ $items = [
     'clientes' => ['crm/clientes', 'Clientes', 'users'],
     'presupuestos' => ['crm/presupuestos', 'Presupuestos', 'doc'],
     'seguimientos' => ['crm/seguimientos', 'Seguimientos', 'cal'],
+    'correo' => ['crm/correo', 'Correo', 'send'],
     'catalogo' => ['crm/catalogo', 'Catálogo', 'box'],
 ];
 $conf = $isAdmin ? [
     'usuarios' => ['crm/usuarios', 'Usuarios', 'users'],
     'ajustes' => ['crm/ajustes', 'Presupuestos y avisos', 'gear'],
+    'plantillas' => ['crm/correo/plantillas', 'Plantillas de correo', 'doc'],
     'cuenta' => ['crm/cuenta', 'Mi cuenta', 'eye'],
 ] : ['cuenta' => ['crm/cuenta', 'Mi cuenta', 'eye']];
 $fl = flash();

@@ -65,6 +65,10 @@ $routes = [
     'crm/cuenta'             => 'crm_account',
     'crm/buscar'             => 'crm_search',
     'crm/api/productos'      => 'crm_api_products',
+    'crm/correo'             => 'crm_mail_list',
+    'crm/correo/nuevo'       => 'crm_mail_compose',
+    'crm/correo/plantillas'  => 'crm_mail_templates',
+    'crm/correo/(\d+)'       => 'crm_mail_view',
 ];
 
 foreach ($routes as $pattern => $handler) {

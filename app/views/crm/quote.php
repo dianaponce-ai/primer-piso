@@ -15,6 +15,7 @@ $back = 'crm/presupuestos/' . $q['id'];
   <div class="ph-act">
     <a class="b" href="<?= url('crm/presupuestos/' . $q['id'] . '/editar') ?>"><?= icon('edit', 16) ?> Editar</a>
     <form method="post" action="<?= url('crm/presupuestos/' . $q['id'] . '/duplicar') ?>"><?= csrf_field() ?><button class="b"><?= icon('copy', 16) ?> Duplicar</button></form>
+    <?php if (!empty($client['email'])): ?><a class="b" href="<?= url('crm/correo/nuevo') ?>?presupuesto=<?= $q['id'] ?>&back=<?= e(urlencode('crm/presupuestos/' . $q['id'])) ?>"><?= icon('mail', 16) ?> Correo</a><?php endif; ?>
     <button class="b b-primary" data-open="send"><?= icon('send', 16) ?> Enviar</button>
   </div>
 </header>
