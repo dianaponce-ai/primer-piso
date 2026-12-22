@@ -8,8 +8,9 @@ if (cv && PP.amb) iniciar();
 
 function iniciar() {
   const cat = PP.cat, A = PP.amb;
-  const estado = { sup: 'piso', piso: cat[A.pisos[0]].items[0].id, pared: null };
   const prod = id => PP.prods?.[id];
+  const ini = A.inicio && prod(A.inicio) && A.pisos.includes(prod(A.inicio).lid) ? A.inicio : cat[A.pisos[0]].items[0].id;
+  const estado = { sup: 'piso', piso: ini, pared: null };
   const carga = $('#amb-carga');
   let R = null;
 
@@ -45,6 +46,7 @@ function iniciar() {
 
   // Opciones
   const tira = $('#tira'), sp = $('#linea-piso'), sw = $('#linea-pared');
+  if (prod(ini)) sp.value = prod(ini).lid;
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const pintarTira = () => {
     const lid = estado.sup === 'piso' ? sp.value : sw.value;
