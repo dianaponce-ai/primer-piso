@@ -12,14 +12,14 @@
   <button class="x" type="button" data-close aria-label="Cerrar"><?= icon('x', 24) ?></button>
   <div class="menu-c">
     <?php foreach ($c['categorias'] as $slug => $cat): ?>
-      <a href="<?= url('categoria/' . $slug) ?>"><img src="<?= e(media($cat['img'], 600)) ?>" alt="" loading="lazy"><span><?= e($slug === 'revestimientos' ? 'Revestimientos' : $cat['nombre']) ?></span></a>
+      <a href="<?= url('categoria/' . $slug) ?>"><img src="<?= e(media($cat['img'], 600)) ?>" alt="" loading="lazy"><span><?= e($slug === 'revestimientos' ? 'Revestimientos de interior' : $cat['nombre']) ?></span></a>
     <?php endforeach; ?>
   </div>
   <ul class="menu-l">
     <li><a href="<?= url('obras') ?>">Obras</a></li>
-    <li><a href="<?= url('showroom') ?>">Showroom</a></li>
     <li><a href="<?= url('nosotros') ?>">Nosotros</a></li>
     <li><a href="<?= url('profesionales') ?>">Profesionales</a></li>
+    <li><a href="<?= url('showroom') ?>">Showroom</a></li>
     <li><a href="<?= url('preguntas-frecuentes') ?>">Preguntas frecuentes</a></li>
     <li><a href="<?= url('contacto') ?>">Contacto</a></li>
   </ul>

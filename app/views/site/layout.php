@@ -62,10 +62,11 @@ $menu = [
 
 <?php
 $cats = $c['categorias'];
-$mega = ['pisos' => 'Pisos', 'exteriores' => 'Exteriores', 'revestimientos' => 'Revestimientos'];
+$mega = ['pisos' => 'Pisos', 'exteriores' => 'Exteriores', 'revestimientos' => 'Revestimientos de interior'];
 ?>
 <header class="hd" id="hd">
   <nav class="wrap hd-in" aria-label="Principal">
+    <a class="brand" href="<?= url() ?>" aria-label="Primer Piso, inicio"><img src="<?= asset('img/logo.png') ?>" alt="Primer Piso" width="200" height="38"></a>
     <ul class="hd-l">
       <?php foreach ($mega as $slug => $label): $cat = $cats[$slug]; ?>
       <li class="has-mega">
@@ -87,13 +88,12 @@ $mega = ['pisos' => 'Pisos', 'exteriores' => 'Exteriores', 'revestimientos' => '
         </div></div>
       </li>
       <?php endforeach; ?>
+      <?php foreach (['obras' => 'Obras', 'nosotros' => 'Nosotros', 'profesionales' => 'Profesionales', 'showroom' => 'Showroom', 'preguntas-frecuentes' => 'Preguntas frecuentes', 'contacto' => 'Contacto'] as $ruta => $label): ?>
+      <li><a href="<?= url($ruta) ?>"<?= $nav === $ruta || ($ruta === 'preguntas-frecuentes' && $nav === 'faq') ? ' aria-current="page"' : '' ?>><?= e($label) ?></a></li>
+      <?php endforeach; ?>
     </ul>
-    <a class="brand" href="<?= url() ?>" aria-label="Primer Piso, inicio"><img src="<?= asset('img/logo.png') ?>" alt="Primer Piso" width="200" height="38"></a>
     <ul class="hd-r">
-      <li><a href="<?= url('obras') ?>"<?= $nav === 'obras' ? ' aria-current="page"' : '' ?>>Obras</a></li>
-      <li><a href="<?= url('nosotros') ?>"<?= $nav === 'nosotros' ? ' aria-current="page"' : '' ?>>Nosotros</a></li>
-      <li><a href="<?= url('showroom') ?>"<?= $nav === 'showroom' ? ' aria-current="page"' : '' ?>>Showroom</a></li>
-      <li><button class="mu-btn" type="button" data-open="d-muestras"><?= icon('stack', 18) ?><span>Muestras</span> <b class="mu-n">0</b></button></li>
+      <li><button class="mu-btn" type="button" data-open="d-muestras" aria-label="Muestras guardadas" title="Muestras"><?= icon('stack', 18) ?><span class="vh">Muestras</span> <b class="mu-n">0</b></button></li>
       <li><a class="btn btn-wa btn-sm" href="#cotizar">Cotizar</a></li>
     </ul>
     <button class="burger" type="button" data-open="d-menu" aria-label="Abrir menú"><?= icon('menu', 24) ?></button>
