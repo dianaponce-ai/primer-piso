@@ -65,8 +65,8 @@ return [
   'showroom' => [
     'titulo' => '300 m² en dos pisos, en una esquina de Núñez.',
     'texto'  => 'La textura, el color y la calidez de un piso se descubren mejor en persona. Vení a ver y tocar los materiales, comparar opciones y llevarte muestras para elegir con tranquilidad.',
-    'img'    => 'X99kGVxsh2Hk1TMR2LwKBoUzsHU.webp',
-    'img2'   => 'xDMDjWZgRCqntfq9DGHU4EWl80.webp',
+    'img'    => 'pp-asesoria.webp',
+    'img2'   => 'pp-showroom-calle.webp',
     'puntos' => [
       ['t' => 'Ver el color de verdad', 'd' => 'El mismo piso puede verse diferente según la luz. Por eso podés verlo con luz natural y artificial antes de elegir.'],
       ['t' => 'Sentir la textura', 'd' => 'Tocá las distintas terminaciones y descubrí las diferencias entre una superficie lisa, cepillada, con poro abierto o más rústica.'],
@@ -121,7 +121,7 @@ return [
       'Cada asesoramiento es personal: miramos el espacio, las necesidades y el estilo de vida de cada cliente, con tiempo y en un ambiente cálido, con un equipo preparado para acompañarte.',
       'Nos ocupamos de todo: asesoramiento antes y después de la compra, colocación con garantía de 10 años y diseños a medida, con una sola coordinación de principio a fin.',
     ],
-    'imgs' => ['Tb9TvxoG5C3kcN7yJIdAgpdwho.webp', 'xBOTcJ4f7ltLBVdNaR8AF3ybwQ.webp'],
+    'imgs' => ['pp-clienta-bolsa.webp', 'xBOTcJ4f7ltLBVdNaR8AF3ybwQ.webp'],
   ],
 
   'testimonios' => [
@@ -220,7 +220,7 @@ return [
         ['id' => 'deck-madera', 'n' => 'Decks de madera', 'd' => 'Revestimientos para exteriores que combinan estética, resistencia y durabilidad. Ideales para terrazas, balcones, jardines y áreas de piscina, ofrecen una excelente performance frente al sol, la humedad y el uso diario. Destacamos el Lapacho Natural Importado, una de las maderas más nobles y valoradas del mercado.', 'img' => 'mGmXnKxfMQXqmB9mQbkN53qB3Lo.webp', 'items' => [
           ['Lapacho','FU8gPFDT64Ijws0YwZ1mrxOm8Jo.webp'],
         ]],
-        ['id' => 'deck-wpc', 'n' => 'Decks de WPC', 'd' => 'La estética de la madera con el bajo mantenimiento del WPC. Una opción resistente a la intemperie, estable y pensada para exteriores de uso intensivo, en distintos colores y terminaciones.', 'items' => [
+        ['id' => 'deck-wpc', 'n' => 'Decks de WPC', 'banner' => 'pp-wpc-muestras.webp', 'd' => 'La estética de la madera con el bajo mantenimiento del WPC. Una opción resistente a la intemperie, estable y pensada para exteriores de uso intensivo, en distintos colores y terminaciones.', 'items' => [
           ['Ébano','Uwer4OWZxuPurZ1k12XFyVvcv3o.webp'],['Fresno nórdico','Z1ShTtCkP47xC5d2FDDlICYlk2A.webp'],['Gris clásico','4dgbhzv9ipIA43SNwHAIGdpqyVQ.webp'],['Gris nevado','KYChZtAguPWYbZtU47bRdKzxzoc.webp'],['Lapacho','GqPzx0QX8HyezcIM6xDLdL6OA8.webp'],['Roble clásico','d7p6qHvm4SkGrjZaLLfzzkPH6k.webp'],['Roble natural','6EArVNVpciX17u1nAsvvaGoX8M.webp'],['Tamarindo','XBc5PraT3YaXptpAkdHvf8hfm5Q.webp'],['Teak','UeP3czb3K1ab0CeHnftJ2Mrw.webp'],['Visón','DW1BkOKjTLjDkw96RhuPckX6HVg.webp'],
         ]],
         ['id' => 'revestimiento-exterior', 'n' => 'Revestimientos de exterior', 'd' => 'Wall Panel WPC, sidings, machimbres y tirantes estructurales en distintas medidas para fachadas y espacios exteriores. Diseñados para aportar estética, resistencia y bajo mantenimiento, con terminaciones modernas y duraderas para proyectos residenciales y comerciales.', 'items' => [

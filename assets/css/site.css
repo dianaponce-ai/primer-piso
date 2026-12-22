@@ -709,3 +709,4 @@ dialog .x { position: absolute; top: 14px; right: 14px; z-index: 2; width: 46px;
 
 @media (max-width: 1000px) { .topbar-in { justify-content: flex-start; padding-left: var(--g); padding-right: var(--g); } }
 .line-dos .line-img:first-child img { object-position: 30% 55%; }
+.swatches .line-banner { grid-column: 1 / -1; margin: 0 0 8px; } .line-banner img { width: 100%; aspect-ratio: 21 / 8; object-fit: cover; object-position: 50% 55%; }

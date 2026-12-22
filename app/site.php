@@ -195,3 +195,10 @@ function public_quote(string $token): void
     $items = rows('SELECT * FROM quote_items WHERE quote_id = ? ORDER BY position, id', [$q['id']]);
     echo view('site/presupuesto', ['q' => $q, 'client' => $client, 'items' => $items, 'c' => content(), 'ok' => isset($_GET['ok'])]);
 }
+
+function public_quote_pdf(string $token): void
+{
+    $q = row('SELECT * FROM quotes WHERE token = ?', [$token]);
+    if (!$q || $q['status'] === 'borrador') site_404();
+    quote_pdf_send($q);
+}

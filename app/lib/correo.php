@@ -1,7 +1,7 @@
 <?php
 /**
  * Correo del CRM: escribir a clientes con plantillas y guardar cada envío en su ficha.
- * Modo prueba (por defecto): cada correo le llega a quien lo escribe, nunca al cliente.
+ * Modo prueba (opcional): cada correo le llega a quien lo escribe, nunca al cliente.
  */
 
 const MAIL_VARS = [
@@ -41,13 +41,13 @@ function correo_schema(): void
         ];
         foreach ($t as $i => [$n, $s, $b]) insert('mail_templates', ['name' => $n, 'subject' => $s, 'body' => $b, 'position' => $i, 'created_at' => now(), 'updated_at' => now()]);
     }
-    if (setting('correo_modo') === null) setting_set('correo_modo', 'prueba');
+    if (setting('correo_modo') === null) setting_set('correo_modo', 'real');
     setting_set('correo_v1', now());
 }
 
 function correo_prueba(): bool
 {
-    return setting('correo_modo', 'prueba') !== 'real';
+    return setting('correo_modo', 'real') === 'prueba';
 }
 
 function correo_vars(?array $client, ?array $quote, array $me): array

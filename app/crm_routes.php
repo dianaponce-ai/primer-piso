@@ -676,3 +676,11 @@ function crm_mail_templates(): void
     if ((int)input('editar')) $edit = row('SELECT * FROM mail_templates WHERE id = ?', [(int)input('editar')]);
     crm_render('mail_templates', ['templates' => $templates, 'edit' => $edit, 'nueva' => (bool)input('nueva'), 'test' => correo_prueba(), 'nav' => 'plantillas', 'title' => 'Plantillas de correo']);
 }
+
+function crm_quote_pdf(int $id): void
+{
+    require_login();
+    $q = row('SELECT * FROM quotes WHERE id = ?', [$id]);
+    if (!$q) site_404();
+    quote_pdf_send($q);
+}

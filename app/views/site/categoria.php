@@ -37,6 +37,7 @@
     <?php if ($n && !empty($l['img'])): ?><figure class="line-img line-img-s"><img src="<?= e(media($l['img'], 1600)) ?>" alt="<?= e($l['n']) ?>" loading="lazy"></figure><?php endif; ?>
     <?php if ($n): ?>
       <div class="swatches">
+        <?php if (!empty($l['banner'])): ?><figure class="line-img line-banner"><img src="<?= e(media($l['banner'], 1800)) ?>" alt="Muestrario de <?= e($l['n']) ?> en el showroom" loading="lazy"></figure><?php endif; ?>
         <?php foreach ($l['items'] as [$nom, $img]): ?>
           <button type="button" class="sw" data-p="<?= e($l['id'] . '-' . slug($nom)) ?>">
             <span class="sw-img"><img src="<?= e(media($img, 500)) ?>" alt="<?= e($nom . ', ' . $l['n']) ?>" loading="lazy"></span>

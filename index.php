@@ -36,6 +36,7 @@ $routes = [
     'sitemap\.xml'           => 'site_sitemap',
     'robots\.txt'            => 'site_robots',
     'p/([A-Za-z0-9_-]{16,40})' => 'public_quote',
+    'p/([A-Za-z0-9_-]{16,40})/pdf' => 'public_quote_pdf',
 
     'crm'                    => 'crm_dashboard',
     'crm/ingresar'           => 'crm_login',
@@ -55,6 +56,7 @@ $routes = [
     'crm/presupuestos/(\d+)/estado' => 'crm_quote_status',
     'crm/presupuestos/(\d+)/duplicar' => 'crm_quote_duplicate',
     'crm/presupuestos/(\d+)/eliminar' => 'crm_quote_delete',
+    'crm/presupuestos/(\d+)/pdf' => 'crm_quote_pdf',
     'crm/seguimientos'       => 'crm_followups',
     'crm/seguimientos/nuevo' => 'crm_activity_add',
     'crm/seguimientos/(\d+)/hecho' => 'crm_activity_done',

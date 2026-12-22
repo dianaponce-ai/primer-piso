@@ -19,7 +19,7 @@ $tax = $net * (float)$q['tax_pct'] / 100;
 <body>
 <div class="qbar no-print">
   <span><?= status_badge($q['status']) ?></span>
-  <button class="qb" onclick="window.print()"><?= icon('print', 16) ?> Imprimir o guardar PDF</button>
+  <a class="qb" href="<?= url('p/' . $q['token'] . '/pdf') ?>"><?= icon('print', 16) ?> Descargar PDF</a>
 </div>
 <article class="sheet">
   <header class="q-hd">

@@ -70,7 +70,7 @@ $back = 'crm/presupuestos/' . $q['id'];
         <p class="muted small">El link se activa cuando el presupuesto se envía.</p>
       <?php endif; ?>
       <div class="copy-row"><input readonly value="<?= e($link) ?>" id="qlink" aria-label="Link del presupuesto"><button class="b" data-copy="#qlink"><?= icon('copy', 14) ?></button></div>
-      <div class="row-act"><a class="b b-sm" href="<?= url('p/' . $q['token']) ?>" target="_blank" rel="noopener"><?= icon('eye', 14) ?> Vista del cliente</a><a class="b b-sm" href="<?= url('p/' . $q['token']) ?>" target="_blank" rel="noopener"><?= icon('print', 14) ?> PDF</a></div>
+      <div class="row-act"><a class="b b-sm" href="<?= url('p/' . $q['token']) ?>" target="_blank" rel="noopener"><?= icon('eye', 14) ?> Vista del cliente</a><a class="b b-sm" href="<?= url('crm/presupuestos/' . $q['id'] . '/pdf') ?>"><?= icon('print', 14) ?> PDF</a></div>
     </section>
 
     <section class="card">

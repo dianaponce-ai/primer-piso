@@ -73,8 +73,8 @@ $total = array_sum(array_map(fn($l) => count($l['items']), $cat));
 <section class="sec persona">
   <div class="wrap dos">
     <div class="p-f">
-      <img src="<?= e(media($S['img'], 1200)) ?>" alt="Showroom de Primer Piso en Núñez" loading="lazy">
-      <img class="sobre" src="<?= e(media($S['img2'], 800)) ?>" alt="Muestras sobre la mesa de asesoramiento" loading="lazy">
+      <img src="<?= e(media($S['img'], 1200)) ?>" alt="Asesoramiento en la mesa del showroom" loading="lazy">
+      <img class="sobre" src="<?= e(media($S['img2'], 800)) ?>" alt="Showroom de Primer Piso sobre Av. del Libertador" loading="lazy">
     </div>
     <div>
       <h2><?= e($c['persona']) ?></h2>

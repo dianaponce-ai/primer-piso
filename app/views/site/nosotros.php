@@ -13,7 +13,7 @@
   <div class="wrap"><dl class="cifras cifras-wide"><?php foreach ($c['cifras'] as $f): ?><div><dt><?= e($f['n']) ?></dt><dd><?= e($f['l']) ?></dd></div><?php endforeach; ?></dl></div>
 </section>
 <section class="cara inv">
-  <figure class="cara-f"><img src="<?= e(media($N['imgs'][0], 1400)) ?>" alt="Equipo de Primer Piso en obra" loading="lazy"></figure>
+  <figure class="cara-f"><img src="<?= e(media($N['imgs'][0], 1400)) ?>" alt="Clienta guardando una muestra en la bolsa de Primer Piso" loading="lazy"></figure>
   <div class="cara-t">
     <h2><?= e($N['bajada']) ?></h2>
     <ul class="ok"><?php foreach ($c['pilares'] as $p): ?><li><?= icon('check', 20) ?><span><b><?= e($p['t']) ?>.</b> <?= e($p['d']) ?></span></li><?php endforeach; ?></ul>
