@@ -34,6 +34,7 @@ $routes = [
     'contacto'               => 'site_contacto',
     'consulta'               => 'site_consulta',
     'sitemap\.xml'           => 'site_sitemap',
+    'robots\.txt'            => 'site_robots',
     'p/([A-Za-z0-9_-]{16,40})' => 'public_quote',
 
     'crm'                    => 'crm_dashboard',

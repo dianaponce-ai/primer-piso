@@ -8,6 +8,7 @@ return [
     'base_path' => '',                           // '' si el sitio está en la raíz del dominio
     'timezone'  => 'America/Argentina/Buenos_Aires',
     'debug'     => false,
+    'noindex'   => false,                        // true en sitios de prueba: no indexa y no carga GTM ni el píxel
 
     // Base de datos MySQL de Hostinger (hPanel > Bases de datos > MySQL)
     'db' => [

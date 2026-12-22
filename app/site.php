@@ -123,6 +123,13 @@ function site_consulta(): void
     exit;
 }
 
+function site_robots(): void
+{
+    header('Content-Type: text/plain; charset=utf-8');
+    echo cfg('noindex') ? "User-agent: *\nDisallow: /\n" : "User-agent: *\nDisallow: /crm\nDisallow: /p/\nSitemap: " . rtrim((string)cfg('app_url', ''), '/') . "/sitemap.xml\n";
+    exit;
+}
+
 function site_sitemap(): void
 {
     header('Content-Type: application/xml; charset=utf-8');

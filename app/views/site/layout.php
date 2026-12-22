@@ -1,7 +1,7 @@
 <?php
 $E = $c['empresa'];
-$gtm = setting('gtm_id') ?: cfg('tracking.gtm_id');
-$pixel = setting('meta_pixel_id') ?: cfg('tracking.meta_pixel_id');
+$gtm = cfg('noindex') ? '' : (setting('gtm_id') ?: cfg('tracking.gtm_id'));
+$pixel = cfg('noindex') ? '' : (setting('meta_pixel_id') ?: cfg('tracking.meta_pixel_id'));
 $appUrl = rtrim((string)cfg('app_url', 'https://primerpiso.ar'), '/');
 $canon = $appUrl . '/' . trim(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?? '', '/');
 $menu = [
@@ -21,6 +21,7 @@ $menu = [
 <title><?= e($title) ?></title>
 <meta name="description" content="<?= e($desc) ?>">
 <link rel="canonical" href="<?= e($canon) ?>">
+<?php if (cfg('noindex')): ?><meta name="robots" content="noindex, nofollow"><?php endif; ?>
 <meta property="og:type" content="website">
 <meta property="og:title" content="<?= e($title) ?>">
 <meta property="og:description" content="<?= e($desc) ?>">
