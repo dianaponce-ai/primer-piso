@@ -25,7 +25,7 @@ return [
     'mail' => [
         'from'      => 'info@primerpiso.ar',
         'from_name' => 'Primer Piso',
-        'notify'    => 'info@primerpiso.ar',     // recibe consultas y aceptaciones
+        'notify'    => 'info@primerpisoflooring.com.ar',     // recibe consultas y aceptaciones
         // SMTP recomendado (Hostinger: smtp.hostinger.com, 465, ssl). Vacío = mail() de PHP.
         'smtp_host'   => '',
         'smtp_port'   => 465,

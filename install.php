@@ -45,7 +45,7 @@ function install_seed(): void
         'quote_valid_days' => '15',
         'quote_tax' => '0',
         'followup_days' => '3',
-        'notify_email' => (string)cfg('mail.notify', 'info@primerpiso.ar'),
+        'notify_email' => (string)cfg('mail.notify', 'info@primerpisoflooring.com.ar'),
         'gtm_id' => (string)cfg('tracking.gtm_id', ''),
         'meta_pixel_id' => (string)cfg('tracking.meta_pixel_id', ''),
         'quote_intro' => "Gracias por elegirnos. Te compartimos la propuesta para tu proyecto, armada a partir de lo que conversamos.",

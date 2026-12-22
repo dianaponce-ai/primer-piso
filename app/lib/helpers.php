@@ -236,3 +236,9 @@ function icon(string $n, int $s = 18): string
     ][$n] ?? '';
     return '<svg class="i" width="' . $s . '" height="' . $s . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . $p . '</svg>';
 }
+
+/** Correo que recibe las consultas del sitio y las aceptaciones de presupuestos. */
+function notify_email(): string
+{
+    return (string)(setting('notify_email') ?: cfg('mail.notify', 'info@primerpisoflooring.com.ar'));
+}

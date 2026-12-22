@@ -72,7 +72,7 @@ function site_contacto(): void
                 'utm' => $utm ? mb_substr(http_build_query($utm), 0, 255) : null, 'status' => 'nueva', 'created_at' => now(),
             ]);
             log_activity($cid, 'sistema', 'Consulta desde el sitio' . ($old['interest'] ? ' · ' . $old['interest'] : '') . "\n" . $old['message']);
-            $to = setting('notify_email') ?: cfg('mail.notify', 'info@primerpiso.ar');
+            $to = notify_email();
             if ($to) {
                 $html = mail_layout('Nueva consulta desde el sitio',
                     '<p><b>' . e($old['name']) . '</b>' . ($old['company'] ? ' · ' . e($old['company']) : '') . '<br>'
@@ -119,6 +119,14 @@ function site_consulta(): void
         'utm' => $utm ? mb_substr(http_build_query($utm), 0, 255) : null, 'status' => 'nueva', 'created_at' => now(),
     ]);
     log_activity($cid, 'sistema', 'Consulta desde el cotizador del sitio (sigue por ' . ($canal === 'email' ? 'email' : 'WhatsApp') . ")\n" . $msg);
+    if ($to = notify_email()) {
+        $html = mail_layout($muestras && !$que ? 'Nuevo pedido de muestras' : 'Nueva consulta desde el cotizador',
+            '<p><b>' . e($nombre ?: 'Sin nombre') . '</b>' . ($contacto ? '<br>' . e($contacto) : '') . (input('pro') ? '<br>Profesional' : '') . '</p>'
+            . '<p style="white-space:pre-line">' . e($msg ?: 'Consulta rápida desde el sitio') . '</p>'
+            . '<p>Sigue por ' . ($canal === 'email' ? 'email' : 'WhatsApp') . '.</p>'
+            . '<p><a href="' . e(rtrim((string)cfg('app_url'), '/') . '/crm/clientes/' . $cid) . '" style="color:#4e8a2f">Abrir la ficha en el CRM</a></p>');
+        send_mail($to, ($muestras && !$que ? 'Pedido de muestras · ' : 'Nueva consulta · ') . ($nombre ?: $contacto), $html, $email ?: null);
+    }
     echo '{"ok":true}';
     exit;
 }
@@ -173,7 +181,7 @@ function public_quote(string $token): void
             update('quotes', (int)$q['id'], ['status' => 'aceptado', 'decided_at' => now(), 'decision_note' => 'Aceptado online por ' . $nombre, 'updated_at' => now()]);
             update('clients', (int)$client['id'], ['stage' => $client['stage'] === 'prospecto' ? 'activo' : $client['stage'], 'updated_at' => now()]);
             log_activity((int)$client['id'], 'sistema', 'Presupuesto ' . $q['number'] . ' aceptado online por ' . $nombre, (int)$q['id'], null, null);
-            $to = setting('notify_email') ?: cfg('mail.notify');
+            $to = notify_email();
             if ($to) send_mail($to, 'Presupuesto aceptado · ' . $q['number'], mail_layout('Presupuesto aceptado', '<p>' . e($client['name']) . ' aceptó el presupuesto <b>' . e($q['number']) . '</b> (' . e(money($q['total'], $q['currency'])) . ').</p><p>Firmó como: ' . e($nombre) . '</p>'));
             redirect('p/' . $token . '?ok=1');
         }
