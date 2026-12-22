@@ -713,6 +713,7 @@ dialog .x { position: absolute; top: 14px; right: 14px; z-index: 2; width: 46px;
 .gracias h1 { margin-bottom: 14px; overflow-wrap: anywhere; }
 .gracias h2 { font-size: clamp(24px, 2.4vw, 34px); color: var(--verde-o); margin-bottom: 18px; }
 @media (max-width: 900px) { .gracias .alta img { aspect-ratio: 16/11; } }
-.cot-err { margin: 14px 0 0; color: #b64a3b; }
+.fin .cot-err { margin: 14px 0 0; font: 400 15px/1.5 var(--f-txt); color: #b64a3b; }
+.cot-err[hidden] { display: none; }
 #c-contacto[aria-invalid] { border-color: #b64a3b; }
 #cot-mail:disabled { opacity: .6; cursor: default; }
