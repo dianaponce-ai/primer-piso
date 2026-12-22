@@ -1,7 +1,7 @@
 <?php
 $E = $c['empresa'];
-$gtm = cfg('noindex') ? '' : (setting('gtm_id') ?: cfg('tracking.gtm_id'));
-$pixel = cfg('noindex') ? '' : (setting('meta_pixel_id') ?: cfg('tracking.meta_pixel_id'));
+$T = tracking_on() ? tracking_ids() : ['gtm' => '', 'ga4' => '', 'pixel' => ''];
+$gtm = $T['gtm']; $ga4 = $T['ga4']; $pixel = $T['pixel'];
 $appUrl = rtrim((string)cfg('app_url', 'https://primerpiso.ar'), '/');
 $canon = $appUrl . '/' . trim(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?? '', '/');
 $menu = [
@@ -45,6 +45,10 @@ $menu = [
 ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?></script>
 <?php if ($gtm): ?>
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','<?= e($gtm) ?>');</script>
+<?php endif; ?>
+<?php if ($ga4): ?>
+<script async src="https://www.googletagmanager.com/gtag/js?id=<?= e($ga4) ?>"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','<?= e($ga4) ?>');</script>
 <?php endif; ?>
 <?php if ($pixel): ?>
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','<?= e($pixel) ?>');fbq('track','PageView');</script>

@@ -500,7 +500,7 @@ function crm_settings(): void
         csrf_check();
         $act = input('act');
         if ($act === 'general') {
-            foreach (['notify_email', 'quote_prefix', 'quote_valid_days', 'quote_tax', 'followup_days', 'quote_intro', 'quote_conditions', 'gtm_id', 'meta_pixel_id'] as $k) setting_set($k, (string)input($k));
+            foreach (['notify_email', 'quote_prefix', 'quote_valid_days', 'quote_tax', 'followup_days', 'quote_intro', 'quote_conditions'] as $k) setting_set($k, (string)input($k));
             flash('Ajustes guardados.');
         } elseif ($act === 'media') {
             require_once APP . '/lib/medios.php';
@@ -651,12 +651,13 @@ function crm_mail_view(int $id): void
 
 function crm_mail_templates(): void
 {
-    require_admin();
+    $me = require_login();
     correo_schema();
     if (method() === 'POST') {
         csrf_check();
         $act = input('act');
         $id = (int)input('id');
+        if ($act === 'modo' && $me['role'] !== 'admin') { flash('El modo de envío lo cambia Administración.', 'err'); redirect('crm/correo/plantillas'); }
         if ($act === 'modo') {
             setting_set('correo_modo', input('modo') === 'real' ? 'real' : 'prueba');
             flash(input('modo') === 'real' ? 'Los correos ahora llegan a los clientes.' : 'Modo prueba activado: los correos te llegan a vos.');
@@ -674,7 +675,7 @@ function crm_mail_templates(): void
     $templates = rows('SELECT * FROM mail_templates ORDER BY position, id');
     $edit = null;
     if ((int)input('editar')) $edit = row('SELECT * FROM mail_templates WHERE id = ?', [(int)input('editar')]);
-    crm_render('mail_templates', ['templates' => $templates, 'edit' => $edit, 'nueva' => (bool)input('nueva'), 'test' => correo_prueba(), 'nav' => 'plantillas', 'title' => 'Plantillas de correo']);
+    crm_render('mail_templates', ['templates' => $templates, 'edit' => $edit, 'nueva' => (bool)input('nueva'), 'test' => correo_prueba(), 'isAdmin' => $me['role'] === 'admin', 'nav' => 'plantillas', 'title' => 'Plantillas de correo']);
 }
 
 function crm_quote_pdf(int $id): void
@@ -683,4 +684,24 @@ function crm_quote_pdf(int $id): void
     $q = row('SELECT * FROM quotes WHERE id = ?', [$id]);
     if (!$q) site_404();
     quote_pdf_send($q);
+}
+
+function crm_tracking(): void
+{
+    require_admin();
+    if (method() === 'POST') {
+        csrf_check();
+        $gtm = strtoupper(preg_replace('/\s+/', '', (string)input('gtm_id')));
+        $ga4 = strtoupper(preg_replace('/\s+/', '', (string)input('ga4_id')));
+        $px = preg_replace('/\D+/', '', (string)input('meta_pixel_id'));
+        if ($gtm !== '' && !preg_match('/^GTM-[A-Z0-9]{4,12}$/', $gtm)) { flash('El ID de Tag Manager empieza con GTM-, por ejemplo GTM-WHLWD73B.', 'err'); redirect('crm/medicion'); }
+        if ($ga4 !== '' && !preg_match('/^G-[A-Z0-9]{4,14}$/', $ga4)) { flash('El ID de Analytics empieza con G-, por ejemplo G-AB12CD34EF.', 'err'); redirect('crm/medicion'); }
+        setting_set('gtm_id', $gtm);
+        setting_set('ga4_id', $ga4);
+        setting_set('meta_pixel_id', $px);
+        setting_set('tracking_on', input('tracking_on') ? '1' : '0');
+        flash('Medición guardada.');
+        redirect('crm/medicion');
+    }
+    crm_render('tracking', ['ids' => tracking_ids(), 'on' => tracking_on(), 'nav' => 'medicion', 'title' => 'Medición']);
 }

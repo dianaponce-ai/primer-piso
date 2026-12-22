@@ -12,12 +12,8 @@
     <label class="f"><span>Seguimiento automático después de enviar (días, 0 = no)</span><input name="followup_days" value="<?= $s('followup_days', '3') ?>" inputmode="numeric"></label>
     <label class="f"><span>Introducción por defecto</span><textarea name="quote_intro" rows="3"><?= $s('quote_intro') ?></textarea></label>
     <label class="f"><span>Condiciones por defecto</span><textarea name="quote_conditions" rows="6"><?= $s('quote_conditions') ?></textarea></label>
-    <header class="card-h"><h2>Avisos y medición</h2></header>
+    <header class="card-h"><h2>Avisos</h2></header>
     <label class="f"><span>Email que recibe consultas y aceptaciones</span><input type="email" name="notify_email" value="<?= e(notify_email()) ?>"></label>
-    <div class="grid2">
-      <label class="f"><span>Google Tag Manager</span><input name="gtm_id" value="<?= $s('gtm_id', (string)cfg('tracking.gtm_id', '')) ?>" placeholder="GTM-XXXXXXX"></label>
-      <label class="f"><span>Píxel de Meta</span><input name="meta_pixel_id" value="<?= $s('meta_pixel_id', (string)cfg('tracking.meta_pixel_id', '')) ?>" placeholder="ID numérico"></label>
-    </div>
     <div class="form-foot"><button class="b b-primary">Guardar ajustes</button></div>
   </form>
   <div>

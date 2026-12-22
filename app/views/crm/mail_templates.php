@@ -1,5 +1,5 @@
 <header class="ph">
-  <div><p class="eyebrow">Configuraciones</p><h1>Plantillas de correo</h1></div>
+  <div><p class="eyebrow"><a href="<?= url('crm/correo') ?>">Correo</a></p><h1>Plantillas de correo</h1></div>
   <div class="ph-act"><a class="b b-primary" href="?nueva=1#editor"><?= icon('plus', 16) ?> Nueva plantilla</a></div>
 </header>
 <div class="cols cols-wide">
@@ -33,6 +33,7 @@
     <?php endif; ?>
   </div>
   <aside>
+    <?php if ($isAdmin): ?>
     <section class="card" id="modo">
       <header class="card-h"><h2>Envío</h2></header>
       <form method="post" class="stack">
@@ -42,6 +43,7 @@
         <div class="form-foot"><button class="b">Guardar</button></div>
       </form>
     </section>
+    <?php endif; ?>
     <section class="card">
       <header class="card-h"><h2>Datos que se completan solos</h2></header>
       <ul class="mail-vars">

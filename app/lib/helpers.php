@@ -210,6 +210,7 @@ function icon(string $n, int $s = 18): string
         'doc'    => '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
         'cal'    => '<rect x="4" y="5" width="16" height="15"/><path d="M4 10h16M9 3v4M15 3v4"/>',
         'box'    => '<path d="M4 7.5 12 4l8 3.5v9L12 20l-8-3.5z"/><path d="M4 7.5 12 11l8-3.5M12 11v9"/>',
+        'chart'  => '<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',
         'gear'   => '<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',
         'out'    => '<path d="M14 4h6v16h-6M10 8l-4 4 4 4M6 12h10"/>',
         'mail'   => '<rect x="3" y="5" width="18" height="14"/><path d="m3 6 9 7 9-7"/>',
@@ -241,4 +242,20 @@ function icon(string $n, int $s = 18): string
 function notify_email(): string
 {
     return (string)(setting('notify_email') ?: cfg('mail.notify', 'info@primerpisoflooring.com.ar'));
+}
+
+/** Los códigos de medición se cargan si están activados; en un sitio de prueba (noindex) arrancan apagados. */
+function tracking_on(): bool
+{
+    $v = setting('tracking_on');
+    return $v === null ? !cfg('noindex') : $v === '1';
+}
+
+function tracking_ids(): array
+{
+    return [
+        'gtm' => trim((string)(setting('gtm_id') ?? cfg('tracking.gtm_id', ''))),
+        'ga4' => trim((string)(setting('ga4_id') ?? cfg('tracking.ga4_id', ''))),
+        'pixel' => trim((string)(setting('meta_pixel_id') ?? cfg('tracking.meta_pixel_id', ''))),
+    ];
 }
