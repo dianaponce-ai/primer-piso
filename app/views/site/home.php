@@ -3,10 +3,10 @@ $E = $c['empresa']; $H = $c['hero']; $C = $c['categorias']; $O = $c['obras']; $A
 $tablas = [
   ['k' => 'Showroom', 'h1' => true, 't' => $H['titulo'], 'd' => $H['texto'], 'video' => $H['video'], 'img' => $H['poster'],
    'b' => [['#cotizar', 'Cotizar mi proyecto'], ['#ambiente', 'Abrir el simulador']]],
-  ['k' => 'Pisos', 't' => 'Pisos', 'd' => $C['pisos']['resumen'], 'img' => $O[0]['img'], 'b' => [[url('categoria/pisos'), 'Ver pisos'], ['#cotizar', 'Cotizar']]],
+  ['k' => 'Pisos', 't' => 'Pisos', 'd' => $C['pisos']['resumen'], 'img' => $C['pisos']['img'], 'b' => [[url('categoria/pisos'), 'Ver pisos'], ['#cotizar', 'Cotizar']]],
   ['k' => 'Exteriores', 't' => 'Exteriores', 'd' => $C['exteriores']['resumen'], 'img' => $C['exteriores']['img'], 'b' => [[url('categoria/exteriores'), 'Ver exteriores'], ['#cotizar', 'Cotizar']]],
   ['k' => 'Revestimientos', 't' => 'Revestimientos de interior', 'd' => $C['revestimientos']['resumen'], 'img' => $C['revestimientos']['img'], 'b' => [[url('categoria/revestimientos'), 'Ver revestimientos'], ['#cotizar', 'Cotizar']]],
-  ['k' => 'Escaleras', 't' => 'Escaleras a medida', 'd' => 'Escalones, narices, filetes y marquetería en madera maciza, fabricados a tu medida.', 'img' => $O[19]['img'], 'b' => [[url('categoria/pisos#escaleras'), 'Ver escaleras'], ['#cotizar', 'Cotizar']]],
+  ['k' => 'Escaleras', 't' => 'Escaleras a medida', 'd' => 'Escalones, narices, filetes y marquetería en madera maciza, fabricados a tu medida.', 'img' => $c['escaleras']['img'], 'b' => [[url('categoria/pisos#escaleras'), 'Ver escaleras'], ['#cotizar', 'Cotizar']]],
 ];
 $cat = catalog_json();
 $total = array_sum(array_map(fn($l) => count($l['items']), $cat));
@@ -112,7 +112,7 @@ $total = array_sum(array_map(fn($l) => count($l['items']), $cat));
 
 <?php $X = $c['escaleras']; ?>
 <section class="cara">
-  <figure class="cara-f"><img src="<?= e(media($O[19]['img'], 1400)) ?>" alt="<?= e($O[19]['alt']) ?>" loading="lazy"></figure>
+  <figure class="cara-f"><img src="<?= e(media($X['img'], 1400)) ?>" alt="Escalera caracol de madera" loading="lazy"></figure>
   <div class="cara-t">
     <h2><?= e($X['titulo']) ?></h2>
     <p class="lead"><?= e($X['texto']) ?></p>

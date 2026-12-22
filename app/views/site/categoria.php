@@ -1,6 +1,6 @@
 <?php $interesMap = ['pisos' => 'Pisos de madera', 'exteriores' => 'Decks', 'revestimientos' => 'Revestimientos']; ?>
 <section class="phero">
-  <figure class="phero-img"><img src="<?= e(media($cat['hero'] ?? $cat['img'], 1800)) ?>" alt="<?= e($cat['nombre']) ?>"></figure>
+  <figure class="phero-img"><img src="<?= e(media($cat['hero'] ?? $cat['img'], 1800)) ?>"<?= !empty($cat['hero_pos']) ? ' style="object-position: ' . e($cat['hero_pos']) . '"' : '' ?> alt="<?= e($cat['nombre']) ?>"></figure>
   <div class="wrap phero-in">
     <nav class="crumbs" aria-label="Ruta"><a href="<?= url() ?>">Inicio</a><span>/</span><span><?= e($cat['nombre']) ?></span></nav>
     <h1><?= e($cat['nombre']) ?></h1>

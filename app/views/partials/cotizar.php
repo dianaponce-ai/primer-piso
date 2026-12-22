@@ -3,7 +3,7 @@ $tiles = [
   ['Piso interior', 'Piso interior', $c['categorias']['pisos']['img']],
   ['Deck o exterior', 'Deck o exterior', $c['categorias']['exteriores']['img']],
   ['Revestimiento de pared', 'Pared', $c['categorias']['revestimientos']['img']],
-  ['Escalera a medida', 'Escalera', $c['obras'][20]['img']],
+  ['Escalera a medida', 'Escalera', $c['escaleras']['img']],
 ];
 $donde = ['Casa', 'Departamento', 'Local u oficina', 'Obra en construcción'];
 ?>
