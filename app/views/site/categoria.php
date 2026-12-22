@@ -16,7 +16,7 @@
 
 <section class="sec cat-intro">
   <div class="wrap cat-intro-in">
-    <p class="manif-txt sm"><?= e($cat['resumen']) ?></p>
+    <p class="manif-txt sm"><?= e($cat['lead'] ?? $cat['resumen']) ?></p>
     <ul class="mini-pil"><?php foreach ($c['pilares'] as $p): ?><li><?= icon('check', 16) ?><?= e($p['t']) ?></li><?php endforeach; ?></ul>
   </div>
 </section>
@@ -36,6 +36,7 @@
         <a class="btn btn-sm btn-line" href="<?= url('contacto') ?>?interes=<?= rawurlencode($interesMap[$slug] ?? 'Otro') ?>&amp;linea=<?= rawurlencode($l['n']) ?>">Pedir presupuesto</a>
       </div>
     </header>
+    <?php if ($n && !empty($l['img'])): ?><figure class="line-img line-img-s"><img src="<?= e(media($l['img'], 1600)) ?>" alt="<?= e($l['n']) ?>" loading="lazy"></figure><?php endif; ?>
     <?php if ($n): ?>
       <div class="swatches" data-gallery>
         <?php foreach ($l['items'] as [$nom, $img]): ?>

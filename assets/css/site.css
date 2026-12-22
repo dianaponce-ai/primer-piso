@@ -386,3 +386,4 @@ button { font: inherit; cursor: pointer; }
 .rv { opacity: 0; transform: translateY(18px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
 .rv.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } .rv { opacity: 1; transform: none; } }
+.line-img-s { margin-bottom: 28px; } .line-img-s img { max-height: 460px; }
