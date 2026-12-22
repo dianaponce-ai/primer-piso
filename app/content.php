@@ -110,7 +110,7 @@ return [
   'escaleras' => [
     'titulo' => 'La escalera que soñás, la fabricamos nosotros',
     'texto'  => 'Tu escalera también puede ser única. Creamos y producimos escaleras, marqueterías, filetes y narices personalizadas en madera maciza de primera calidad, para que puedas combinar cada detalle con el piso que elegiste.',
-    'img'    => 'pp-escaleras.webp',
+    'img'    => 'pp-escaleras-hd.webp',
   ],
 
   'nosotros' => [
@@ -177,7 +177,7 @@ return [
       'bajada' => 'Madera maciza, ingeniería, vinílicos SPC y melamínicos.',
       'lead'   => 'Madera natural, ingeniería, SPC, melamínicos y más. Una selección de materiales con distintas texturas, formatos y terminaciones para acompañar diferentes estilos y formas de vivir.',
       'resumen'=> 'Desde la calidez de la madera maciza hasta la practicidad del vinílico, ofrecemos una amplia variedad de formatos, texturas y terminaciones para cada proyecto.',
-      'img'    => 'pp-pisos.webp',
+      'img'    => 'pp-pisos-hd.webp', 'hero_pos' => '50% 55%',
       'lineas' => [
         ['id' => 'ingenieria', 'n' => 'Ingeniería prefinished', 'd' => 'Pisos de ingeniería prefinished fabricados con múltiples capas de madera y una capa superior de madera natural. Vienen terminados de fábrica y listos para instalar, combinando la estética de la madera real con gran estabilidad y durabilidad. En una amplia variedad de anchos, largos, texturas y acabados.', 'items' => [
           ['Lapacho','Y1eDcQ3aeNoyULYtrpxPoEukU.webp'],['Roble amazónico Tauarí','gIIQwZh6xxhCQNNUV2bgzdab4w.webp'],['Roble americano','jm5yY20lK0Kw5jONa8zMSvI1GY.webp'],['Roble americano blanco','rch8RQ7fwFTiolARmTjrya8o6d4.webp'],['Roble americano Ivory','kyASHnmccdC9fd5VV23hk5OZIZE.webp'],['Roble americano rústico','chjIAcTYYNsZRaaZiK915Omnds.webp'],['Roble americano mate Chevron','ILWz2uKPRZcgWOwuOyfjnzIoII.webp'],['Roble americano mate tabla angosta','1XfVlPdVLsvpkTggD4sygv9Blco.webp'],['Roble americano semi-mate tabla ancha','uGyqIH7HtBsaUqUztvdVlfYNuuA.webp'],['Roble americano semi-mate tabla angosta','YxFUzdAIXRU39kgdAA1XAEyxxIs.webp'],['Roble americano semi-mate XL','yUG3oCOq4gX00ED0OOjfiT8ZKU.webp'],['Roble eslavonia','5nFwvOepMuiyhfE6t4JYRu94M3M.webp'],['Roble eslavonia natural tabla angosta','3MKl58XCYg7KhmdkzN6WJbHIo78.webp'],['Roble eslavonia natural XL','1kh3BpiL7FmBDG6pmDXPTa0Iu8.webp'],['Roble eslavonia tostado tabla angosta','oFS5XLVvyDWmgtEaHmgWnf3oQ8.webp'],['Roble eslavonia tostado XL','bFPXot28hlYW5foxeOYHLge9BVM.webp'],
@@ -194,7 +194,7 @@ return [
         ['id' => 'melaminicos', 'n' => 'Melamínicos tradicionales', 'd' => 'Diseños que reproducen la textura y la apariencia de la madera, combinados con una estructura resistente al uso diario. Una alternativa versátil y accesible, con diferentes formatos y terminaciones para crear ambientes cálidos y contemporáneos.', 'items' => [
           ['Bamboo','d1D9rkQwuE3hcWcASU0ZoYtnps.webp'],['Blanco Océano','fWMT8UujgkntMug7rJt6YBwy2cg.webp'],['Blanco','P3MCQ9Re1T80J1ioncqduwys.webp'],['Gris Rústico','ELpGUFJg1svZL1jf9swu2ppcY40.webp'],['Incienso Pardo','Hl5cWh5wp511G5Y6bFSOjZnqipU.webp'],['Incienso','Paggo5P015vfhQT9WZ7UGxzfhXU.webp'],['Lapacho Brown','HgB3oSDMF07rkJKwJrE038ZrpM.webp'],['Lapacho','ycAYsdsnSBFYDC7acsb9wdRSwaU.webp'],['Nogal','Qs6okd4qCSKKHVriZERce6MpqI.webp'],['Roble americano','CtqosEZckskcDr7oVKoGclzVk.webp'],['Roble premium','YHm0awRraUCYAmbbRGRZjoTAtcg.webp'],['Roble suizo','jO3ohaMb2k0DHjySB9pTgAoWt4U.webp'],['Tamarindo','1hxBb3d1rThwm1A7tXiPvGgJ9iU.webp'],['Viraró','gqTSmPzlRy2HwU65uutXpZryWaI.webp'],
         ]],
-        ['id' => 'escaleras', 'n' => 'Escaleras', 'd' => 'Diseñamos y fabricamos escaleras a medida utilizando los materiales que comercializamos. Desde madera maciza hasta otros pisos de nuestra colección, podemos revestir cada escalón y crear narices personalizadas para lograr una terminación integrada y única.', 'img' => 'pp-escaleras.webp', 'img2' => 'pp-escaleras-voladizo.webp', 'items' => []],
+        ['id' => 'escaleras', 'n' => 'Escaleras', 'd' => 'Diseñamos y fabricamos escaleras a medida utilizando los materiales que comercializamos. Desde madera maciza hasta otros pisos de nuestra colección, podemos revestir cada escalón y crear narices personalizadas para lograr una terminación integrada y única.', 'img' => 'pp-escaleras-hd.webp', 'img2' => 'pp-escaleras-voladizo.webp', 'items' => []],
         ['id' => 'marqueteria', 'n' => 'Marquetería, filetes y guardas', 'd' => 'Creamos pisos únicos en madera maciza con diseños totalmente personalizados. Desarrollamos cada proyecto junto a arquitectos, diseñadores y constructores para lograr piezas exclusivas que combinan artesanía, diseño y la belleza atemporal de la madera natural.', 'items' => []],
         ['id' => 'terminaciones', 'n' => 'Terminaciones', 'd' => 'Los detalles que completan cada proyecto. La terminación ideal para acompañar tu piso y lograr un resultado prolijo y completo: zócalos y perfiles en distintos materiales y alturas.', 'items' => []],
       ],

@@ -46,9 +46,9 @@ $tax = $net * (float)$q['tax_pct'] / 100;
     <?php foreach ($items as $it): $imp = $it['qty'] * $it['unit_price'] * (1 - $it['discount_pct'] / 100); ?>
       <tr>
         <td><b><?= e($it['description']) ?></b><?php if ($it['detail']): ?><small><?= e($it['detail']) ?></small><?php endif; ?></td>
-        <td class="r"><?= e(num($it['qty'])) ?> <?= e(UNITS[$it['unit']] ?? $it['unit']) ?></td>
-        <td class="r"><?= e(money($it['unit_price'], $q['currency'])) ?><?php if ((float)$it['discount_pct'] > 0): ?><small>−<?= e(num($it['discount_pct'])) ?>%</small><?php endif; ?></td>
-        <td class="r"><?= e(money($imp, $q['currency'])) ?></td>
+        <td class="r" data-l="Cantidad"><?= e(num($it['qty'])) ?> <?= e(UNITS[$it['unit']] ?? $it['unit']) ?></td>
+        <td class="r" data-l="Precio unit."><?= e(money($it['unit_price'], $q['currency'])) ?><?php if ((float)$it['discount_pct'] > 0): ?><small>−<?= e(num($it['discount_pct'])) ?>%</small><?php endif; ?></td>
+        <td class="r imp" data-l="Importe"><?= e(money($imp, $q['currency'])) ?></td>
       </tr>
     <?php endforeach; ?>
     </tbody>

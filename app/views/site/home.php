@@ -112,7 +112,7 @@ $total = array_sum(array_map(fn($l) => count($l['items']), $cat));
 
 <?php $X = $c['escaleras']; ?>
 <section class="cara">
-  <figure class="cara-f"><img src="<?= e(media($X['img'], 1400)) ?>" alt="Escalera caracol de madera" loading="lazy"></figure>
+  <figure class="cara-f"><img src="<?= e(media($X['img'], 1400)) ?>" alt="Escalera de madera con baranda de vidrio" loading="lazy"></figure>
   <div class="cara-t">
     <h2><?= e($X['titulo']) ?></h2>
     <p class="lead"><?= e($X['texto']) ?></p>

@@ -64,7 +64,20 @@ $menu = [
 $cats = $c['categorias'];
 $mega = ['pisos' => 'Pisos', 'exteriores' => 'Exteriores', 'revestimientos' => 'Revestimientos de interior'];
 ?>
+<?php $sec = ['obras' => 'Obras', 'nosotros' => 'Nosotros', 'profesionales' => 'Profesionales', 'showroom' => 'Showroom', 'preguntas-frecuentes' => 'Preguntas frecuentes', 'contacto' => 'Contacto']; ?>
 <header class="hd" id="hd">
+  <div class="hd-top">
+    <nav class="wrap hd-top-in" aria-label="Estudio">
+      <ul class="hd-top-k">
+        <?php foreach ($c['pilares'] as $p): ?><li><?= icon('check', 13) ?><?= e($p['t']) ?></li><?php endforeach; ?>
+      </ul>
+      <ul class="hd-top-l">
+        <?php foreach ($sec as $ruta => $label): ?>
+        <li><a href="<?= url($ruta) ?>"<?= $nav === $ruta || ($ruta === 'preguntas-frecuentes' && $nav === 'faq') ? ' aria-current="page"' : '' ?>><?= e($label) ?></a></li>
+        <?php endforeach; ?>
+      </ul>
+    </nav>
+  </div>
   <nav class="wrap hd-in" aria-label="Principal">
     <a class="brand" href="<?= url() ?>" aria-label="Primer Piso, inicio"><img src="<?= asset('img/logo.png') ?>" alt="Primer Piso" width="200" height="38"></a>
     <ul class="hd-l">
@@ -87,9 +100,6 @@ $mega = ['pisos' => 'Pisos', 'exteriores' => 'Exteriores', 'revestimientos' => '
           </ul>
         </div></div>
       </li>
-      <?php endforeach; ?>
-      <?php foreach (['obras' => 'Obras', 'nosotros' => 'Nosotros', 'profesionales' => 'Profesionales', 'showroom' => 'Showroom', 'preguntas-frecuentes' => 'Preguntas frecuentes', 'contacto' => 'Contacto'] as $ruta => $label): ?>
-      <li><a href="<?= url($ruta) ?>"<?= $nav === $ruta || ($ruta === 'preguntas-frecuentes' && $nav === 'faq') ? ' aria-current="page"' : '' ?>><?= e($label) ?></a></li>
       <?php endforeach; ?>
     </ul>
     <ul class="hd-r">

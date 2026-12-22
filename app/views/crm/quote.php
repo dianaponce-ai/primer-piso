@@ -31,7 +31,7 @@ $back = 'crm/presupuestos/' . $q['id'];
       <thead><tr><th>Ítem</th><th class="r">Cant.</th><th class="r">Unitario</th><th class="r">Desc.</th><th class="r">Importe</th></tr></thead>
       <tbody>
       <?php foreach ($items as $it): $imp = $it['qty'] * $it['unit_price'] * (1 - $it['discount_pct'] / 100); ?>
-        <tr><td><b><?= e($it['description']) ?></b><?php if ($it['detail']): ?><small class="muted"><?= e($it['detail']) ?></small><?php endif; ?></td><td class="r"><?= e(num($it['qty'])) ?> <?= e(UNITS[$it['unit']] ?? $it['unit']) ?></td><td class="r"><?= e(money($it['unit_price'], $q['currency'])) ?></td><td class="r muted"><?= (float)$it['discount_pct'] ? e(num($it['discount_pct'])) . '%' : '—' ?></td><td class="r"><?= e(money($imp, $q['currency'])) ?></td></tr>
+        <tr><td><b><?= e($it['description']) ?></b><?php if ($it['detail']): ?><small class="muted"><?= e($it['detail']) ?></small><?php endif; ?></td><td class="r" data-l="Cantidad"><?= e(num($it['qty'])) ?> <?= e(UNITS[$it['unit']] ?? $it['unit']) ?></td><td class="r" data-l="Unitario"><?= e(money($it['unit_price'], $q['currency'])) ?></td><td class="r muted<?= (float)$it['discount_pct'] ? '' : ' sin' ?>" data-l="Descuento"><?= (float)$it['discount_pct'] ? e(num($it['discount_pct'])) . '%' : '—' ?></td><td class="r imp" data-l="Importe"><?= e(money($imp, $q['currency'])) ?></td></tr>
       <?php endforeach; ?>
       </tbody>
     </table>

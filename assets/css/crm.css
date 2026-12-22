@@ -422,3 +422,24 @@ a.kpi:hover { background: var(--papel); }
 .u-clave summary:hover { color: var(--tinta); }
 .u-clave form, .u-clave p { margin-top: 10px; }
 .u-clave input { flex: 1; min-width: 0; }
+
+@media (max-width: 640px) {
+  .q-doc-h { grid-template-columns: 1fr; gap: 14px; }
+  .q-doc-h .r { text-align: left; }
+  .kpi { padding: 18px 16px; min-width: 0; }
+  .kpi b { font-size: clamp(19px, 5.6vw, 24px); white-space: nowrap; }
+  .kpi span { font-size: 11px; letter-spacing: .08em; }
+}
+
+/* Ítems como fichas en el celular */
+@media (max-width: 640px) {
+  .tbl-items thead, .q-items thead { display: none; }
+  .tbl-items, .tbl-items tbody, .tbl-items tr, .tbl-items td, .q-items, .q-items tbody, .q-items tr, .q-items td { display: block; width: auto; }
+  .tbl-items tr, .q-items tr { padding: 14px 0; border-bottom: 1px solid var(--linea); }
+  .tbl-items td, .q-items td { border: 0 !important; padding: 3px 0 !important; text-align: left !important; }
+  .tbl-items td[data-l], .q-items td[data-l] { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
+  .tbl-items td[data-l]::before, .q-items td[data-l]::before { content: attr(data-l); color: var(--suave); }
+  .tbl-items td.sin { display: none; }
+  .tbl-items td.imp, .q-items td.imp { font-weight: 600; color: var(--tinta); padding-top: 6px !important; }
+  .q-items td small { display: inline; margin-left: 6px; }
+}
