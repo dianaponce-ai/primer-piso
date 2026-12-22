@@ -17,10 +17,23 @@
     <div class="form-foot"><button class="b b-primary">Guardar ajustes</button></div>
   </form>
   <div>
-    <section class="card">
-      <header class="card-h"><h2>Correo</h2></header>
-      <p class="muted small">Servidor: <?= cfg('mail.smtp_host') ? e(cfg('mail.smtp_host')) . ' (SMTP)' : 'mail() de PHP' ?> · Remitente: <?= e(cfg('mail.from', '')) ?></p>
-      <form method="post"><?= csrf_field() ?><input type="hidden" name="act" value="test_mail"><button class="b b-sm"><?= icon('mail', 14) ?> Enviarme un mail de prueba</button></form>
+    <section class="card" id="smtp">
+      <header class="card-h"><h2>Correo saliente</h2><?= mail_cfg('smtp_host') ? '<span class="tag-test">SMTP activo</span>' : '' ?></header>
+      <p class="muted small">Los correos del CRM y los avisos de consultas salen desde esta casilla. Con los datos de la casilla de la empresa (Hostinger, Gmail o el proveedor que use) llegan bien y no van a spam.</p>
+      <form method="post" class="stack" autocomplete="off"><?= csrf_field() ?><input type="hidden" name="act" value="smtp">
+        <label class="f"><span>Remitente</span><input type="email" name="smtp_from" value="<?= e((string)mail_cfg('from', '')) ?>" placeholder="info@primerpisoflooring.com.ar"></label>
+        <div class="grid2">
+          <label class="f"><span>Servidor</span><input name="smtp_host" value="<?= e((string)mail_cfg('smtp_host', '')) ?>" placeholder="smtp.hostinger.com"></label>
+          <label class="f"><span>Puerto</span><input name="smtp_port" value="<?= e((string)mail_cfg('smtp_port', '465')) ?>" inputmode="numeric"></label>
+        </div>
+        <div class="grid2">
+          <label class="f"><span>Seguridad</span><select name="smtp_secure"><?php $sec = (string)mail_cfg('smtp_secure', 'ssl'); foreach (['ssl' => 'SSL (465)', 'tls' => 'TLS (587)'] as $k => $l): ?><option value="<?= $k ?>" <?= $sec === $k ? 'selected' : '' ?>><?= $l ?></option><?php endforeach; ?></select></label>
+          <label class="f"><span>Usuario</span><input name="smtp_user" value="<?= e((string)mail_cfg('smtp_user', '')) ?>" placeholder="la casilla completa"></label>
+        </div>
+        <label class="f"><span>Contraseña de la casilla</span><input type="password" name="smtp_pass" value="" placeholder="<?= mail_cfg('smtp_pass') ? 'Guardada. Dejala vacía para no cambiarla.' : '' ?>" autocomplete="new-password"></label>
+        <div class="form-foot"><button class="b">Guardar casilla</button></div>
+      </form>
+      <form method="post" class="hint"><?= csrf_field() ?><input type="hidden" name="act" value="test_mail"><button class="b b-sm"><?= icon('mail', 14) ?> Enviarme un mail de prueba</button></form>
     </section>
     <?php require_once APP . '/lib/medios.php'; $pend = count(media_pending()); ?>
     <section class="card">

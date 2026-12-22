@@ -507,9 +507,21 @@ function crm_settings(): void
             @set_time_limit(300);
             [$ok, $fail, $left] = media_import(25);
             flash("Bajé $ok archivos" . ($fail ? ", $fail no respondieron" : '') . ($left ? ". Quedan $left: tocá de nuevo." : '. Ya están todos en el servidor.'), $fail ? 'err' : 'ok');
+        } elseif ($act === 'smtp') {
+            $from = trim((string)input('smtp_from'));
+            if ($from !== '' && !filter_var($from, FILTER_VALIDATE_EMAIL)) { flash('Revisá el email del remitente.', 'err'); redirect('crm/ajustes#smtp'); }
+            setting_set('smtp_from', $from);
+            setting_set('smtp_host', trim((string)input('smtp_host')));
+            setting_set('smtp_port', (string)((int)input('smtp_port') ?: 465));
+            setting_set('smtp_secure', input('smtp_secure') === 'tls' ? 'tls' : 'ssl');
+            setting_set('smtp_user', trim((string)input('smtp_user')));
+            $pass = (string)($_POST['smtp_pass'] ?? '');
+            if ($pass !== '') setting_set('smtp_pass', mail_secret_seal($pass));
+            flash('Casilla guardada. Probala con el botón de mail de prueba.');
+            redirect('crm/ajustes#smtp');
         } elseif ($act === 'test_mail') {
             $ok = send_mail($me['email'], 'Prueba de correo · CRM Primer Piso', mail_layout('Prueba de correo', '<p>Si leés esto, el envío de mails del CRM funciona.</p>'));
-            flash($ok ? 'Mail de prueba enviado a ' . $me['email'] . '.' : 'No se pudo enviar. Revisá los datos SMTP en config.php.', $ok ? 'ok' : 'err');
+            flash($ok ? 'Mail de prueba enviado a ' . $me['email'] . '.' : 'No se pudo enviar. Revisá los datos de la casilla en Correo saliente.', $ok ? 'ok' : 'err');
         }
         redirect('crm/ajustes');
     }
