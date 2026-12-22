@@ -32,6 +32,7 @@ $routes = [
     'profesionales'          => 'site_profesionales',
     'preguntas-frecuentes'   => 'site_faq',
     'contacto'               => 'site_contacto',
+    'consulta'               => 'site_consulta',
     'sitemap\.xml'           => 'site_sitemap',
     'p/([A-Za-z0-9_-]{16,40})' => 'public_quote',
 

@@ -518,6 +518,11 @@ function crm_settings(): void
             $pass = (string)($_POST['password'] ?? '');
             if (strlen($pass) < 10) flash('La contraseña necesita al menos 10 caracteres.', 'err');
             else { update('users', (int)$me['id'], ['password_hash' => password_hash($pass, PASSWORD_DEFAULT)]); flash('Contraseña actualizada.'); }
+        } elseif ($act === 'media') {
+            require_once APP . '/lib/medios.php';
+            @set_time_limit(300);
+            [$ok, $fail, $left] = media_import(25);
+            flash("Bajé $ok archivos" . ($fail ? ", $fail no respondieron" : '') . ($left ? ". Quedan $left: tocá de nuevo." : '. Ya están todos en el servidor.'), $fail ? 'err' : 'ok');
         } elseif ($act === 'test_mail') {
             $ok = send_mail($me['email'], 'Prueba de correo · CRM Primer Piso', mail_layout('Prueba de correo', '<p>Si leés esto, el envío de mails del CRM funciona.</p>'));
             flash($ok ? 'Mail de prueba enviado a ' . $me['email'] . '.' : 'No se pudo enviar. Revisá los datos SMTP en config.php.', $ok ? 'ok' : 'err');

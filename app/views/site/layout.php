@@ -52,29 +52,58 @@ $menu = [
 <body class="pg-<?= e($nav ?: 'x') ?>">
 <?php if ($gtm): ?><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=<?= e($gtm) ?>" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript><?php endif; ?>
 
+<a class="skip" href="#main">Ir al contenido</a>
 <div class="topbar">
-  <div class="wrap topbar-in">
-    <?php foreach ($c['pilares'] as $p): ?><span><?= icon('check', 14) ?><?= e($p['t']) ?></span><?php endforeach; ?>
-  </div>
+  <ul class="wrap topbar-in">
+    <?php foreach ($c['pilares'] as $p): ?><li><?= icon('check', 14) ?><?= e($p['t']) ?></li><?php endforeach; ?>
+  </ul>
 </div>
 
+<?php
+$cats = $c['categorias'];
+$mega = ['pisos' => 'Pisos', 'exteriores' => 'Exteriores', 'revestimientos' => 'Revestimientos'];
+?>
 <header class="hd" id="hd">
-  <div class="wrap hd-in">
-    <a class="brand" href="<?= url() ?>" aria-label="Primer Piso, inicio"><img src="<?= asset('img/logo.png') ?>" alt="Primer Piso" width="200" height="38"></a>
-    <nav class="nav" id="nav" aria-label="Principal">
-      <?php foreach ($menu as $k => [$href, $label]): ?>
-        <a href="<?= url($href) ?>"<?= $nav === $k ? ' aria-current="page"' : '' ?>><?= e($label) ?></a>
+  <nav class="wrap hd-in" aria-label="Principal">
+    <ul class="hd-l">
+      <?php foreach ($mega as $slug => $label): $cat = $cats[$slug]; ?>
+      <li class="has-mega">
+        <a href="<?= url('categoria/' . $slug) ?>"<?= $nav === $slug ? ' aria-current="page"' : '' ?>><?= e($label) ?></a>
+        <div class="mega"><div class="wrap mega-in">
+          <div class="mega-t">
+            <b><?= e($cat['nombre']) ?></b>
+            <p><?= e($cat['bajada']) ?></p>
+            <a class="lnk" href="<?= url('categoria/' . $slug) ?>">Ver todo <?= icon('arrow', 16) ?></a>
+          </div>
+          <ul class="mega-l">
+            <?php foreach ($cat['lineas'] as $l): $n = count($l['items']); $th = $l['items'][0][1] ?? ($l['img'] ?? ''); ?>
+            <li><a href="<?= url('categoria/' . $slug . '#' . $l['id']) ?>">
+              <?php if ($th): ?><img src="<?= e(media($th, 200)) ?>" alt="" loading="lazy"><?php else: ?><i class="mega-ph"><?= icon('grid', 24) ?></i><?php endif; ?>
+              <span><?= e($l['n']) ?><small><?= $n ? $n . ($n === 1 ? ' opción' : ' opciones') : 'A medida' ?></small></span>
+            </a></li>
+            <?php endforeach; ?>
+          </ul>
+        </div></div>
+      </li>
       <?php endforeach; ?>
-      <a class="nav-pro" href="<?= url('profesionales') ?>"<?= $nav === 'profesionales' ? ' aria-current="page"' : '' ?>>Profesionales</a>
-    </nav>
-    <a class="btn btn-wa hd-wa" href="<?= e(wa_link()) ?>" target="_blank" rel="noopener" data-ev="whatsapp_click"><?= icon('wa') ?><span>WhatsApp</span></a>
-    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><?= icon('menu', 24) ?></button>
-  </div>
+    </ul>
+    <a class="brand" href="<?= url() ?>" aria-label="Primer Piso, inicio"><img src="<?= asset('img/logo.png') ?>" alt="Primer Piso" width="200" height="38"></a>
+    <ul class="hd-r">
+      <li><a href="<?= url('obras') ?>"<?= $nav === 'obras' ? ' aria-current="page"' : '' ?>>Obras</a></li>
+      <li><a href="<?= url('nosotros') ?>"<?= $nav === 'nosotros' ? ' aria-current="page"' : '' ?>>Nosotros</a></li>
+      <li><a href="<?= url('showroom') ?>"<?= $nav === 'showroom' ? ' aria-current="page"' : '' ?>>Showroom</a></li>
+      <li><button class="mu-btn" type="button" data-open="d-muestras"><?= icon('stack', 18) ?><span>Muestras</span> <b class="mu-n">0</b></button></li>
+      <li><a class="btn btn-wa btn-sm" href="#cotizar">Cotizar</a></li>
+    </ul>
+    <button class="burger" type="button" data-open="d-menu" aria-label="Abrir menú"><?= icon('menu', 24) ?></button>
+  </nav>
 </header>
 
 <main id="main">
 <?= $_content ?>
 </main>
+
+<?= view('partials/cotizar', ['c' => $c]) ?>
 
 <footer class="ft">
   <div class="wrap">
@@ -98,6 +127,7 @@ $menu = [
         <a href="<?= url('showroom') ?>">Showroom</a>
         <a href="<?= url('profesionales') ?>">Profesionales</a>
         <a href="<?= url('preguntas-frecuentes') ?>">Preguntas frecuentes</a>
+        <a href="<?= url('contacto') ?>">Contacto</a>
       </div>
       <div>
         <h4>Contacto</h4>
@@ -114,15 +144,10 @@ $menu = [
   </div>
 </footer>
 
-<a class="wa-float" href="<?= e(wa_link()) ?>" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp" data-ev="whatsapp_click"><?= icon('wa', 26) ?></a>
+<?= view('partials/capas', ['c' => $c]) ?>
 
-<div class="lb" id="lb" hidden>
-  <button class="lb-x" aria-label="Cerrar"><?= icon('x', 26) ?></button>
-  <button class="lb-prev" aria-label="Anterior"><?= icon('arrow', 26) ?></button>
-  <figure><img alt=""><figcaption></figcaption></figure>
-  <button class="lb-next" aria-label="Siguiente"><?= icon('arrow', 26) ?></button>
-</div>
-
+<script>window.PP = <?= json_encode(['cat' => catalog_json(), 'wa' => $E['whatsapp'], 'consulta' => url('consulta'), 'csrf' => csrf_token(), 'amb' => $c['ambiente']], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>;</script>
 <script src="<?= asset('js/site.js') ?>" defer></script>
+<?php if (!empty($ambiente)): ?><script type="module" src="<?= asset('js/ambiente.js') ?>"></script><?php endif; ?>
 </body>
 </html>

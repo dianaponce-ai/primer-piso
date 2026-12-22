@@ -7,8 +7,8 @@ $f = fn($k) => e($pre[$k] ?? '');
   <div class="wrap contact-in">
     <div class="contact-b">
       <nav class="crumbs" aria-label="Ruta"><a href="<?= url() ?>">Inicio</a><span>/</span><span>Contacto</span></nav>
-      <h1>Contacto</h1>
-      <p class="lead">Contanos sobre tu proyecto y te respondemos a la brevedad.</p>
+      <h1>Hablemos de tu proyecto</h1>
+      <p class="lead">Contanos sobre tu espacio y te respondemos a la brevedad.</p>
       <dl class="sr-data">
         <div><dt>WhatsApp</dt><dd><a href="<?= e(wa_link()) ?>" target="_blank" rel="noopener" data-ev="whatsapp_click"><?= e($E['whatsapp_txt']) ?></a></dd></div>
         <div><dt>Teléfono</dt><dd><a href="tel:+541148964896"><?= e($E['telefono']) ?></a></dd></div>

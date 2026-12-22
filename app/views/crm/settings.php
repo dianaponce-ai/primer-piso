@@ -45,5 +45,11 @@
       <p class="muted small">Servidor: <?= cfg('mail.smtp_host') ? e(cfg('mail.smtp_host')) . ' (SMTP)' : 'mail() de PHP' ?> · Remitente: <?= e(cfg('mail.from', '')) ?></p>
       <form method="post"><?= csrf_field() ?><input type="hidden" name="act" value="test_mail"><button class="b b-sm"><?= icon('mail', 14) ?> Enviarme un mail de prueba</button></form>
     </section>
+    <?php require_once APP . '/lib/medios.php'; $pend = count(media_pending()); ?>
+    <section class="card">
+      <header class="card-h"><h2>Imágenes del sitio</h2></header>
+      <p class="muted small"><?= $pend ? $pend . ' imágenes y videos se cargan todavía desde Framer. Cada clic baja hasta 25 al servidor.' : 'Todas las imágenes y videos están en el servidor.' ?></p>
+      <?php if ($pend): ?><form method="post"><?= csrf_field() ?><input type="hidden" name="act" value="media"><button class="b b-sm"><?= icon('box', 14) ?> Traer imágenes al servidor</button></form><?php endif; ?>
+    </section>
   </div>
 </div>

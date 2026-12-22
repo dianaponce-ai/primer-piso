@@ -28,7 +28,7 @@ PHP 8.1+ y MySQL (Hostinger compartido). Sin frameworks ni dependencias.
 2. Subir el contenido del repo a `public_html` (Git de hPanel o Administrador de archivos).
 3. Copiar `config.example.php` como `config.php` y completar base de datos, mail y `app_url`.
 4. Abrir `https://primerpiso.ar/install.php`, crear el usuario administrador y **borrar `install.php`**.
-5. (Recomendado) Terminal SSH: `php tools/importar-medios.php` para copiar las imágenes y el video de Framer a `assets/media/`.
+5. (Recomendado) Terminal SSH: `php tools/importar-medios.php` (o desde el CRM: Ajustes → Imágenes del sitio)` para copiar las imágenes y el video de Framer a `assets/media/`.
 6. Para que los mails lleguen bien, completar el SMTP de una casilla del dominio (`smtp.hostinger.com`, 465, SSL) y probar desde **CRM → Ajustes → Correo**.
 
 ## Desarrollo local

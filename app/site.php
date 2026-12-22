@@ -10,7 +10,7 @@ function site_render(string $view, array $data = []): void
 
 function site_home(): void
 {
-    site_render('home', ['nav' => 'home']);
+    site_render('home', ['nav' => 'home', 'ambiente' => true]);
 }
 
 function site_category(string $slug): void
@@ -87,6 +87,40 @@ function site_contacto(): void
         if ($bot) redirect('contacto?enviado=1');
     }
     site_render('contacto', ['nav' => 'contacto', 'errors' => $errors, 'old' => $old, 'sent' => isset($_GET['enviado']), 'title' => 'Contacto | Primer Piso', 'desc' => 'Contanos sobre tu proyecto. Av. del Libertador 6600, Núñez, CABA. WhatsApp +54 9 11 6541 9681.']);
+}
+
+/** Consulta rápida desde el cotizador o las muestras: queda en el CRM y el visitante sigue por WhatsApp o email. */
+function site_consulta(): void
+{
+    header('Content-Type: application/json; charset=utf-8');
+    if (method() !== 'POST') { http_response_code(405); echo '{"ok":false}'; exit; }
+    $nombre = mb_substr(input('nombre'), 0, 120);
+    $contacto = mb_substr(input('contacto'), 0, 120);
+    if (input('sitio_web') !== '' || ($nombre === '' && $contacto === '')) { echo '{"ok":true}'; exit; }
+    $email = filter_var($contacto, FILTER_VALIDATE_EMAIL) ? $contacto : '';
+    $phone = $email === '' && preg_match('/\d{6,}/', preg_replace('/\D+/', '', $contacto)) ? $contacto : '';
+    $que = mb_substr(input('que'), 0, 60);
+    $donde = mb_substr(input('donde'), 0, 60);
+    $m2 = input('m2_no') ? 'a definir' : ((int)input('m2') ?: '') . ' m²';
+    $muestras = array_slice(array_filter(array_map(fn($x) => mb_substr(trim((string)$x), 0, 120), (array)($_POST['muestras'] ?? []))), 0, 30);
+    $msg = trim(implode("\n", array_filter([
+        $que ? 'Quiere renovar: ' . $que : '', $donde ? 'Dónde: ' . $donde : '', $que || $donde ? 'Superficie: ' . $m2 : '',
+        $muestras ? 'Muestras: ' . implode(', ', $muestras) : '', input('mensaje') ? 'Comentario: ' . mb_substr(input('mensaje'), 0, 1000) : '',
+    ])));
+    $utm = array_filter(['utm_source' => $_SESSION['utm']['utm_source'] ?? null, 'utm_campaign' => $_SESSION['utm']['utm_campaign'] ?? null, 'gclid' => $_SESSION['utm']['gclid'] ?? null]);
+    $cid = client_from_inquiry([
+        'name' => $nombre ?: ($phone ?: $email), 'email' => $email, 'phone' => $phone,
+        'type' => input('pro') ? 'estudio' : 'particular', 'source' => isset($utm['gclid']) ? 'google' : 'web',
+    ]);
+    $canal = input('canal') === 'email' ? 'email' : 'whatsapp';
+    insert('inquiries', [
+        'client_id' => $cid, 'channel' => $canal, 'interest' => mb_substr($que ?: ($muestras ? 'Muestras' : ''), 0, 120),
+        'message' => $msg ?: 'Consulta rápida desde el sitio', 'page' => mb_substr((string)($_SERVER['HTTP_REFERER'] ?? ''), 0, 255),
+        'utm' => $utm ? mb_substr(http_build_query($utm), 0, 255) : null, 'status' => 'nueva', 'created_at' => now(),
+    ]);
+    log_activity($cid, 'sistema', 'Consulta desde el cotizador del sitio (sigue por ' . ($canal === 'email' ? 'email' : 'WhatsApp') . ")\n" . $msg);
+    echo '{"ok":true}';
+    exit;
 }
 
 function site_sitemap(): void

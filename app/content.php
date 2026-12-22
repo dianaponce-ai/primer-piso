@@ -27,18 +27,28 @@ return [
 
   'pilares' => [
     ['t' => 'Variedad y stock',  'd' => 'Anchos, largos, texturas y acabados para cada espacio, con entrega inmediata.'],
-    ['t' => 'Llave en mano',     'd' => 'Elegís, medimos y colocamos. Una sola coordinación.'],
+    ['t' => 'Nosotros lo colocamos', 'd' => 'Vos elegís. Nosotros medimos, coordinamos y colocamos.'],
     ['t' => 'Asesoramiento real','d' => 'Te acompañamos antes y después de la compra.'],
     ['t' => 'Garantía de 10 años','d' => 'Respaldamos cada colocación que hacemos.'],
   ],
 
   'hero' => [
     'kicker' => 'Showroom en Núñez · Pisos de madera, decks y revestimientos',
-    'titulo' => 'Tu proyecto merece el mejor piso.',
-    'texto'  => 'Más de 20 años acompañando proyectos y una amplia variedad de pisos y revestimientos para interior y exterior. Visitá nuestro showroom de 300 m², conocé las opciones y recibí asesoramiento profesional para elegir con tranquilidad.',
+    'titulo' => 'Tu proyecto merece el mejor piso',
+    'texto'  => 'Pisos, decks y revestimientos de alta gama, al mejor precio. Vos los elegís en nuestro showroom de Núñez y nosotros los colocamos.',
     'video'  => 'fTpn5XuNtlLdlkIls1VLvX3ire8.mp4',
     'poster' => 'X99kGVxsh2Hk1TMR2LwKBoUzsHU.webp',
   ],
+
+  'ambiente' => [
+    'titulo' => 'El color cambia con la luz. Mirá cómo.',
+    'texto'  => 'Elegí un piso y una pared de nuestro catálogo, y mové la hora para verlos de la mañana a la noche.',
+    'nota'   => 'Vista orientativa: el tono y la escala reales se aprecian en el showroom.',
+    'pisos'  => ['ingenieria', 'spc', 'maciza', 'melaminicos-agua', 'melaminicos'],
+    'paredes'=> ['wall-panel', 'placas-pvc'],
+  ],
+
+  'persona' => 'Un piso se elige mejor en persona',
 
   'manifiesto' => 'El color cambia con la luz, la textura se siente con la mano y la calidez de la madera se aprecia en persona. Por eso te invitamos a verlo, tocarlo y asesorarte antes de decidir.',
 
@@ -71,7 +81,7 @@ return [
 
   'profesionales' => [
     'kicker' => 'Arquitectura, construcción y diseño',
-    'titulo' => 'Profesionales',
+    'titulo' => 'Un proveedor que entiende tu obra',
     'texto'  => 'Precios diferenciados para profesionales, stock para cumplir con los plazos de tu obra y diseños a medida que desarrollamos junto a vos. Mandanos los planos por WhatsApp y te cotizamos.',
     'intro'  => 'Trabajamos con estudios, arquitectos, diseñadores y constructores, y con obras para locales comerciales.',
     'img'    => '4vWLKkJUaUZFNLVazQjqiGmtVaU.webp',
@@ -86,7 +96,7 @@ return [
 
   'renovacion' => [
     'kicker' => 'Renovación de casa',
-    'titulo' => 'Elegí bien, sin complicarte.',
+    'titulo' => '¿Estás renovando tu casa?',
     'items' => [
       'Te ayudamos a definir entre vinílico, ingeniería o madera maciza.',
       'Coordinamos la compra, la colocación y la garantía en un mismo lugar.',
@@ -95,18 +105,18 @@ return [
   ],
 
   'escaleras' => [
-    'titulo' => 'Escaleras a medida',
+    'titulo' => 'La escalera que soñás, la fabricamos nosotros',
     'texto'  => 'Tu escalera también puede ser única. Creamos y producimos escaleras, marqueterías, filetes y narices personalizadas en madera maciza de primera calidad, para que puedas combinar cada detalle con el piso que elegiste.',
     'img'    => 'w1CVNjQrG6lcaqe2ZNDg8jcfGKg.webp',
   ],
 
   'nosotros' => [
-    'titulo' => 'Nosotros',
-    'bajada' => 'Llave en mano, de la elección a la obra terminada.',
+    'titulo' => 'Te acompañamos desde que elegís hasta que está colocado.',
+    'bajada' => 'Una sola coordinación, de principio a fin',
     'parrafos' => [
       'Hace más de 21 años que ayudamos a nuestros clientes a elegir los pisos y revestimientos adecuados para cada espacio. Tenemos un showroom de más de 300 m² en dos plantas en Núñez y un depósito con 600 m² de stock en San Martín.',
       'Cada asesoramiento es personal: miramos el espacio, las necesidades y el estilo de vida de cada cliente, con tiempo y en un ambiente cálido, con un equipo preparado para acompañarte.',
-      'Trabajamos llave en mano: asesoramiento antes y después de la compra, colocación con garantía de 10 años y diseños a medida, con una sola coordinación de principio a fin.',
+      'Nos ocupamos de todo: asesoramiento antes y después de la compra, colocación con garantía de 10 años y diseños a medida, con una sola coordinación de principio a fin.',
     ],
     'imgs' => ['Tb9TvxoG5C3kcN7yJIdAgpdwho.webp', 'xBOTcJ4f7ltLBVdNaR8AF3ybwQ.webp'],
   ],
@@ -119,15 +129,40 @@ return [
     ['a' => 'Arq. Laura Delisia / Arq. Iván Bunge', 't' => 'En el estudio elegimos Primer Piso desde hace años y es, sin dudas, nuestra opción cuando un proyecto requiere pisos de madera, ingeniería, PVC o flotantes. No solo por la calidad de sus productos, sino por algo que para nosotros es fundamental: el asesoramiento, el profesionalismo y la atención siempre cálida y personalizada. Sabemos que podemos recomendarlos a nuestros clientes con total confianza, desde la elección del material hasta su instalación.'],
   ],
 
+  'obras_tipos' => ['hogares' => 'Casas y departamentos', 'locales' => 'Locales', 'escaleras' => 'Escaleras', 'exteriores' => 'Exteriores'],
+
+  // Fotos de obras: tipo para el filtro y descripción de cada una.
   'obras' => [
-    'u5SDn3q1ZrhOiuCRxc7io7dNm9k.webp','VCYmZG3NeRrAH0L6uTCWDYI.webp','8rj8juYmbiwS4VTVfRuJR6zhW1g.webp','FwkuqvZw7X5H2H0hxrXsEb90lPQ.webp',
-    'LKP1HAPcchJ9Dtgdm3cRW4GN3A.webp','PrDbizU4wsflSPmAahtH3UIMOJY.webp','Smturs40dnhWq5Ge3va0AO2or8.webp','eUq5bbx7OiyXDN3OjnLprfDAP4M.webp',
-    'LYUCIOEkM9nyuYYZTecSI3AMIEE.webp','oxob0qrqTSWcRytOsaz4SynSpY.webp','NmoNRb6yFdSUjWJK1oMt6xkc1Tg.webp','W7apt9rMYLtkXjADk4o8htciBGI.webp',
-    '1amQj7uBmCLLMXWpMHwybzrwzc.webp','WSD0kiQSg14EHYypT0ClY31ZbA.webp','Vw4aYcT5hqHvFYBmTPYDht4fc.webp','ryMGYittPmLNQbTVdkXhabYKWs.webp',
-    'TPpgrpSR28nm4rlqE4dNqL1e2gE.webp','Jq0jqxi3JqYaIT99Z2ia20tAhvc.webp','e8bOWg21VHe73uWc14O5U50mdtg.webp','0wgUxzKfbYIPTeFdk5jgk7Y4I.webp',
-    'VKNrtlydxLFcBqDeWRcU7BvWwV8.webp','zoaDHH4ualJZapzdilNM42Qlc.webp','0jR4zuDOcCkWREKiStWxWWzHfeg.webp','iScf5lrJg05HWCbu9BVMe3xD48.webp',
-    '7cQtqoNXJaaul0GfFwls8FuRpI.webp','Hz22F7w6gXZOsl7H7tICxLoJz4.webp','ft5QcCtOecsGXWgSzYQB9W8T6a4.webp','EM8gm1qo1kbf7QEDFTM536wzcfo.webp',
-    '0ZMuQi35RwWpe8YkymugW8ZmQ.webp','L4stPUfoFAsSn2O4IYDmgGEG93w.webp',
+    ['img' => 'u5SDn3q1ZrhOiuCRxc7io7dNm9k.webp', 'tipo' => 'hogares', 'alt' => 'Living con ventanal y piso de roble en tablas largas'],
+    ['img' => 'VCYmZG3NeRrAH0L6uTCWDYI.webp', 'tipo' => 'hogares', 'alt' => 'Ambiente blanco con piso en espiga'],
+    ['img' => '8rj8juYmbiwS4VTVfRuJR6zhW1g.webp', 'tipo' => 'hogares', 'alt' => 'Doble altura con piso en espiga y ventanas de hierro'],
+    ['img' => 'FwkuqvZw7X5H2H0hxrXsEb90lPQ.webp', 'tipo' => 'hogares', 'alt' => 'Dormitorio infantil con piso de madera'],
+    ['img' => 'LKP1HAPcchJ9Dtgdm3cRW4GN3A.webp', 'tipo' => 'hogares', 'alt' => 'Dormitorio con techo de madera y piso de tablas anchas'],
+    ['img' => 'PrDbizU4wsflSPmAahtH3UIMOJY.webp', 'tipo' => 'hogares', 'alt' => 'Habitación luminosa con piso de roble'],
+    ['img' => 'Smturs40dnhWq5Ge3va0AO2or8.webp', 'tipo' => 'hogares', 'alt' => 'Pasillo largo con piso de roble claro'],
+    ['img' => 'eUq5bbx7OiyXDN3OjnLprfDAP4M.webp', 'tipo' => 'hogares', 'alt' => 'Pasillo de departamento con piso de madera'],
+    ['img' => 'LYUCIOEkM9nyuYYZTecSI3AMIEE.webp', 'tipo' => 'locales', 'alt' => 'Colocación en curso en un salón amplio'],
+    ['img' => 'oxob0qrqTSWcRytOsaz4SynSpY.webp', 'tipo' => 'locales', 'alt' => 'Equipo de colocación terminando un salón'],
+    ['img' => 'NmoNRb6yFdSUjWJK1oMt6xkc1Tg.webp', 'tipo' => 'hogares', 'alt' => 'Escalera y entrepiso con piso de madera'],
+    ['img' => 'W7apt9rMYLtkXjADk4o8htciBGI.webp', 'tipo' => 'hogares', 'alt' => 'Living con mesa redonda y piso de madera'],
+    ['img' => '1amQj7uBmCLLMXWpMHwybzrwzc.webp', 'tipo' => 'hogares', 'alt' => 'Pasillo entre dormitorios con piso de roble'],
+    ['img' => 'WSD0kiQSg14EHYypT0ClY31ZbA.webp', 'tipo' => 'hogares', 'alt' => 'Pasillo y vestidor con piso de madera'],
+    ['img' => 'Vw4aYcT5hqHvFYBmTPYDht4fc.webp', 'tipo' => 'hogares', 'alt' => 'Baño con mueble de madera y piso símil madera'],
+    ['img' => 'ryMGYittPmLNQbTVdkXhabYKWs.webp', 'tipo' => 'hogares', 'alt' => 'Baño con bañera exenta y piso de tablas'],
+    ['img' => 'TPpgrpSR28nm4rlqE4dNqL1e2gE.webp', 'tipo' => 'locales', 'alt' => 'Local de indumentaria con piso gris claro'],
+    ['img' => 'Jq0jqxi3JqYaIT99Z2ia20tAhvc.webp', 'tipo' => 'locales', 'alt' => 'Escalones de vidrio sobre piso claro en un local'],
+    ['img' => 'e8bOWg21VHe73uWc14O5U50mdtg.webp', 'tipo' => 'locales', 'alt' => 'Restaurante con piso de madera oscura'],
+    ['img' => '0wgUxzKfbYIPTeFdk5jgk7Y4I.webp', 'tipo' => 'escaleras', 'alt' => 'Escalera caracol de madera'],
+    ['img' => 'VKNrtlydxLFcBqDeWRcU7BvWwV8.webp', 'tipo' => 'escaleras', 'alt' => 'Escalera de madera con baranda metálica'],
+    ['img' => 'zoaDHH4ualJZapzdilNM42Qlc.webp', 'tipo' => 'escaleras', 'alt' => 'Escalera recta con escalones de madera'],
+    ['img' => '0jR4zuDOcCkWREKiStWxWWzHfeg.webp', 'tipo' => 'exteriores', 'alt' => 'Deck exterior con hidromasaje'],
+    ['img' => 'iScf5lrJg05HWCbu9BVMe3xD48.webp', 'tipo' => 'exteriores', 'alt' => 'Hidromasaje revestido en deck de madera'],
+    ['img' => '7cQtqoNXJaaul0GfFwls8FuRpI.webp', 'tipo' => 'exteriores', 'alt' => 'Hidromasaje redondo con escalera de deck'],
+    ['img' => 'Hz22F7w6gXZOsl7H7tICxLoJz4.webp', 'tipo' => 'exteriores', 'alt' => 'Spa interior con deck de madera'],
+    ['img' => 'ft5QcCtOecsGXWgSzYQB9W8T6a4.webp', 'tipo' => 'exteriores', 'alt' => 'Deck y pared de lapacho en un patio'],
+    ['img' => 'EM8gm1qo1kbf7QEDFTM536wzcfo.webp', 'tipo' => 'exteriores', 'alt' => 'Pérgola de tirantes sobre jardín'],
+    ['img' => '0ZMuQi35RwWpe8YkymugW8ZmQ.webp', 'tipo' => 'exteriores', 'alt' => 'Fachada con revestimiento de tablas'],
+    ['img' => 'L4stPUfoFAsSn2O4IYDmgGEG93w.webp', 'tipo' => 'exteriores', 'alt' => 'Terraza con deck gris'],
   ],
 
   'categorias' => [

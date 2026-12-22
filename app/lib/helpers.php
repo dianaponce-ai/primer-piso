@@ -168,6 +168,25 @@ function slug(string $s): string
     return trim(preg_replace('/[^a-z0-9]+/', '-', strtolower($s)), '-');
 }
 
+/** Catálogo compacto para el navegador: líneas con sus opciones (muestras, ficha y ambiente). */
+function catalog_json(): array
+{
+    static $out = null;
+    if ($out !== null) return $out;
+    $out = [];
+    foreach (content()['categorias'] as $cs => $cat) {
+        foreach ($cat['lineas'] as $l) {
+            if (empty($l['items'])) continue;
+            $items = [];
+            foreach ($l['items'] as [$n, $img]) {
+                $items[] = ['id' => $l['id'] . '-' . slug($n), 'n' => $n, 't' => media($img, 500), 'g' => media($img, 1400)];
+            }
+            $out[$l['id']] = ['n' => $l['n'], 'cat' => $cs, 'catn' => $cat['nombre'], 'd' => $l['d'], 'url' => url('categoria/' . $cs . '#' . $l['id']), 'items' => $items];
+        }
+    }
+    return $out;
+}
+
 function now(): string
 {
     return date('Y-m-d H:i:s');
@@ -210,6 +229,10 @@ function icon(string $n, int $s = 18): string
         'menu'   => '<path d="M4 8h16M4 16h16"/>',
         'link'   => '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
         'up'     => '<path d="M6 15l6-6 6 6"/>',
+        'sun'    => '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/>',
+        'stack'  => '<path d="M4 8.5 14 4l6 2.5-10 4.5zM4 8.5V13l6 2.5V11M20 6.5V11l-10 4.5"/>',
+        'grid'   => '<path d="M4 4h16v16H4zM9.3 4v16M14.7 4v16M4 11h5.3M9.3 15h5.4M14.7 9H20"/>',
+        'room'   => '<path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/>',
     ][$n] ?? '';
     return '<svg class="i" width="' . $s . '" height="' . $s . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . $p . '</svg>';
 }

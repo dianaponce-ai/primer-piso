@@ -25,4 +25,3 @@ $ents = [];
 foreach ($c['faq'] as $qs) foreach ($qs as [$qq, $aa]) $ents[] = ['@type' => 'Question', 'name' => $qq, 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $aa]];
 echo json_encode(['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $ents], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 ?></script>
-<?= view('partials/cta', ['c' => $c]) ?>
