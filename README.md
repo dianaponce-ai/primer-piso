@@ -10,6 +10,7 @@ PHP 8.1+ y MySQL (Hostinger compartido). Sin frameworks ni dependencias.
 - Inicio, Pisos, Exteriores, Revestimientos de interior, Obras, Showroom, Nosotros, Profesionales, Preguntas frecuentes y Contacto, con las mismas URLs que el sitio actual.
 - Catálogo de ~150 productos en `app/content.php` (líneas, colores e imágenes).
 - Formulario de contacto que crea la ficha del cliente y la consulta en el CRM, y avisa por mail.
+- Página de gracias (`/gracias`) después de cada consulta: formulario de contacto, cotizador (`?via=whatsapp` o `?via=email`) y pedido de muestras. No se indexa.
 - Google Tag Manager (`GTM-WHLWD73B`) y píxel de Meta configurables desde Ajustes. Eventos `whatsapp_click`, `form_submit` y `generate_lead` en el `dataLayer`.
 - SEO: títulos y descripciones por página, `sitemap.xml`, datos estructurados de comercio local y FAQ.
 

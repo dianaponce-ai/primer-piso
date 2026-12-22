@@ -21,7 +21,7 @@ $menu = [
 <title><?= e($title) ?></title>
 <meta name="description" content="<?= e($desc) ?>">
 <link rel="canonical" href="<?= e($canon) ?>">
-<?php if (cfg('noindex')): ?><meta name="robots" content="noindex, nofollow"><?php endif; ?>
+<?php if (cfg('noindex') || !empty($noindex)): ?><meta name="robots" content="noindex, nofollow"><?php endif; ?>
 <meta property="og:type" content="website">
 <meta property="og:title" content="<?= e($title) ?>">
 <meta property="og:description" content="<?= e($desc) ?>">
@@ -118,7 +118,7 @@ $mega = ['pisos' => 'Pisos', 'exteriores' => 'Exteriores', 'revestimientos' => '
 <?= $_content ?>
 </main>
 
-<?= view('partials/cotizar', ['c' => $c]) ?>
+<?php if ($cotizador ?? true) echo view('partials/cotizar', ['c' => $c]); ?>
 
 <footer class="ft">
   <div class="wrap">
@@ -161,7 +161,7 @@ $mega = ['pisos' => 'Pisos', 'exteriores' => 'Exteriores', 'revestimientos' => '
 
 <?= view('partials/capas', ['c' => $c]) ?>
 
-<script>window.PP = <?= json_encode(['cat' => catalog_json(), 'wa' => $E['whatsapp'], 'consulta' => url('consulta'), 'csrf' => csrf_token(), 'amb' => $c['ambiente']], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>;</script>
+<script>window.PP = <?= json_encode(['cat' => catalog_json(), 'wa' => $E['whatsapp'], 'consulta' => url('consulta'), 'gracias' => url('gracias'), 'inicio' => url(), 'csrf' => csrf_token(), 'amb' => $c['ambiente']], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>;</script>
 <script src="<?= asset('js/site.js') ?>" defer></script>
 <?php if (!empty($ambiente)): ?><script type="module" src="<?= asset('js/ambiente.js') ?>"></script><?php endif; ?>
 </body>

@@ -82,11 +82,22 @@ function site_contacto(): void
                     . '<p><a href="' . e(rtrim((string)cfg('app_url'), '/') . '/crm/clientes/' . $cid) . '" style="color:#4e8a2f">Abrir la ficha en el CRM</a></p>');
                 send_mail($to, 'Nueva consulta · ' . $old['name'], $html, $old['email']);
             }
-            redirect('contacto?enviado=1');
+            $_SESSION['gracias'] = ['nombre' => mb_substr(explode(' ', $old['name'])[0], 0, 40), 'nueva' => true];
+            redirect('gracias');
         }
-        if ($bot) redirect('contacto?enviado=1');
+        if ($bot) redirect('gracias');
     }
-    site_render('contacto', ['nav' => 'contacto', 'errors' => $errors, 'old' => $old, 'sent' => isset($_GET['enviado']), 'title' => 'Contacto | Primer Piso', 'desc' => 'Contanos sobre tu proyecto. Av. del Libertador 6600, Núñez, CABA. WhatsApp +54 9 11 6541 9681.']);
+    site_render('contacto', ['nav' => 'contacto', 'errors' => $errors, 'old' => $old, 'title' => 'Contacto | Primer Piso', 'desc' => 'Contanos sobre tu proyecto. Av. del Libertador 6600, Núñez, CABA. WhatsApp +54 9 11 6541 9681.']);
+}
+
+/** Página de gracias. Con ?via=whatsapp|email el mensaje todavía lo tiene que enviar el visitante. */
+function site_gracias(): void
+{
+    $via = in_array($_GET['via'] ?? '', ['whatsapp', 'email'], true) ? $_GET['via'] : 'web';
+    $g = $via === 'web' ? ($_SESSION['gracias'] ?? []) : [];
+    // La conversión se mide una sola vez: recargar la página no vuelve a contarla
+    if ($g) $_SESSION['gracias']['nueva'] = false;
+    site_render('gracias', ['nav' => 'gracias', 'via' => $via, 'nombre' => $g['nombre'] ?? '', 'nueva' => $g['nueva'] ?? false, 'noindex' => true, 'cotizador' => false, 'title' => 'Gracias por tu consulta | Primer Piso', 'desc' => 'Gracias por escribirle a Primer Piso.']);
 }
 
 /** Consulta rápida desde el cotizador o las muestras: queda en el CRM y el visitante sigue por WhatsApp o email. */

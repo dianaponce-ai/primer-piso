@@ -50,6 +50,29 @@
     try { navigator.sendBeacon ? navigator.sendBeacon(PP.consulta, fd) : fetch(PP.consulta, { method: 'POST', body: fd, keepalive: true }); } catch (_) {}
   };
 
+  // Página de gracias: se abre WhatsApp o el correo y esta pestaña pasa a /gracias
+  const GR = 'pp_gracias';
+  const agradecer = (canal, href, nombre) => {
+    if (!PP.gracias) return;
+    try { sessionStorage.setItem(GR, JSON.stringify({ canal, href, nombre: nombre.split(/\s+/)[0].slice(0, 40) })); } catch (_) {}
+    // La espera deja salir primero la apertura del canal y la medición
+    setTimeout(() => { location.href = PP.gracias + '?via=' + canal; }, 900);
+  };
+  const gr = $('[data-gracias]');
+  if (gr && gr.dataset.gracias !== 'web') {
+    try {
+      const g = JSON.parse(sessionStorage.getItem(GR) || 'null');
+      if (g && g.canal === gr.dataset.gracias) {
+        if (g.nombre) $('#gr-n').textContent = ', ' + g.nombre;
+        if (/^(https:\/\/wa\.me\/|mailto:)/.test(g.href)) $('#gr-a').href = g.href;
+      }
+    } catch (_) {}
+  }
+  // En páginas sin cotizador, los botones "Cotizar" llevan al del inicio
+  document.addEventListener('click', e => {
+    if (e.target.closest('a[href="#cotizar"]') && !$('#cotizar')) { e.preventDefault(); location.href = PP.inicio + '#cotizar'; }
+  });
+
   // Portada en paneles
   const tablas = $$('.tabla');
   const abrirTabla = t => tablas.forEach(x => {
@@ -97,6 +120,7 @@
       const l = leer(), nom = $('#mu-nombre')?.value.trim() || '';
       m.href = wa('Hola!' + (nom ? ' Soy ' + nom + '.' : '') + ' Me gustaría ver estas muestras en el showroom: ' + nombres(l).join(', ') + '.');
       if (nom) registrar({ nombre: nom, muestras: nombres(l), canal: 'whatsapp' });
+      agradecer('whatsapp', m.href, nom);
     }
   });
   addEventListener('storage', pintar);
@@ -193,6 +217,7 @@
     const enviar = canal => () => {
       texto();
       registrar({ que: val('que'), donde: val('donde'), m2: m2.value, m2_no: no.checked ? '1' : '', nombre: $('#c-nombre').value.trim(), contacto: $('#c-contacto').value.trim(), mensaje: $('#c-msg').value.trim(), pro: $('#c-pro').checked ? '1' : '', muestras: nombres(leer()), sitio_web: f.sitio_web.value, canal });
+      agradecer(canal, $(canal === 'email' ? '#cot-mail' : '#cot-wa').href, $('#c-nombre').value.trim());
     };
     $('#cot-wa').addEventListener('click', enviar('whatsapp'));
     $('#cot-mail').addEventListener('click', enviar('email'));

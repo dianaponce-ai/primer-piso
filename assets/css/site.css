@@ -349,9 +349,6 @@ button { font: inherit; cursor: pointer; }
 .seg input:checked + span { background: var(--grafito); border-color: var(--grafito); color: #fff; }
 .seg input:focus-visible + span { outline: 2px solid var(--verde); outline-offset: 2px; }
 .hp { position: absolute; left: -9999px; }
-.sent { text-align: center; padding: 40px 0; }
-.sent > .i { color: var(--verde); margin: 0 auto 18px; }
-.sent h2 { margin-bottom: 12px; }
 @media (max-width: 900px) { .contact-in, .row2 { grid-template-columns: 1fr; } }
 
 .nf { min-height: 60vh; }
@@ -710,3 +707,9 @@ dialog .x { position: absolute; top: 14px; right: 14px; z-index: 2; width: 46px;
 @media (max-width: 1000px) { .topbar-in { justify-content: flex-start; padding-left: var(--g); padding-right: var(--g); } }
 .line-dos .line-img:first-child img { object-position: 30% 55%; }
 .swatches .line-banner { grid-column: 1 / -1; margin: 0 0 8px; } .line-banner img { width: 100%; aspect-ratio: 21 / 8; object-fit: cover; object-position: 50% 55%; }
+
+/* Página de gracias */
+.gr-ok { display: grid; place-items: center; width: 72px; height: 72px; margin-bottom: 28px; border-radius: 50%; background: var(--verde); color: #fff; }
+.gracias h1 { margin-bottom: 14px; overflow-wrap: anywhere; }
+.gracias h2 { font-size: clamp(24px, 2.4vw, 34px); color: var(--verde-o); margin-bottom: 18px; }
+@media (max-width: 900px) { .gracias .alta img { aspect-ratio: 16/11; } }

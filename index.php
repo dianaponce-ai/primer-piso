@@ -33,6 +33,7 @@ $routes = [
     'preguntas-frecuentes'   => 'site_faq',
     'contacto'               => 'site_contacto',
     'consulta'               => 'site_consulta',
+    'gracias'                => 'site_gracias',
     'sitemap\.xml'           => 'site_sitemap',
     'robots\.txt'            => 'site_robots',
     'p/([A-Za-z0-9_-]{16,40})' => 'public_quote',

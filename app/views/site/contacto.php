@@ -19,16 +19,8 @@ $f = fn($k) => e($pre[$k] ?? '');
     </div>
 
     <div class="contact-f">
-      <?php if (!empty($sent)): ?>
-        <div class="sent" data-ev-load="generate_lead">
-          <?= icon('check', 36) ?>
-          <h2>Recibimos tu consulta</h2>
-          <p>Te escribimos a la brevedad. Si preferís, seguimos por WhatsApp.</p>
-          <a class="btn btn-wa" href="<?= e(wa_link()) ?>" target="_blank" rel="noopener" data-ev="whatsapp_click"><?= icon('wa') ?> Escribinos</a>
-        </div>
-      <?php else: ?>
       <form method="post" action="<?= url('contacto') ?>" class="form" novalidate data-ev-submit="form_submit">
-        <input type="hidden" name="_t" value="<?= time() ?>">
+        <input type="hidden" name="_t" value="<?= (int)input('_t') ?: time() ?>">
         <div class="hp" aria-hidden="true"><label>Sitio web <input name="sitio_web" tabindex="-1" autocomplete="off"></label></div>
         <fieldset class="seg">
           <legend>Sos</legend>
@@ -53,7 +45,6 @@ $f = fn($k) => e($pre[$k] ?? '');
         <label class="fld<?= isset($errors['mensaje']) ? ' err' : '' ?>"><span>Tu proyecto</span><textarea name="mensaje" id="f-msg" rows="5" required placeholder="Ambientes, metros aproximados, plazos…"><?= $f('message') ?></textarea><?php if (isset($errors['mensaje'])): ?><em><?= e($errors['mensaje']) ?></em><?php endif; ?></label>
         <button class="btn btn-dark btn-block" type="submit">Enviar consulta <?= icon('arrow') ?></button>
       </form>
-      <?php endif; ?>
     </div>
   </div>
 </section>
