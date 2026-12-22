@@ -1,5 +1,5 @@
 /* Primer Piso — simulador de materiales sobre foto real */
-import { crearRender, ZONAS } from './render.js';
+const { crearRender, ZONAS } = await import('./render.js' + new URL(import.meta.url).search);
 
 const $ = s => document.querySelector(s);
 const PP = window.PP || {};
