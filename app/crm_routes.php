@@ -538,6 +538,12 @@ function crm_users(): void
             flash('Rol actualizado: ' . ROLES[$role] . '.');
         } elseif ($act === 'toggle' && $uid !== (int)$me['id']) {
             q('UPDATE users SET active = 1 - active WHERE id = ?', [$uid]);
+        } elseif ($act === 'pass' && $uid !== (int)$me['id']) {
+            $pass = (string)($_POST['password'] ?? '');
+            $nom = val('SELECT name FROM users WHERE id = ?', [$uid]);
+            if (!$nom) flash('No encontré ese usuario.', 'err');
+            elseif (strlen($pass) < 10) flash('La clave necesita al menos 10 caracteres.', 'err');
+            else { update('users', $uid, ['password_hash' => password_hash($pass, PASSWORD_DEFAULT)]); flash('Clave de ' . $nom . ' actualizada.'); }
         }
         redirect('crm/usuarios');
     }

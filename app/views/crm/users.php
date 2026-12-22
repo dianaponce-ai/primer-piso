@@ -15,6 +15,17 @@
             </form>
             <form method="post"><?= csrf_field() ?><input type="hidden" name="act" value="toggle"><input type="hidden" name="id" value="<?= $u['id'] ?>"><button class="b b-sm"><?= $u['active'] ? 'Desactivar' : 'Activar' ?></button></form>
           <?php endif; ?>
+          <details class="u-clave">
+            <summary><?= icon('edit', 14) ?> Cambiar clave</summary>
+            <?php if ($self): ?>
+              <p class="muted small">Tu clave se cambia en <a href="<?= url('crm/cuenta') ?>">Mi cuenta</a>.</p>
+            <?php else: ?>
+              <form method="post" class="log-row"><?= csrf_field() ?><input type="hidden" name="act" value="pass"><input type="hidden" name="id" value="<?= $u['id'] ?>">
+                <input type="password" name="password" minlength="10" required autocomplete="new-password" placeholder="Nueva clave (mínimo 10 caracteres)" aria-label="Nueva clave de <?= e($u['name']) ?>">
+                <button class="b b-sm">Guardar clave</button>
+              </form>
+            <?php endif; ?>
+          </details>
         </div>
       <?php endforeach; ?>
     </div>

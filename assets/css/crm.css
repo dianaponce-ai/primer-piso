@@ -415,3 +415,10 @@ a.kpi:hover { background: var(--papel); }
 .u-row > div small { display: block; margin-top: 2px; }
 .u-row > div b small { display: inline; font-weight: 400; }
 .u-row .role-tag { justify-self: start; }
+
+.u-clave { grid-column: 1 / -1; margin: -2px 0 0 46px; }
+.u-clave summary { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-size: 13px; color: var(--suave); list-style: none; }
+.u-clave summary::-webkit-details-marker { display: none; }
+.u-clave summary:hover { color: var(--tinta); }
+.u-clave form, .u-clave p { margin-top: 10px; }
+.u-clave input { flex: 1; min-width: 0; }
