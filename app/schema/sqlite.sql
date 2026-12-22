@@ -1,0 +1,123 @@
+CREATE TABLE IF NOT EXISTS users (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name VARCHAR(120) NOT NULL,
+  email VARCHAR(190) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  role VARCHAR(20) NOT NULL DEFAULT 'vendedor',
+  active TINYINT(1) NOT NULL DEFAULT 1,
+  last_login_at DATETIME NULL,
+  created_at DATETIME NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS clients (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  type VARCHAR(20) NOT NULL DEFAULT 'particular',
+  name VARCHAR(160) NOT NULL,
+  company VARCHAR(160) NULL,
+  cuit VARCHAR(20) NULL,
+  email VARCHAR(190) NULL,
+  phone VARCHAR(60) NULL,
+  address VARCHAR(255) NULL,
+  city VARCHAR(120) NULL,
+  source VARCHAR(30) NULL,
+  stage VARCHAR(20) NOT NULL DEFAULT 'prospecto',
+  owner_id INT NULL,
+  notes TEXT NULL,
+  created_at DATETIME NOT NULL,
+  updated_at DATETIME NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS inquiries (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  client_id INT NOT NULL,
+  channel VARCHAR(30) NOT NULL DEFAULT 'web',
+  interest VARCHAR(120) NULL,
+  message TEXT NULL,
+  page VARCHAR(255) NULL,
+  utm VARCHAR(255) NULL,
+  status VARCHAR(20) NOT NULL DEFAULT 'nueva',
+  created_at DATETIME NOT NULL,
+  FOREIGN KEY (client_id) REFERENCES clients(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS products (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  category VARCHAR(60) NOT NULL,
+  line VARCHAR(120) NOT NULL,
+  name VARCHAR(160) NOT NULL,
+  sku VARCHAR(60) NULL,
+  unit VARCHAR(10) NOT NULL DEFAULT 'm2',
+  price DECIMAL(14,2) NOT NULL DEFAULT 0,
+  currency VARCHAR(3) NOT NULL DEFAULT 'ARS',
+  image VARCHAR(120) NULL,
+  active TINYINT(1) NOT NULL DEFAULT 1
+);
+
+CREATE TABLE IF NOT EXISTS quotes (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  number VARCHAR(30) NOT NULL UNIQUE,
+  client_id INT NOT NULL,
+  title VARCHAR(200) NOT NULL,
+  work_address VARCHAR(255) NULL,
+  status VARCHAR(20) NOT NULL DEFAULT 'borrador',
+  issue_date DATE NOT NULL,
+  valid_until DATE NULL,
+  currency VARCHAR(3) NOT NULL DEFAULT 'ARS',
+  discount_pct DECIMAL(5,2) NOT NULL DEFAULT 0,
+  tax_pct DECIMAL(5,2) NOT NULL DEFAULT 0,
+  subtotal DECIMAL(14,2) NOT NULL DEFAULT 0,
+  total DECIMAL(14,2) NOT NULL DEFAULT 0,
+  intro TEXT NULL,
+  conditions TEXT NULL,
+  internal_notes TEXT NULL,
+  token VARCHAR(40) NOT NULL UNIQUE,
+  sent_at DATETIME NULL,
+  viewed_at DATETIME NULL,
+  decided_at DATETIME NULL,
+  decision_note TEXT NULL,
+  created_by INT NULL,
+  created_at DATETIME NOT NULL,
+  updated_at DATETIME NOT NULL,
+  FOREIGN KEY (client_id) REFERENCES clients(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS quote_items (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  quote_id INT NOT NULL,
+  position INT NOT NULL DEFAULT 0,
+  product_id INT NULL,
+  description VARCHAR(255) NOT NULL,
+  detail VARCHAR(255) NULL,
+  unit VARCHAR(10) NOT NULL DEFAULT 'm2',
+  qty DECIMAL(12,2) NOT NULL DEFAULT 1,
+  unit_price DECIMAL(14,2) NOT NULL DEFAULT 0,
+  discount_pct DECIMAL(5,2) NOT NULL DEFAULT 0,
+  FOREIGN KEY (quote_id) REFERENCES quotes(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS activities (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  client_id INT NOT NULL,
+  quote_id INT NULL,
+  type VARCHAR(20) NOT NULL DEFAULT 'nota',
+  body TEXT NOT NULL,
+  due_at DATETIME NULL,
+  done_at DATETIME NULL,
+  user_id INT NULL,
+  created_at DATETIME NOT NULL,
+  FOREIGN KEY (client_id) REFERENCES clients(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS settings (
+  k VARCHAR(120) NOT NULL PRIMARY KEY,
+  v TEXT NULL
+);
+
+CREATE INDEX IF NOT EXISTS ix_clients_email ON clients(email);
+CREATE INDEX IF NOT EXISTS ix_clients_stage ON clients(stage);
+CREATE INDEX IF NOT EXISTS ix_inq_status ON inquiries(status);
+CREATE INDEX IF NOT EXISTS ix_quotes_status ON quotes(status);
+CREATE INDEX IF NOT EXISTS ix_quotes_client ON quotes(client_id);
+CREATE INDEX IF NOT EXISTS ix_items_quote ON quote_items(quote_id);
+CREATE INDEX IF NOT EXISTS ix_act_client ON activities(client_id);
+CREATE INDEX IF NOT EXISTS ix_act_due ON activities(due_at);

@@ -1,0 +1,6 @@
+config.php
+storage/*
+!storage/.htaccess
+.DS_Store
+*.log
+/preview/

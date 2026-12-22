@@ -1,0 +1,275 @@
+<?php
+/**
+ * Contenido del sitio público de Primer Piso.
+ * Relevado de primerpiso.ar (Framer) el 21/12/2026.
+ * Las imágenes se referencian por su archivo en framerusercontent.com;
+ * tools/importar-medios.php las descarga a /assets/media para dejar de depender de Framer.
+ */
+
+return [
+
+  'empresa' => [
+    'nombre'     => 'Primer Piso',
+    'whatsapp'   => '5491165419681',
+    'whatsapp_txt' => '+54 9 11 6541 9681',
+    'telefono'   => '+54 11 4896 4896',
+    'email'      => 'info@primerpiso.ar',
+    'direccion'  => 'Av. del Libertador 6600',
+    'barrio'     => 'Núñez, CABA',
+    'parking'    => 'Parking a 50 m',
+    'horarios'   => 'Lun a Vie 9–18 h · Sáb 9–13 h',
+    'instagram'  => 'https://www.instagram.com/primerpiso.sa/',
+    'maps'       => 'https://www.google.com/maps/search/?api=1&query=Av.+del+Libertador+6600,+N%C3%BA%C3%B1ez,+CABA',
+    'deposito'   => 'Depósito de 600 m² en San Martín',
+  ],
+
+  'wa_msg' => 'Hola! Vi la web de Primer Piso y quiero asesorarme para elegir mi piso o revestimiento. ¿Me ayudan?',
+
+  'pilares' => [
+    ['t' => 'Variedad y stock',  'd' => 'Anchos, largos, texturas y acabados para cada espacio, con entrega inmediata.'],
+    ['t' => 'Llave en mano',     'd' => 'Elegís, medimos y colocamos. Una sola coordinación.'],
+    ['t' => 'Asesoramiento real','d' => 'Te acompañamos antes y después de la compra.'],
+    ['t' => 'Garantía de 10 años','d' => 'Respaldamos cada colocación que hacemos.'],
+  ],
+
+  'hero' => [
+    'kicker' => 'Showroom en Núñez · Pisos de madera, decks y revestimientos',
+    'titulo' => 'Tu proyecto merece el mejor piso.',
+    'texto'  => 'Más de 20 años acompañando proyectos y una amplia variedad de pisos y revestimientos para interior y exterior. Visitá nuestro showroom de 300 m², conocé las opciones y recibí asesoramiento profesional para elegir con tranquilidad.',
+    'video'  => 'fTpn5XuNtlLdlkIls1VLvX3ire8.mp4',
+    'poster' => 'X99kGVxsh2Hk1TMR2LwKBoUzsHU.webp',
+  ],
+
+  'manifiesto' => 'El color cambia con la luz, la textura se siente con la mano y la calidez de la madera se aprecia en persona. Por eso te invitamos a verlo, tocarlo y asesorarte antes de decidir.',
+
+  'cifras' => [
+    ['n' => '+21', 'l' => 'años de experiencia'],
+    ['n' => '300 m²', 'l' => 'de showroom en dos plantas'],
+    ['n' => '600 m²', 'l' => 'de depósito con stock'],
+    ['n' => '10', 'l' => 'años de garantía en la colocación'],
+  ],
+
+  'showroom' => [
+    'titulo' => '300 m² en dos pisos, en una esquina de Núñez.',
+    'texto'  => 'La textura, el color y la calidez de un piso se descubren mejor en persona. Vení a ver y tocar los materiales, comparar opciones y llevarte muestras para elegir con tranquilidad.',
+    'img'    => 'X99kGVxsh2Hk1TMR2LwKBoUzsHU.webp',
+    'img2'   => 'xDMDjWZgRCqntfq9DGHU4EWl80.webp',
+    'puntos' => [
+      ['t' => 'Ver el color de verdad', 'd' => 'El mismo piso puede verse diferente según la luz. Por eso podés verlo con luz natural y artificial antes de elegir.'],
+      ['t' => 'Sentir la textura', 'd' => 'Tocá las distintas terminaciones y descubrí las diferencias entre una superficie lisa, cepillada, con poro abierto o más rústica.'],
+      ['t' => 'Conocer cada material', 'd' => 'Madera, vinílicos, SPC, melamínicos y más. Te mostramos cada uno para que elijas sabiendo qué estás llevando.'],
+      ['t' => 'Ver el tamaño real', 'd' => 'Podés ver las tablas y formatos en persona para imaginar mejor cómo se van a ver una vez colocados.'],
+      ['t' => 'Comparar antes de decidir', 'd' => 'Ponemos las opciones lado a lado y te llevás muestras para probarlas en tu casa.'],
+    ],
+  ],
+
+  'proceso' => [
+    ['t' => 'Nos escribís o venís', 'd' => 'Nos contás sobre tu espacio, qué querés lograr y qué necesitás resolver. A partir de ahí, vemos juntos qué opciones tienen sentido para vos.'],
+    ['t' => 'Te ayudamos a elegir', 'd' => 'Te mostramos los materiales, comparamos opciones y resolvemos todas las dudas antes de que decidas.'],
+    ['t' => 'Instalación y garantía', 'd' => 'Instalá con nuestros instaladores recomendados y contá con la garantía del producto, además de servicios como retiro de piso y movimiento de muebles.'],
+  ],
+
+  'profesionales' => [
+    'kicker' => 'Arquitectura, construcción y diseño',
+    'titulo' => 'Profesionales',
+    'texto'  => 'Precios diferenciados para profesionales, stock para cumplir con los plazos de tu obra y diseños a medida que desarrollamos junto a vos. Mandanos los planos por WhatsApp y te cotizamos.',
+    'intro'  => 'Trabajamos con estudios, arquitectos, diseñadores y constructores, y con obras para locales comerciales.',
+    'img'    => '4vWLKkJUaUZFNLVazQjqiGmtVaU.webp',
+    'hero'   => '5tE2d9ngGHSoWdFQYOBMUtYNUA.png',
+    'beneficios' => [
+      ['t' => 'Trato preferencial', 'd' => 'Precios especiales y condiciones pensadas para profesionales.'],
+      ['t' => 'Asesoramiento personalizado', 'd' => 'Te acompañamos en la especificación del material para cada proyecto.'],
+      ['t' => 'Stock y plazos', 'd' => 'Variedad disponible para cumplir con los tiempos de tu obra.'],
+      ['t' => 'Garantía de instalación', 'd' => 'Garantía sobre las colocaciones que realizamos nosotros.'],
+    ],
+  ],
+
+  'renovacion' => [
+    'kicker' => 'Renovación de casa',
+    'titulo' => 'Elegí bien, sin complicarte.',
+    'items' => [
+      'Te ayudamos a definir entre vinílico, ingeniería o madera maciza.',
+      'Coordinamos la compra, la colocación y la garantía en un mismo lugar.',
+      'Lo ves y lo tocás antes de decidir.',
+    ],
+  ],
+
+  'escaleras' => [
+    'titulo' => 'Escaleras a medida',
+    'texto'  => 'Tu escalera también puede ser única. Creamos y producimos escaleras, marqueterías, filetes y narices personalizadas en madera maciza de primera calidad, para que puedas combinar cada detalle con el piso que elegiste.',
+    'img'    => 'w1CVNjQrG6lcaqe2ZNDg8jcfGKg.webp',
+  ],
+
+  'nosotros' => [
+    'titulo' => 'Nosotros',
+    'bajada' => 'Llave en mano, de la elección a la obra terminada.',
+    'parrafos' => [
+      'Hace más de 21 años que ayudamos a nuestros clientes a elegir los pisos y revestimientos adecuados para cada espacio. Tenemos un showroom de más de 300 m² en dos plantas en Núñez y un depósito con 600 m² de stock en San Martín.',
+      'Cada asesoramiento es personal: miramos el espacio, las necesidades y el estilo de vida de cada cliente, con tiempo y en un ambiente cálido, con un equipo preparado para acompañarte.',
+      'Trabajamos llave en mano: asesoramiento antes y después de la compra, colocación con garantía de 10 años y diseños a medida, con una sola coordinación de principio a fin.',
+    ],
+    'imgs' => ['Tb9TvxoG5C3kcN7yJIdAgpdwho.webp', 'xBOTcJ4f7ltLBVdNaR8AF3ybwQ.webp'],
+  ],
+
+  'testimonios' => [
+    ['a' => 'Arq. Teresa Barboza', 't' => 'Como arquitecta, busco proveedores que ofrezcan calidad, precisión y buen soporte técnico en obra. La atención de Primer Piso siempre fue impecable: buen asesoramiento, cumplimiento en los tiempos de entrega y un servicio postventa excelente. Un aliado clave que sigo recomendando a mis clientes y colegas.'],
+    ['a' => 'Arq. Silvina Cier', 't' => 'Como arquitecta que construye hace más de 35 años, creo que no hay nada más importante que la confianza: la responsabilidad y el compromiso hacia sus clientes aseguran el éxito de los trabajos y su continuidad. Son casi 20 años de camino recorrido juntos, primero como proveedores y luego como especialistas. Vi su expansión y crecimiento, y hoy son compañeros de camino. No duden en trabajar con ellos.'],
+    ['a' => 'Fernando Lascano', 't' => 'Antes de contratarlos averigüé en otros lugares, pero desde que recibí la atención de Primer Piso no seguí buscando: entendieron lo que necesitaba, me asesoraron y esperaron mis tiempos, que fueron muchos. En el medio les recomendé a un familiar, que terminó encargando su proyecto antes que yo. La transformación de mi departamento fue increíble: pisos y revestimientos de baño y cocina quedaron espectaculares. Un tema no menor: los instaladores son un diez, atentos a cada detalle. Los voy a seguir recomendando siempre, estoy muy agradecido.'],
+    ['a' => 'Arq. Manu Carossino', 't' => '¡Excelente experiencia! Compré el revestimiento del cielorraso y el piso de toda mi casa y superó mis expectativas. La calidad de los materiales es excelente, la terminación quedó impecable y la colocación fue muy profesional. Además del producto de primer nivel, brindan un asesoramiento muy cercano. Sin dudas volvería a elegirlos y los recomiendo a quien busque calidad y un resultado impecable.'],
+    ['a' => 'Arq. Laura Delisia / Arq. Iván Bunge', 't' => 'En el estudio elegimos Primer Piso desde hace años y es, sin dudas, nuestra opción cuando un proyecto requiere pisos de madera, ingeniería, PVC o flotantes. No solo por la calidad de sus productos, sino por algo que para nosotros es fundamental: el asesoramiento, el profesionalismo y la atención siempre cálida y personalizada. Sabemos que podemos recomendarlos a nuestros clientes con total confianza, desde la elección del material hasta su instalación.'],
+  ],
+
+  'obras' => [
+    'u5SDn3q1ZrhOiuCRxc7io7dNm9k.webp','VCYmZG3NeRrAH0L6uTCWDYI.webp','8rj8juYmbiwS4VTVfRuJR6zhW1g.webp','FwkuqvZw7X5H2H0hxrXsEb90lPQ.webp',
+    'LKP1HAPcchJ9Dtgdm3cRW4GN3A.webp','PrDbizU4wsflSPmAahtH3UIMOJY.webp','Smturs40dnhWq5Ge3va0AO2or8.webp','eUq5bbx7OiyXDN3OjnLprfDAP4M.webp',
+    'LYUCIOEkM9nyuYYZTecSI3AMIEE.webp','oxob0qrqTSWcRytOsaz4SynSpY.webp','NmoNRb6yFdSUjWJK1oMt6xkc1Tg.webp','W7apt9rMYLtkXjADk4o8htciBGI.webp',
+    '1amQj7uBmCLLMXWpMHwybzrwzc.webp','WSD0kiQSg14EHYypT0ClY31ZbA.webp','Vw4aYcT5hqHvFYBmTPYDht4fc.webp','ryMGYittPmLNQbTVdkXhabYKWs.webp',
+    'TPpgrpSR28nm4rlqE4dNqL1e2gE.webp','Jq0jqxi3JqYaIT99Z2ia20tAhvc.webp','e8bOWg21VHe73uWc14O5U50mdtg.webp','0wgUxzKfbYIPTeFdk5jgk7Y4I.webp',
+    'VKNrtlydxLFcBqDeWRcU7BvWwV8.webp','zoaDHH4ualJZapzdilNM42Qlc.webp','0jR4zuDOcCkWREKiStWxWWzHfeg.webp','iScf5lrJg05HWCbu9BVMe3xD48.webp',
+    '7cQtqoNXJaaul0GfFwls8FuRpI.webp','Hz22F7w6gXZOsl7H7tICxLoJz4.webp','ft5QcCtOecsGXWgSzYQB9W8T6a4.webp','EM8gm1qo1kbf7QEDFTM536wzcfo.webp',
+    '0ZMuQi35RwWpe8YkymugW8ZmQ.webp','L4stPUfoFAsSn2O4IYDmgGEG93w.webp',
+  ],
+
+  'categorias' => [
+
+    'pisos' => [
+      'nombre' => 'Pisos',
+      'seo_t'  => 'Pisos de Madera Natural, Ingeniería y Vinílicos SPC',
+      'seo_d'  => 'Pisos de madera maciza, roble de ingeniería prefinished, vinílicos SPC click y melamínicos. Showroom de 300 m² en Núñez, CABA, colocación llave en mano y garantía de 10 años.',
+      'bajada' => 'Madera maciza, ingeniería, vinílicos SPC y melamínicos.',
+      'resumen'=> 'Desde la calidez de la madera maciza hasta la practicidad del vinílico, ofrecemos una amplia variedad de formatos, texturas y terminaciones para cada proyecto.',
+      'img'    => '9T1cnjrN8zKwxOYrivr0Ht1rXVk.webp',
+      'lineas' => [
+        ['id' => 'ingenieria', 'n' => 'Ingeniería prefinished', 'd' => 'Vienen terminados de fábrica y listos para instalar. Están construidos con múltiples capas de madera y una capa superior de madera natural, en una amplia variedad de anchos, largos, texturas y acabados.', 'items' => [
+          ['Lapacho','Y1eDcQ3aeNoyULYtrpxPoEukU.webp'],['Roble amazónico Tauarí','gIIQwZh6xxhCQNNUV2bgzdab4w.webp'],['Roble americano','jm5yY20lK0Kw5jONa8zMSvI1GY.webp'],['Roble americano blanco','rch8RQ7fwFTiolARmTjrya8o6d4.webp'],['Roble americano Ivory','kyASHnmccdC9fd5VV23hk5OZIZE.webp'],['Roble americano rústico','chjIAcTYYNsZRaaZiK915Omnds.webp'],['Roble americano mate Chevron','ILWz2uKPRZcgWOwuOyfjnzIoII.webp'],['Roble americano mate tabla angosta','1XfVlPdVLsvpkTggD4sygv9Blco.webp'],['Roble americano semi-mate tabla ancha','uGyqIH7HtBsaUqUztvdVlfYNuuA.webp'],['Roble americano semi-mate tabla angosta','YxFUzdAIXRU39kgdAA1XAEyxxIs.webp'],['Roble americano semi-mate XL','yUG3oCOq4gX00ED0OOjfiT8ZKU.webp'],['Roble eslavonia','5nFwvOepMuiyhfE6t4JYRu94M3M.webp'],['Roble eslavonia natural tabla angosta','3MKl58XCYg7KhmdkzN6WJbHIo78.webp'],['Roble eslavonia natural XL','1kh3BpiL7FmBDG6pmDXPTa0Iu8.webp'],['Roble eslavonia tostado tabla angosta','oFS5XLVvyDWmgtEaHmgWnf3oQ8.webp'],['Roble eslavonia tostado XL','bFPXot28hlYW5foxeOYHLge9BVM.webp'],
+        ]],
+        ['id' => 'spc', 'n' => 'Vinílicos SPC', 'd' => 'Una solución práctica y versátil para renovar cualquier ambiente sin obra. Tienen base mineral de alta resistencia y se instalan sobre pisos existentes.', 'items' => [
+          ['Chevron Gris','tIZUkjmA0Ux02azLnfcJL2BpII.webp'],['Chevron Milán','taM2zLXYV3fXIcJ9pqvM96yjYE.webp'],['Chevron Oslo','bpasYf8hDIJRV8o35s0gzwQKp5k.webp'],['Chevron París','UEDMMoxvNFrsNuyfnSVr1ziMc3w.webp'],['Chevron París 2','zpoGrlmwl7hxnCQ5AgWm72MzXs.webp'],['Chevron Roble Gris','P4t6UGlEbzsgz15jKFVYT7ZOWvY.webp'],['Gris Amalfi','2JMgpjD9bNdFcwcJX4NUkhznzU.webp'],['Gris Calabria','j7BrEMdobMQlT7T4ol86nJrQmQ.webp'],['Gris Country','k0ElLV0WGLFqJ3VbJKMwFTCbI.webp'],['Gris Nevado','h3RV1A8DhVv6yaBMnpTQ3uJC3I.webp'],['Gris Supreme','W7MidBTfMCUbZX3vXlfGvsOw.webp'],['Habano','2k2Qwqr6P29IGyOzMp45tM1m8E.webp'],['Incienso','5g64aMsQmHxeofI5e6DPeWswkXw.webp'],['Kansas','oT2GoCNaFFSoyo5loBRJ7XWylU.webp'],['Montecarlo','cOynYck2QnilKCUJG0PSACjH8U.webp'],['Nexus','WLozAZXnhED85QewktveLQGd1SQ.webp'],['Nogal','XBVljdqdloKUMtqFPyhemXiUFNg.webp'],['Piedra','B1HksX4OyXu1HBgpXFXk7VMtOhs.webp'],['Positano','xacSbA2NVsf2lZSzhGFCIc2S5o.webp'],['Rustic Gray','0Ip29WPR9NQgSw9uwE0B9T6qE98.webp'],['Roble Golden','H1LrJgK6ddzOv0qq2BG7UlQUvAk.webp'],['Rústico','BHTgM1CEbgFrYx28zKczCs0Nyc.webp'],['Santorini','vc00LbbbYSZW1NsRStzWUFpBXQw.webp'],['Texas','9ZYHCPFJElmHZiBkhvj772pHUBg.webp'],['Toscana','ykYiytiVxR9cRGtBzGjHiWmGY.webp'],['Visón','ohrO0wU7ESrh1wt0TNMKfirQi58.webp'],['Visón Rústico','BKg7026vrFD2NDgdBRtqKQLSw.webp'],
+        ]],
+        ['id' => 'maciza', 'n' => 'Madera maciza', 'd' => 'Se puede pulir y renovar varias veces, y permite cambiar la terminación con el tiempo.', 'items' => [
+          ['Lapacho','RJ8Jk5tidya9ZUKhgymYplBJq4.webp'],['Parquet Roble americano','NJJtJ30GGWm31Ww10MeWAYtDd58.webp'],['Unfinished Roble americano','UcRPkyj7VZbLaqctoRMazRkAWcY.webp'],
+        ]],
+        ['id' => 'melaminicos-agua', 'n' => 'Melamínicos resistentes al agua', 'd' => 'Reproducen la textura de la madera, con una estructura resistente al uso diario y al agua.', 'items' => [
+          ['Berlín','mmrQy9Bnx6x7ZqJkx8YHDQnG6M.webp'],['Blanco','0K7LcA4pznDgV2OFkj1dgTNU5U.webp'],['Braun Oak','BHUNd9tlbumNLkyf1YW42hqTc3g.webp'],['Bremen','zF3CGg2hC0NuegFpcvSjToJquL8.webp'],['Colonia','wEKFvp9olOkE6FozFUYHsIYGDk.webp'],['Dakota Ontario','e93IXTdomOG54bix2vI7HpcKgZw.webp'],['Evoke Classic','vKAWBPnvgLpMyISQZNVfVLZuUk.webp'],['Evoke Knot Sunset','3JZP6g49hbr1c1DlY70AjU1ldkg.webp'],['Ferrari Beachlin','rk98F2VNq7WVQOiSI0BgpXA8E.webp'],['Frankfurt','RUOuaRkXC4URP3Jyv0yyRyBhUiM.webp'],['Hamburgo','FZwkoJ6FB44JDf6VeekvlsOw0eQ.webp'],['Incienso','VHPkItYfs06946IEg747XAnC5w.webp'],['Incienso Claro','FqEmb3kNPyipCqjOLhB8n6xy3vU.webp'],['Málaga','vWdmcVquBUCrIqhgIIavjWfBxM.webp'],['Pretzel','qyC4D4b3jvOqMxZE47tiDyKBXg.webp'],['Roble Nancy','1qFqviUlmHK0ih07XVp1WPzD50.webp'],['Roble Roma','qjt7dHcsQPhHn9ZVACctAmPOEQ8.webp'],['Visón','a127i5Yk69vyyFThqQq0CDkTcmY.webp'],
+        ]],
+        ['id' => 'melaminicos', 'n' => 'Melamínicos tradicionales', 'd' => 'Reproducen la textura de la madera, con una estructura resistente al uso diario. Una alternativa versátil y accesible.', 'items' => [
+          ['Bamboo','d1D9rkQwuE3hcWcASU0ZoYtnps.webp'],['Blanco Océano','fWMT8UujgkntMug7rJt6YBwy2cg.webp'],['Blanco','P3MCQ9Re1T80J1ioncqduwys.webp'],['Gris Rústico','ELpGUFJg1svZL1jf9swu2ppcY40.webp'],['Incienso Pardo','Hl5cWh5wp511G5Y6bFSOjZnqipU.webp'],['Incienso','Paggo5P015vfhQT9WZ7UGxzfhXU.webp'],['Lapacho Brown','HgB3oSDMF07rkJKwJrE038ZrpM.webp'],['Lapacho','ycAYsdsnSBFYDC7acsb9wdRSwaU.webp'],['Nogal','Qs6okd4qCSKKHVriZERce6MpqI.webp'],['Roble americano','CtqosEZckskcDr7oVKoGclzVk.webp'],['Roble premium','YHm0awRraUCYAmbbRGRZjoTAtcg.webp'],['Roble suizo','jO3ohaMb2k0DHjySB9pTgAoWt4U.webp'],['Tamarindo','1hxBb3d1rThwm1A7tXiPvGgJ9iU.webp'],['Viraró','gqTSmPzlRy2HwU65uutXpZryWaI.webp'],
+        ]],
+        ['id' => 'escaleras', 'n' => 'Escaleras', 'd' => 'Fabricadas a medida con los materiales de nuestra tienda, con escalones revestidos y narices personalizadas.', 'img' => 'w1CVNjQrG6lcaqe2ZNDg8jcfGKg.webp', 'items' => []],
+        ['id' => 'marqueteria', 'n' => 'Marquetería, filetes y guardas', 'd' => 'Pisos únicos en madera maciza con diseños personalizados, desarrollados junto a arquitectos, diseñadores y constructores.', 'items' => []],
+        ['id' => 'terminaciones', 'n' => 'Terminaciones', 'd' => 'Zócalos y perfiles en distintos materiales y alturas.', 'items' => []],
+      ],
+      'faq' => [
+        ['¿Qué diferencia hay entre SPC, melamínico y madera?', 'El SPC es resistente al agua y tiene sistema de encastre; los melamínicos también se colocan con sistema click y se destacan por su resistencia al tránsito; la madera aporta calidez y puede renovarse con el tiempo. La elección depende principalmente del uso y de lo que buscás para el ambiente.'],
+        ['¿Los pisos son aptos para losa radiante?', 'Sí, todos los pisos que comercializamos son aptos para losa o piso radiante. Consultanos para encontrar el producto adecuado según las características de tu instalación.'],
+        ['¿Qué significa que un piso sea de alto tránsito?', 'Significa que está diseñado para soportar un uso intenso, tanto en espacios residenciales como en determinados ambientes comerciales.'],
+      ],
+    ],
+
+    'exteriores' => [
+      'nombre' => 'Exteriores',
+      'seo_t'  => 'Decks de Madera Natural y Decks WPC Libres de Mantenimiento',
+      'seo_d'  => 'Decks en lapacho, WPC para piletas y revestimientos exteriores. Showroom en Núñez, CABA, colocación llave en mano y garantía de 10 años.',
+      'bajada' => 'Decks de madera y WPC, revestimientos de fachada, sidings y tirantes.',
+      'resumen'=> 'Productos para exteriores que combinan diseño, resistencia y bajo mantenimiento. Ideales para terrazas, balcones, jardines, fachadas y espacios al aire libre.',
+      'img'    => 'NLUz2dprVrJWDRQgdOvJtkPVtC4.webp',
+      'hero'   => '52ZqcIFYie4GTs3qeAHpwnXMao.webp',
+      'lineas' => [
+        ['id' => 'deck-madera', 'n' => 'Decks de madera', 'd' => 'Buen comportamiento frente al sol, la humedad y el uso diario, para terrazas, balcones, jardines y piscinas. Trabajamos Lapacho natural importado, una de las maderas más valoradas del mercado.', 'items' => [
+          ['Lapacho natural importado','FU8gPFDT64Ijws0YwZ1mrxOm8Jo.webp'],['Deck de lapacho','mGmXnKxfMQXqmB9mQbkN53qB3Lo.webp'],['Deck de lapacho','vLdJJ3Yhd5UG6h7GRhYYosL414.webp'],
+        ]],
+        ['id' => 'deck-wpc', 'n' => 'Decks de WPC', 'd' => 'La estética de la madera con bajo mantenimiento. Resistente a la intemperie y estable, en distintos colores y terminaciones.', 'items' => [
+          ['Ébano','Uwer4OWZxuPurZ1k12XFyVvcv3o.webp'],['Fresno nórdico','Z1ShTtCkP47xC5d2FDDlICYlk2A.webp'],['Gris clásico','4dgbhzv9ipIA43SNwHAIGdpqyVQ.webp'],['Gris nevado','KYChZtAguPWYbZtU47bRdKzxzoc.webp'],['Lapacho','GqPzx0QX8HyezcIM6xDLdL6OA8.webp'],['Roble clásico','d7p6qHvm4SkGrjZaLLfzzkPH6k.webp'],['Roble natural','6EArVNVpciX17u1nAsvvaGoX8M.webp'],['Tamarindo','XBc5PraT3YaXptpAkdHvf8hfm5Q.webp'],['Teak','UeP3czb3K1ab0CeHnftJ2Mrw.webp'],['Visón','DW1BkOKjTLjDkw96RhuPckX6HVg.webp'],
+        ]],
+        ['id' => 'revestimiento-exterior', 'n' => 'Revestimientos de exterior', 'd' => 'Wall Panel WPC, sidings, machimbres y tirantes estructurales en distintas medidas, para proyectos residenciales y comerciales.', 'items' => [
+          ['Ébano','o6JIslOMJnxId99sGgsXE8Z77E.webp'],['Grey Smoke','N2IzYHeO1VXYeXdDbqmbcEl3eGI.webp'],['Gris Ceniza','hfj6IH99Yz6M7xY5whbEqBbU5eQ.webp'],['Lapacho','6OcpwdXsNrMM5xzNwztQLll9Cs.webp'],['Lapacho Negro','8Wk40IDh54BqtfYLdgAlJD7n4s4.webp'],['Maple','48hmxvdvfY7G3MIU7ukelxR0HM.webp'],['Negro','WK9QJhS00Hoi7ZghvgmfmmcQb8o.webp'],['Nevado','1liEuyAfMYGoXrD4zUKuc9oOnQ.webp'],['Tamarindo','8jdyA9v3ZOGjqFr7abrqUqbgYg.webp'],
+        ]],
+        ['id' => 'sidings', 'n' => 'Sidings y tirantes', 'd' => 'Los tirantes dan profundidad y estructura a pérgolas, celosías y separadores; los sidings, de mayor ancho, dan continuidad visual a fachadas y muros.', 'items' => [
+          ['Siding ceniza','EZLqpWLeP3kQEmqd8OjzqvPPjE.webp'],['Siding roble','Uua7iGjO5LhPfwLcgfJVt3Zpc.webp'],['Siding tabaco','KbinuQwii4ug6vlL5ygXArVL1Y.webp'],['Tirante 40 mm Negro','qzLf2o4ir7U1UmSC2NPbAq4Q40.webp'],['Tirante 40 mm Roble','I1GutP4c4MDRTAS8qix3XDkcvXc.webp'],['Tirante 40 mm Tabaco','KbIHuCmcDVeGokOZhyM4IUwO1U.webp'],['Tirante 50 mm Negro','HkV58b0DAeI95wRX3zyLaOgag.webp'],['Tirante 50 mm Roble','CePkkeM606Arm7rLUn3nb2tAo.webp'],['Tirante 50 mm Tabaco','eXqzgy0x9Qqqft9VqL6I8pSfSLI.webp'],
+        ]],
+      ],
+      'faq' => [
+        ['¿Qué son los pisos WPC para exterior y en qué se diferencian de la madera natural?', 'El WPC (Wood Plastic Composite) combina fibra de madera y polímeros, lo que le da mayor resistencia a la humedad y a los cambios de temperatura que la madera natural, sin perder su aspecto cálido.'],
+        ['¿El deck WPC resiste el sol, la lluvia y el uso a la intemperie?', 'Sí. El deck WPC está diseñado para uso exterior y resiste la exposición al sol, la lluvia y la humedad. Su composición incorpora protección UV y estabilizantes, y su cubierta exterior de PVC lo hace impermeable. Además, requiere muy poco mantenimiento en comparación con un deck de madera natural.'],
+        ['¿Qué garantía tiene el trabajo instalado por Primer Piso?', 'Primer Piso ofrece 10 años de garantía en los pisos y revestimientos que instala. La garantía cubre lo instalado por nuestro equipo: si comprás el material y lo colocás por tu cuenta, no aplica.'],
+      ],
+    ],
+
+    'revestimientos' => [
+      'nombre' => 'Revestimientos de interior',
+      'seo_t'  => 'Revestimientos de Pared, Wall Panels PVC y Placas PVC',
+      'seo_d'  => 'Wall panels alistonados símil madera y placas de PVC resistentes a la humedad para livings, dormitorios y frentes de TV. Showroom en Núñez, CABA.',
+      'bajada' => 'Wall panels alistonados, placas de PVC, perfiles y zócalos.',
+      'resumen'=> 'Una forma simple y elegante de transformar cualquier ambiente. Aportan calidez, personalidad y un acabado moderno sin necesidad de grandes obras.',
+      'img'    => 'VfXCMePPyAtnf9PoFms8tLcKrE.webp',
+      'hero'   => 'WuSHew1FZAsMSkpTXNgt5ldVc.webp',
+      'lineas' => [
+        ['id' => 'wall-panel', 'n' => 'Wall Panel PVC interior', 'd' => 'Revestimiento decorativo alistonado que aporta textura visual a los ambientes.', 'items' => [
+          ['Arce','o3vl96FmuJFyuZUj9v0k9EPGLo.webp'],['Claro','qjXV2K0nxdQyayqVFvrH77FLDRo.webp'],['Gris nevado','RihqUFL4not9cdhYLdZUXu8pbVk.webp'],['Max Incienso','zHBkITfpeJjtMXu5tqYZiaafXmo.webp'],['Max Onix','mkSpzho9m9cKEvD3Va739XOQ0o.webp'],['Max Perla','KTlNTZbHQEBCdOaYyewhi7MgaE.webp'],['Max Roble','AknH1DB6zs5379AFlAStxyoec.webp'],['Medio','a9CyEYq4BJ2AeCAnRe0gmgfI5nc.webp'],
+        ]],
+        ['id' => 'placas-pvc', 'n' => 'Placas PVC', 'd' => 'Placas de PVC para revestir paredes de forma rápida y económica, fáciles de limpiar y resistentes a la humedad.', 'img' => 'pbY5mEaWr9BO34L1X5D45xTYwk.webp', 'items' => [
+          ['Barra','6AUqBSCeqXSgEtJGvKv8wW3iEE.webp'],['Calacatta Gold','3XmUuGeiLNOFgHgKHNSeg4ddE.webp'],['Calacatta','qxoHalgV9B7RBlcKY2PIH6SwKVU.webp'],['Gris Oppal','6ZO4lXEQ58MmD1PtCKaEpgS7g.webp'],['Marquina','AO5F897vIRh8VyrNv3D6JGECxs.webp'],['Marquina 8 mm','BNF3GQ3MrEt3XeELdniDlRphhP4.webp'],['Oak Black Mate','yrznG92sKWyjCx6SpfRcQINXys.webp'],['Onix','wduY40oFLt8mZSpyEbFxc7LAcYw.webp'],['Verde glossy','ltWddwVgpj3cqM9sZpAjyyYE.webp'],
+        ]],
+        ['id' => 'perfiles', 'n' => 'Perfiles y zócalos', 'd' => 'Terminaciones y accesorios que completan la instalación de pisos y revestimientos.', 'items' => [
+          ['Ángulo 24-10 Bronce','OJjDABnFCRKhHG4ae9n8W5hszE.webp'],['Ángulo 24-10 Champagne','tuloUWdM4YcNhUssrz8a02ZJCl0.webp'],['Ángulo 24-10 Oro','BxUmJfEF9Si4H3pGLhSOoUsfNg.webp'],['Ángulo 24-10 Plata','ukmvXoscIhr9iOk68JL3lqU2bY.webp'],
+          ['Ángulo 24-24 Bronce','DRdz17S5BlMSqvIHfgveRhxLlc.webp'],['Ángulo 24-24 Champagne','ewELBxOpKsSmK4uGXEcQmq2e9M.webp'],['Ángulo 24-24 Oro','JHdRTOTp8rhArYMJYmj1ZVe8wTI.webp'],['Ángulo 24-24 Plata','JeZ1kyXuSRijaZzJ3efZZV3FYY.webp'],
+          ['Desnivel Bronce','J5NGY6pXb9isecjtcy5Zabefo.webp'],['Desnivel Champagne','LudV6bNUL3m2MEt4kWpCqCoHmg.webp'],['Desnivel Oro','7D5yJXaktSZfS9l3186eWH5AgbI.webp'],['Desnivel Plata','dE1RqfWSGnlJv7CIMYmaL9Lmn0w.webp'],
+          ['Tapajunta Bronce','GdJzUfXDXjGHoJTWcYyUNtsBKQ.webp'],['Tapajunta Champagne','VdtXlf0JHci1vscFQ7nk1eWGCYI.webp'],['Tapajunta Oro','uTXxzIRJEOkptIcifQyUmKY3b6M.webp'],['Tapajunta Plata','3SJE3AsRQQhWsALyQl7RebdTc.webp'],
+        ]],
+      ],
+      'faq' => [
+        ['¿Los revestimientos de pared se pueden colocar en cocinas y baños (zonas húmedas)?', 'Sí. Los revestimientos de pared pueden utilizarse en cocinas y baños, ya que son resistentes a la humedad y fáciles de limpiar. Son una alternativa práctica para renovar estos espacios con una estética cuidada.'],
+        ['¿Hace falta preparar la pared antes de instalar el revestimiento?', 'Sí. Cuando la pared presenta humedad, podemos evaluar una instalación sobre una estructura de alfajías, evitando que el revestimiento quede en contacto directo con la superficie. Antes de hacerlo, es importante revisar el origen de la humedad y asegurarnos de que la solución sea adecuada para el ambiente.'],
+        ['¿Cómo se instalan los revestimientos de pared?', 'Según el tipo de revestimiento y las condiciones de la pared, pueden instalarse con adhesivos de alto impacto o mediante un sistema de clips. Evaluamos cada caso para definir el sistema de colocación más adecuado y lograr una correcta terminación.'],
+      ],
+    ],
+  ],
+
+  'faq_intro' => 'En Primer Piso trabajamos pisos (ingeniería prefinished, vinílicos/SPC, madera maciza y melamínicos), exteriores (decks de madera y WPC, revestimientos de fachada) y revestimientos de interior (Wall Panel WPC y placas de PVC). La elección depende del ambiente, el nivel de tránsito, la humedad y el presupuesto.',
+
+  'faq' => [
+    'Elegir el piso' => [
+      ['¿Cómo sé qué piso es mejor para mi ambiente?', 'Depende del uso, el ambiente, la superficie existente, la humedad, la calefacción y el estilo que estés buscando. Te ayudamos a comparar las opciones y encontrar la que mejor se adapte a lo que necesitás.'],
+      ['¿Qué diferencia hay entre SPC, melamínico y madera?', 'El SPC es resistente al agua y tiene sistema de encastre; los melamínicos también se colocan con sistema click y se destacan por su resistencia al tránsito; la madera aporta calidez y puede renovarse con el tiempo. La elección depende principalmente del uso y de lo que buscás para el ambiente.'],
+      ['¿Puedo llevarme muestras a mi casa antes de decidir?', 'Sí. Podés llevarte muestras del showroom para verlas con la luz natural y con los muebles de tu espacio antes de tomar la decisión final.'],
+    ],
+    'Instalación' => [
+      ['¿Puedo colocar el piso sobre el que ya tengo?', 'Depende del tipo de piso existente y de su estado. En muchos casos es posible, siempre que la superficie esté firme, seca y correctamente nivelada. Por eso recomendamos evaluar cada caso antes de definir la instalación.'],
+      ['¿Tengo que retirar el piso existente?', 'Depende del material que tengas actualmente y del piso que quieras colocar. Si es necesario retirarlo, también podemos coordinar ese servicio.'],
+      ['¿Qué pasa con la carpeta si retiro el piso existente?', 'Al retirar un piso, la carpeta puede necesitar una reparación, nivelación o alisado antes de colocar el nuevo. Es algo que se evalúa durante el replanteo.'],
+      ['¿Hacen instalación y qué incluye el servicio?', 'Sí. Trabajamos con instaladores recomendados y coordinamos la colocación según el producto y las características de cada ambiente. Según las necesidades de cada obra, también podemos incluir el movimiento de muebles y el retiro del piso existente.'],
+      ['¿Qué garantía tiene el trabajo instalado por Primer Piso?', 'Primer Piso ofrece 10 años de garantía en los pisos y revestimientos que instala. La garantía cubre lo instalado por nuestro equipo: si comprás el material y lo colocás por tu cuenta, no aplica.'],
+    ],
+    'Agua, humedad y calefacción' => [
+      ['¿Los pisos SPC son resistentes al agua?', 'Sí. Los pisos SPC son resistentes al agua y pueden utilizarse en ambientes como cocinas y toilettes, ofreciendo una opción práctica y fácil de mantener.'],
+      ['¿Puedo colocar SPC en un baño?', 'Los pisos SPC son una excelente opción para toilettes y otros ambientes del hogar donde se busca una superficie resistente al agua, práctica y fácil de mantener.'],
+      ['¿Los pisos son aptos para losa radiante?', 'Sí, todos los pisos que comercializamos son aptos para losa o piso radiante. Consultanos para encontrar el producto adecuado según las características de tu instalación.'],
+    ],
+    'Mantenimiento y uso' => [
+      ['¿Los pisos son fáciles de limpiar?', 'Sí. El mantenimiento depende del tipo de piso, pero en general recomendamos una limpieza sencilla y cuidadosa.'],
+      ['¿Qué significa que un piso sea de alto tránsito?', 'Significa que está diseñado para soportar un uso intenso, tanto en espacios residenciales como en determinados ambientes comerciales.'],
+      ['¿La madera natural se puede renovar?', 'Sí. Una de las grandes ventajas de la madera natural es que puede pulirse y recibir una nueva terminación con el paso del tiempo.'],
+      ['¿Qué diferencia hay entre hidrolaqueado y plastificado?', 'Son dos formas de proteger y terminar la madera. El hidrolaqueado tiene una base acuosa y mantiene una apariencia más natural; el plastificado utiliza componentes poliuretánicos y ofrece distintas terminaciones.'],
+    ],
+    'Madera, escaleras y terminaciones' => [
+      ['¿Puedo colocar madera en una escalera?', 'Sí. Podemos revestir escaleras con madera y fabricar narices de madera natural para lograr una terminación personalizada.'],
+      ['¿Puedo hacer que la escalera combine con mi piso?', 'Sí. Podemos trabajar la escalera, las narices, filetes y otros detalles en madera para buscar una combinación con el piso elegido.'],
+      ['¿Puedo colocar piso de madera sobre cerámicos o mosaicos?', 'En determinados casos sí, siempre que la superficie esté correctamente nivelada.'],
+      ['¿La madera puede colocarse sobre losa radiante?', 'Sí, según el sistema de instalación. La madera puede colocarse sobre fenólico y, en presencia de losa radiante, se utilizan adhesivos bicomponentes.'],
+    ],
+    'Compra y tiempos' => [
+      ['¿Cuánto demora la entrega?', 'Una vez abonado el material, la entrega o retiro puede realizarse aproximadamente a partir de las 72/96 horas, según disponibilidad y producto.'],
+      ['¿Cuánto demora la instalación?', 'Depende del producto, la superficie y las condiciones de la obra. Como referencia, en algunos sistemas se pueden instalar alrededor de 30 m² por día, y otros permiten avanzar más rápidamente.'],
+      ['¿Hacen visita a la obra?', 'Sí. Una vez que avanzás con la elección, coordinamos un replanteo con un instalador recomendado, sin cargo y sin compromiso.'],
+    ],
+    'Exteriores' => [
+      ['¿Qué son los pisos WPC para exterior y en qué se diferencian de la madera natural?', 'El WPC (Wood Plastic Composite) combina fibra de madera y polímeros, lo que le da mayor resistencia a la humedad y a los cambios de temperatura que la madera natural, sin perder su aspecto cálido.'],
+      ['¿El deck WPC resiste el sol, la lluvia y el uso a la intemperie?', 'Sí. El deck WPC está diseñado para uso exterior y resiste la exposición al sol, la lluvia y la humedad. Su composición incorpora protección UV y estabilizantes, y su cubierta exterior de PVC lo hace impermeable. Además, requiere muy poco mantenimiento en comparación con un deck de madera natural.'],
+    ],
+    'Revestimientos de interior' => [
+      ['¿Los revestimientos de pared se pueden colocar en cocinas y baños (zonas húmedas)?', 'Sí. Los revestimientos de pared pueden utilizarse en cocinas y baños, ya que son resistentes a la humedad y fáciles de limpiar. Son una alternativa práctica para renovar estos espacios con una estética cuidada.'],
+      ['¿Hace falta preparar la pared antes de instalar el revestimiento?', 'Sí. Cuando la pared presenta humedad, podemos evaluar una instalación sobre una estructura de alfajías, evitando que el revestimiento quede en contacto directo con la superficie. Antes de hacerlo, es importante revisar el origen de la humedad y asegurarnos de que la solución sea adecuada para el ambiente.'],
+      ['¿Cómo se instalan los revestimientos de pared?', 'Según el tipo de revestimiento y las condiciones de la pared, pueden instalarse con adhesivos de alto impacto o mediante un sistema de clips. Evaluamos cada caso para definir el sistema de colocación más adecuado y lograr una correcta terminación.'],
+    ],
+  ],
+];
