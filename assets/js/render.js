@@ -4,7 +4,7 @@ export function crearRender(canvas, foto, zonas) {
   if (!gl) return null;
   const aniso = gl.getExtension('EXT_texture_filter_anisotropic');
 
-  const vs = `attribute vec2 p; varying vec2 uv; void main(){ uv = vec2(p.x * .5 + .5, .5 - p.y * .5); gl_Position = vec4(p, 0., 1.); }`;
+  const vs = `attribute vec2 p; varying vec2 uv; uniform vec4 uCrop; void main(){ uv = uCrop.xy + vec2(p.x * .5 + .5, .5 - p.y * .5) * uCrop.zw; gl_Position = vec4(p, 0., 1.); }`;
   const fs = `precision highp float;
 varying vec2 uv;
 uniform sampler2D uFoto, uMasc, uLuz, uPiso, uPared;
@@ -12,6 +12,7 @@ uniform mat3 uHf, uHw;
 uniform vec2 uRf, uRw;
 uniform float uP, uW, uNoche, uExpo, uDorado;
 uniform vec3 uTinte, uCielo;
+uniform vec2 uLamp;
 vec2 proy(mat3 H, vec2 q){ vec3 r = H * vec3(q, 1.); return r.xy / r.z; }
 void main(){
   vec3 f = texture2D(uFoto, uv).rgb;
@@ -33,7 +34,7 @@ void main(){
   c = mix(c, dorado, uDorado);
   c *= uTinte * uExpo;
   // Noche: ventana oscura y luz cálida interior
-  vec3 noche = c * vec3(.62, .50, .36) * (.68 + .42 * smoothstep(1.1, .2, distance(uv, vec2(.32, .55))));
+  vec3 noche = c * vec3(.62, .50, .36) * (.68 + .42 * smoothstep(1.1, .2, distance(uv, uLamp)));
   c = mix(c, noche, uNoche * (1. - m.b));
   vec3 vent = mix(f, uCielo + f * .08, uNoche);
   c = mix(c, vent * uTinte, m.b * uNoche);
@@ -70,7 +71,9 @@ void main(){
   const poli = (pts, col) => { mg.fillStyle = col; mg.beginPath(); pts.forEach(([x, y], i) => i ? mg.lineTo(x * mc.width, y * mc.height) : mg.moveTo(x * mc.width, y * mc.height)); mg.closePath(); mg.fill(); };
   mg.globalCompositeOperation = 'lighter';
   poli(zonas.piso, '#f00'); poli(zonas.pared, '#0f0');
-  mg.globalCompositeOperation = 'destination-out'; poli(zonas.ventana, '#000');
+  mg.globalCompositeOperation = 'destination-out';
+  (zonas.fuera || []).forEach(z => poli(z, '#000'));
+  poli(zonas.ventana, '#000');
   mg.globalCompositeOperation = 'lighter'; poli(zonas.ventana, '#00f');
   mg.globalCompositeOperation = 'source-over';
 
@@ -122,6 +125,8 @@ void main(){
   };
   gl.uniformMatrix3fv(U('uHf'), false, homo(zonas.planoPiso));
   gl.uniformMatrix3fv(U('uHw'), false, homo(zonas.planoPared));
+  gl.uniform4fv(U('uCrop'), zonas.recorte || [0, 0, 1, 1]);
+  gl.uniform2fv(U('uLamp'), zonas.lampara || [.5, .5]);
   gl.uniform2fv(U('uRf'), zonas.repPiso); gl.uniform2fv(U('uRw'), zonas.repPared);
 
   const est = { p: 0, w: 0, h: 16 };
@@ -158,14 +163,22 @@ void main(){
   };
 }
 
-// Foto del ambiente: un dormitorio con piso de roble y ventana al frente (coordenadas relativas a la foto)
-const Y = v => v / 741.5, X = v => v / 1000;
+// Foto del ambiente: living blanco con piso de madera clara (1200 × 1560). Coordenadas relativas a la foto.
+const Y = v => v / 1300, X = v => v / 1000;
+const P = pts => pts.map(([x, y]) => [X(x), Y(y)]);
 export const ZONAS = {
-  piso: [[437, 326], [805, 374], [852, 628], [1000, 690], [1000, 742], [155, 742], [85, 522]].map(([x, y]) => [X(x), Y(y)]),
-  pared: [[408, 0], [858, 0], [805, 366], [437, 318]].map(([x, y]) => [X(x), Y(y)]),
-  ventana: [[478, 0], [788, 0], [788, 213], [478, 213]].map(([x, y]) => [X(x), Y(y)]),
-  planoPiso: [[437, 326], [805, 374], [851, 622], [85, 522]].map(([x, y]) => [X(x), Y(y)]),
-  planoPared: [[408, 0], [858, 0], [805, 366], [437, 318]].map(([x, y]) => [X(x), Y(y)]),
-  repPiso: [3.2, 3.4],
-  repPared: [2.4, 2.2],
+  ancho: 1200, alto: 1560,
+  recorte: [0, .16, 1, .84],
+  piso: P([[495, 782], [1000, 805], [1000, 1300], [0, 1300], [0, 995], [160, 992], [160, 940], [270, 938], [285, 900], [495, 782]]),
+  pared: P([[0, 95], [312, 272], [316, 655], [250, 646], [140, 640], [120, 612], [60, 612], [0, 620]]),
+  fuera: [
+    P([[480, 796], [870, 795], [892, 916], [345, 909]]),
+    P([[88, 260], [192, 298], [192, 566], [88, 557]]),
+  ],
+  ventana: P([[700, 330], [860, 330], [860, 600], [700, 600]]),
+  lampara: [X(380), Y(520)],
+  planoPiso: P([[316, 775], [1000, 808], [1144, 988], [0, 933]]),
+  planoPared: P([[0, 95], [312, 272], [316, 775], [0, 933]]),
+  repPiso: [5, 2.8],
+  repPared: [3.6, 2.4],
 };

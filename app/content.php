@@ -45,7 +45,7 @@ return [
     'titulo' => 'Simulador de materiales',
     'texto' => 'Elegí un piso y una pared del catálogo, y mové la hora para verlos con la luz de la mañana, la tarde y la noche.',
     'nota' => 'Vista orientativa: el tono y la escala reales se aprecian en el showroom.',
-    'foto' => 'PrDbizU4wsflSPmAahtH3UIMOJY.webp',
+    'foto' => 'pp-simulador.webp',
     'pisos'  => ['ingenieria', 'spc', 'maciza', 'melaminicos-agua', 'melaminicos'],
     'paredes'=> ['wall-panel', 'placas-pvc'],
   ],

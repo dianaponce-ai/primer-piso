@@ -507,9 +507,9 @@ dialog .x { position: absolute; top: 14px; right: 14px; z-index: 2; width: 46px;
 
 /* Ambiente 3D */
 .amb { background: var(--papel); padding: clamp(72px, 9vw, 120px) 0; }
-.amb-in { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(320px, 1fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+.amb-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 1fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
 .esc { position: sticky; top: 110px; margin: 0; background: var(--piedra); overflow: hidden; box-shadow: 0 30px 60px -40px rgba(46,56,47,.45); }
-#lienzo { display: block; width: 100%; aspect-ratio: 1780 / 1320; }
+#lienzo { display: block; width: 100%; aspect-ratio: 1200 / 1310; }
 .carga { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 24px; text-align: center; color: var(--suave); background: var(--piedra); }
 .carga[hidden] { display: none; }
 .hora { position: absolute; left: 16px; right: 16px; bottom: 16px; display: flex; align-items: center; gap: 16px; padding: 10px 16px; background: rgba(255,255,255,.88); backdrop-filter: blur(8px); max-width: 460px; }
