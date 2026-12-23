@@ -4,6 +4,7 @@ $open = in_array($q['status'], ['enviado', 'visto', 'negociacion'], true);
 $disc = (float)$q['subtotal'] * (float)$q['discount_pct'] / 100;
 $net = (float)$q['subtotal'] - $disc;
 $tax = $net * (float)$q['tax_pct'] / 100;
+$cname = trim(preg_replace('/\s*\(prueba\)\s*$/i', '', (string)$client['name']));
 ?><!doctype html>
 <html lang="es-AR">
 <head>
@@ -18,73 +19,77 @@ $tax = $net * (float)$q['tax_pct'] / 100;
 </head>
 <body>
 <div class="qbar no-print">
-  <span><?= status_badge($q['status']) ?></span>
-  <a class="qb" href="<?= url('p/' . $q['token'] . '/pdf') ?>"><?= icon('print', 16) ?> Descargar PDF</a>
+  <a class="qbar-brand" href="<?= url() ?>"><img src="<?= asset('img/logo.png') ?>" alt="Primer Piso" width="150"></a>
+  <div class="qbar-r"><?= status_badge($q['status']) ?><a class="qb" href="<?= url('p/' . $q['token'] . '/pdf') ?>"><?= icon('print', 16) ?> Descargar PDF</a></div>
 </div>
+
 <article class="sheet">
-  <header class="q-hd">
-    <img src="<?= asset('img/logo.png') ?>" alt="Primer Piso" width="220">
-    <div class="q-meta">
-      <p class="q-lbl">Presupuesto</p>
-      <p class="q-num"><?= e($q['number']) ?></p>
-      <p>Emitido <?= e(fecha($q['issue_date'])) ?><?php if ($q['valid_until']): ?><br>Válido hasta <?= e(fecha($q['valid_until'])) ?><?php endif; ?></p>
-    </div>
+  <header class="cover">
+    <img class="cover-logo" src="<?= asset('img/logo-blanco.png') ?>" alt="Primer Piso" width="190">
+    <p class="cover-k">Propuesta <?= e($q['number']) ?></p>
+    <h1 class="cover-t"><?= e($q['title']) ?></h1>
+    <p class="cover-for">Para <?= e($cname) ?><?= $client['company'] ? ' · ' . e($client['company']) : '' ?></p>
   </header>
 
-  <section class="q-parties">
-    <div><p class="q-lbl">Para</p><p class="q-big"><?= e($client['name']) ?></p><p><?= e($client['company']) ?><?= $client['company'] ? '<br>' : '' ?><?= e($client['email']) ?><?= $client['phone'] ? ' · ' . e($client['phone']) : '' ?></p></div>
-    <?php if ($q['work_address']): ?><div><p class="q-lbl">Obra</p><p><?= e($q['work_address']) ?></p></div><?php endif; ?>
-    <div><p class="q-lbl">De</p><p>Primer Piso<br><?= e($E['direccion']) ?>, <?= e($E['barrio']) ?><br><?= e($E['telefono']) ?> · <?= e($E['email']) ?></p></div>
-  </section>
+  <dl class="rotulo">
+    <div><dt>Cliente</dt><dd><?= e($cname) ?><?php if ($client['email'] || $client['phone']): ?><small><?= e($client['email']) ?><?= $client['email'] && $client['phone'] ? ' · ' : '' ?><?= e($client['phone']) ?></small><?php endif; ?></dd></div>
+    <div><dt>Obra</dt><dd><?= e($q['work_address'] ?: 'A definir') ?></dd></div>
+    <div><dt>Emitido</dt><dd><?= e(fecha($q['issue_date'])) ?></dd></div>
+    <div><dt>Válido hasta</dt><dd><?= e($q['valid_until'] ? fecha($q['valid_until']) : '—') ?></dd></div>
+    <div class="rotulo-tot"><dt>Total</dt><dd><?= e(money($q['total'], $q['currency'])) ?></dd></div>
+  </dl>
 
-  <h1 class="q-title"><?= e($q['title']) ?></h1>
   <?php if ($q['intro']): ?><p class="q-intro"><?= nl2br(e($q['intro'])) ?></p><?php endif; ?>
 
-  <table class="q-items">
-    <thead><tr><th>Ítem</th><th class="r">Cantidad</th><th class="r">Precio unit.</th><th class="r">Importe</th></tr></thead>
-    <tbody>
-    <?php foreach ($items as $it): $imp = $it['qty'] * $it['unit_price'] * (1 - $it['discount_pct'] / 100); ?>
-      <tr>
-        <td><b><?= e($it['description']) ?></b><?php if ($it['detail']): ?><small><?= e($it['detail']) ?></small><?php endif; ?></td>
-        <td class="r" data-l="Cantidad"><?= e(num($it['qty'])) ?> <?= e(UNITS[$it['unit']] ?? $it['unit']) ?></td>
-        <td class="r" data-l="Precio unit."><?= e(money($it['unit_price'], $q['currency'])) ?><?php if ((float)$it['discount_pct'] > 0): ?><small>−<?= e(num($it['discount_pct'])) ?>%</small><?php endif; ?></td>
-        <td class="r imp" data-l="Importe"><?= e(money($imp, $q['currency'])) ?></td>
-      </tr>
+  <section class="partidas">
+    <header class="partidas-h"><span>Partida</span><span>Cantidad</span><span>Unitario</span><span>Importe</span></header>
+    <?php foreach ($items as $i => $it): $imp = $it['qty'] * $it['unit_price'] * (1 - $it['discount_pct'] / 100); ?>
+    <div class="partida">
+      <span class="pn"><?= str_pad((string)($i + 1), 2, '0', STR_PAD_LEFT) ?></span>
+      <div class="pd"><b><?= e($it['description']) ?></b><?php if ($it['detail']): ?><small><?= e($it['detail']) ?></small><?php endif; ?></div>
+      <span class="pq" data-l="Cantidad"><?= e(num($it['qty'])) ?> <?= e(UNITS[$it['unit']] ?? $it['unit']) ?></span>
+      <span class="pu" data-l="Unitario"><?= e(money($it['unit_price'], $q['currency'])) ?><?php if ((float)$it['discount_pct'] > 0): ?><small>−<?= e(num($it['discount_pct'])) ?>%</small><?php endif; ?></span>
+      <span class="pi" data-l="Importe"><?= e(money($imp, $q['currency'])) ?></span>
+    </div>
     <?php endforeach; ?>
-    </tbody>
-  </table>
+  </section>
 
-  <div class="q-tot">
-    <div><span>Subtotal</span><span><?= e(money($q['subtotal'], $q['currency'])) ?></span></div>
-    <?php if ((float)$q['discount_pct'] > 0): ?><div><span>Bonificación <?= e(num($q['discount_pct'])) ?>%</span><span>−<?= e(money($disc, $q['currency'])) ?></span></div><?php endif; ?>
-    <?php if ((float)$q['tax_pct'] > 0): ?><div><span>IVA <?= e(num($q['tax_pct'])) ?>%</span><span><?= e(money($tax, $q['currency'])) ?></span></div><?php endif; ?>
-    <div class="q-total"><span>Total</span><span><?= e(money($q['total'], $q['currency'])) ?></span></div>
+  <div class="cierre">
+    <section class="q-cond">
+      <?php if ($q['conditions']): ?><p class="q-lbl">Condiciones</p><p><?= nl2br(e($q['conditions'])) ?></p><?php endif; ?>
+    </section>
+    <div class="q-tot">
+      <div><span>Subtotal</span><span><?= e(money($q['subtotal'], $q['currency'])) ?></span></div>
+      <?php if ((float)$q['discount_pct'] > 0): ?><div><span>Bonificación <?= e(num($q['discount_pct'])) ?>%</span><span>−<?= e(money($disc, $q['currency'])) ?></span></div><?php endif; ?>
+      <?php if ((float)$q['tax_pct'] > 0): ?><div><span>IVA <?= e(num($q['tax_pct'])) ?>%</span><span><?= e(money($tax, $q['currency'])) ?></span></div><?php endif; ?>
+      <div class="q-total"><span>Total</span><span><?= e(money($q['total'], $q['currency'])) ?></span></div>
+    </div>
   </div>
 
-  <?php if ($q['conditions']): ?>
-  <section class="q-cond"><p class="q-lbl">Condiciones</p><p><?= nl2br(e($q['conditions'])) ?></p></section>
-  <?php endif; ?>
-
   <section class="q-guar">
-    <div><b>Garantía de 10 años</b><span>sobre la colocación realizada por Primer Piso</span></div>
+    <div><b>Garantía de 10 años</b><span>en la colocación de Primer Piso</span></div>
     <div><b>Llave en mano</b><span>elegís, medimos y colocamos</span></div>
-    <div><b>Showroom</b><span><?= e($E['direccion']) ?>, Núñez</span></div>
+    <div><b>Showroom</b><span><?= e($E['direccion']) ?>, <?= e(explode(',', $E['barrio'])[0]) ?></span></div>
   </section>
 
   <?php if (!empty($ok) || $q['status'] === 'aceptado'): ?>
     <section class="q-accept done no-print"><?= icon('check', 28) ?><div><b>Presupuesto aceptado</b><p>Gracias. Te contactamos para coordinar la entrega y la colocación.</p></div></section>
   <?php elseif ($open): ?>
     <section class="q-accept no-print">
+      <p class="q-lbl">Tu respuesta</p>
       <form method="post">
         <?= csrf_field() ?>
         <input type="hidden" name="accion" value="aceptar">
-        <label><span>Nombre y apellido</span><input name="nombre" required autocomplete="name" value="<?= e($client['name']) ?>"></label>
+        <label><span>Nombre y apellido</span><input name="nombre" required autocomplete="name" value="<?= e($cname) ?>"></label>
         <button type="submit" class="qb qb-primary"><?= icon('check', 18) ?> Aceptar presupuesto</button>
         <a class="qb" href="<?= e(wa_link('Hola! Tengo una consulta sobre el presupuesto ' . $q['number'] . '.')) ?>" target="_blank" rel="noopener"><?= icon('wa', 18) ?> Consultar por WhatsApp</a>
       </form>
     </section>
   <?php endif; ?>
-  <footer class="q-ft">Primer Piso · primerpiso.ar · <?= e($E['whatsapp_txt']) ?></footer>
+
+  <footer class="q-ft">
+    <span>Primer Piso</span><span><?= e($E['direccion']) ?>, <?= e($E['barrio']) ?></span><span><?= e($E['telefono']) ?></span><span>WhatsApp <?= e($E['whatsapp_txt']) ?></span><span><?= e($E['email']) ?></span>
+  </footer>
 </article>
 </body>
 </html>

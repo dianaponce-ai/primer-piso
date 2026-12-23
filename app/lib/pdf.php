@@ -47,101 +47,128 @@ function quote_pdf(array $q): string
     $pdf->SetAuthor('Primer Piso');
     $pdf->AddPage();
 
-    $ink = [31, 38, 32]; $soft = [123, 132, 126]; $green = [102, 167, 64]; $line = [217, 214, 206];
-    // Encabezado
-    $pdf->Image(ROOT . '/assets/img/logo.png', 18, 16, 52);
-    $pdf->SetXY(110, 15);
-    $pdf->SetFont('Helvetica', '', 8); $pdf->SetTextColor(...$soft);
-    $pdf->Cell(82, 4, 'PRESUPUESTO', 0, 2, 'R');
-    $pdf->SetFont('Helvetica', 'B', 15); $pdf->SetTextColor(...$ink);
-    $pdf->Cell(82, 8, pdf_txt($q['number']), 0, 2, 'R');
-    $pdf->SetFont('Helvetica', '', 8.5); $pdf->SetTextColor(...$soft);
-    $pdf->Cell(82, 4.5, pdf_txt('Emitido ' . fecha($q['issue_date']) . ($q['valid_until'] ? '  ·  Válido hasta ' . fecha($q['valid_until']) : '')), 0, 2, 'R');
-    $pdf->SetDrawColor(...$green); $pdf->SetLineWidth(0.6);
-    $pdf->Line(18, 38, 192, 38);
-    $pdf->SetLineWidth(0.2);
+    $ink = [31, 38, 32]; $soft = [123, 132, 126]; $green = [102, 167, 64]; $line = [217, 214, 206]; $graf = [46, 56, 47]; $paper = [243, 242, 238]; $txt = [74, 84, 76];
+    $L = 18; $R = 192; $W = $R - $L;
+    $cname = trim(preg_replace('/\s*\(prueba\)\s*$/i', '', (string)($client['name'] ?? '')));
 
-    // Cliente y obra
-    $pdf->SetXY(18, 45);
-    $y = 45;
-    $col = function (float $x, string $label, array $lines) use ($pdf, $y, $soft, $ink) {
-        $pdf->SetXY($x, $y);
-        $pdf->SetFont('Helvetica', '', 7.5); $pdf->SetTextColor(...$soft);
-        $pdf->Cell(80, 4, pdf_txt(mb_strtoupper($label)), 0, 2);
-        foreach ($lines as $i => $l) {
-            if ($l === '' || $l === null) continue;
-            $pdf->SetFont('Helvetica', $i === 0 ? 'B' : '', $i === 0 ? 10.5 : 9); $pdf->SetTextColor(...($i === 0 ? $ink : [69, 80, 74]));
-            $pdf->SetX($x); $pdf->MultiCell(82, $i === 0 ? 5.5 : 4.6, pdf_txt($l), 0, 'L');
+    // Portada oscura con grilla de plano
+    $pdf->SetFont('Helvetica', '', 21);
+    $titleLines = 0;
+    foreach (explode("\n", wordwrap(pdf_txt($q['title']), 200)) as $chunk) $titleLines += max(1, (int)ceil($pdf->GetStringWidth($chunk) / 128));
+    $coverH = 52 + $titleLines * 8.6 + 16;
+    $pdf->SetFillColor(...$graf); $pdf->Rect(0, 0, 210, $coverH, 'F');
+    $pdf->SetDrawColor(53, 63, 54); $pdf->SetLineWidth(0.12);
+    for ($x = 7; $x < 210; $x += 7) $pdf->Line($x, 0, $x, $coverH);
+    for ($y = 7; $y < $coverH; $y += 7) $pdf->Line(0, $y, 210, $y);
+    $pdf->SetFillColor(...$green); $pdf->Rect(0, $coverH - 1.4, 71, 1.4, 'F');
+    $pdf->Image(ROOT . '/assets/img/logo-blanco.png', $L, 15, 50);
+    $pdf->SetXY($L, 40);
+    $pdf->SetFont('Helvetica', '', 7.5); $pdf->SetTextColor(190, 198, 191);
+    $pdf->Cell($W, 4, pdf_txt('PROPUESTA  ' . $q['number']), 0, 2);
+    $pdf->Ln(3);
+    $pdf->SetFont('Helvetica', '', 21); $pdf->SetTextColor(255, 255, 255);
+    $pdf->MultiCell(130, 8.6, pdf_txt($q['title']), 0, 'L');
+    $pdf->Ln(3);
+    $pdf->SetFont('Helvetica', '', 10); $pdf->SetTextColor(205, 211, 206);
+    $pdf->Cell($W, 5, pdf_txt('Para ' . $cname . (!empty($client['company']) ? '  ·  ' . $client['company'] : '')), 0, 1);
+
+    // Rótulo
+    $y = $coverH; $h = 21;
+    $cols = [['Cliente', $cname, trim(($client['email'] ?? '') . ((!empty($client['email']) && !empty($client['phone'])) ? '  ·  ' : '') . ($client['phone'] ?? ''))], ['Obra', $q['work_address'] ?: 'A definir', ''], ['Emitido', fecha($q['issue_date']), ''], ['Válido hasta', $q['valid_until'] ? fecha($q['valid_until']) : '-', ''], ['Total', money($q['total'], $cur), '']];
+    $xs = [0, 54, 94, 121, 148, 210];
+    $pdf->SetFillColor(...$paper); $pdf->Rect(148, $y, 62, $h, 'F');
+    foreach ($cols as $i => [$lab, $val, $sub]) {
+        $x0 = $i === 0 ? $L : $xs[$i] + 4; $cwid = $xs[$i + 1] - $x0 - 3;
+        $pdf->SetXY($x0, $y + 4);
+        $pdf->SetFont('Helvetica', '', 6.5); $pdf->SetTextColor(...$soft);
+        $pdf->Cell($cwid, 3.5, pdf_txt(mb_strtoupper($lab)), 0, 2);
+        if ($lab === 'Total') { $pdf->SetFont('Helvetica', '', 13); $pdf->SetTextColor(...$ink); $pdf->Cell($R - $x0, 7, pdf_txt($val), 0, 2); }
+        else {
+            $pdf->SetFont('Helvetica', 'B', 8.6); $pdf->SetTextColor(...$ink);
+            $pdf->MultiCell($cwid, 4, pdf_txt($val), 0, 'L');
+            if ($sub) foreach (array_filter([$client['email'] ?? '', $client['phone'] ?? '']) as $sl) { $pdf->SetX($x0); $pdf->SetFont('Helvetica', '', 7); $pdf->SetTextColor(...$soft); $pdf->Cell($cwid, 3.4, pdf_txt($sl), 0, 2); }
         }
-        return $pdf->GetY();
-    };
-    $y1 = $col(18, 'Cliente', [preg_replace('/\s*\(prueba\)\s*$/i', '', $client['name'] ?? ''), $client['company'] ?? '', $client['email'] ?? '', $client['phone'] ?? '']);
-    $y2 = $q['work_address'] ? $col(110, 'Obra', [$q['work_address']]) : $y;
-    $pdf->SetY(max($y1, $y2) + 8);
+        if ($i > 0) { $pdf->SetDrawColor(...$line); $pdf->Line($xs[$i], $y, $xs[$i], $y + $h); }
+    }
+    $pdf->SetDrawColor(...$ink); $pdf->SetLineWidth(0.3); $pdf->Line(0, $y + $h, 210, $y + $h); $pdf->SetLineWidth(0.2);
+    $pdf->SetY($y + $h + 9);
 
-    // Título e introducción
-    $pdf->SetFont('Helvetica', '', 15); $pdf->SetTextColor(...$ink);
-    $pdf->MultiCell(174, 7, pdf_txt($q['title']), 0, 'L');
-    if ($q['intro']) { $pdf->Ln(2); $pdf->SetFont('Helvetica', '', 9.5); $pdf->SetTextColor(69, 80, 74); $pdf->MultiCell(174, 5, pdf_txt($q['intro']), 0, 'L'); }
-    $pdf->Ln(6);
+    if ($q['intro']) { $pdf->SetFont('Helvetica', '', 9.5); $pdf->SetTextColor(...$txt); $pdf->MultiCell(150, 5, pdf_txt($q['intro']), 0, 'L'); $pdf->Ln(6); }
 
-    // Ítems
-    $w = [82, 22, 28, 14, 28];
-    $head = function () use ($pdf, $w, $soft, $ink) {
-        $pdf->SetFont('Helvetica', '', 7.5); $pdf->SetTextColor(...$soft);
-        foreach (['ÍTEM', 'CANTIDAD', 'UNITARIO', 'DESC.', 'IMPORTE'] as $i => $h) $pdf->Cell($w[$i], 6, pdf_txt($h), 0, 0, $i ? 'R' : 'L');
+    // Partidas
+    $w = [12, 82, 22, 29, 29];
+    $head = function () use ($pdf, $w, $soft, $ink, $L, $R) {
+        $pdf->SetFont('Helvetica', '', 6.5); $pdf->SetTextColor(...$soft);
+        $pdf->SetX($L);
+        $pdf->Cell($w[0] + $w[1], 5, 'PARTIDA', 0, 0, 'L');
+        foreach (['CANTIDAD', 'UNITARIO', 'IMPORTE'] as $i => $hd) $pdf->Cell($w[$i + 2], 5, $hd, 0, 0, 'R');
         $pdf->Ln();
-        $pdf->SetDrawColor(...$ink); $pdf->Line(18, $pdf->GetY(), 192, $pdf->GetY());
-        $pdf->Ln(1);
+        $pdf->SetDrawColor(...$ink); $pdf->Line($L, $pdf->GetY(), $R, $pdf->GetY());
     };
     $head();
-    foreach ($items as $it) {
+    foreach ($items as $n => $it) {
         $imp = $it['qty'] * $it['unit_price'] * (1 - $it['discount_pct'] / 100);
         $pdf->SetFont('Helvetica', 'B', 9.5);
-        $descH = max(1, ceil($pdf->GetStringWidth(pdf_txt($it['description'])) / ($w[0] - 2))) * 5 + ($it['detail'] ? ceil($pdf->GetStringWidth(pdf_txt($it['detail'])) * 0.85 / ($w[0] - 2)) * 4.2 : 0) + 5;
-        if ($pdf->GetY() + $descH > 297 - 26) { $pdf->AddPage(); $head(); }
-        $y0 = $pdf->GetY() + 2;
-        $pdf->SetXY(18, $y0); $pdf->SetTextColor(...$ink);
-        $pdf->MultiCell($w[0] - 2, 5, pdf_txt($it['description']), 0, 'L');
-        if ($it['detail']) { $pdf->SetX(18); $pdf->SetFont('Helvetica', '', 8); $pdf->SetTextColor(...$soft); $pdf->MultiCell($w[0] - 2, 4.2, pdf_txt($it['detail']), 0, 'L'); }
+        $need = ceil($pdf->GetStringWidth(pdf_txt($it['description'])) / ($w[1] - 2)) * 5 + ($it['detail'] ? ceil($pdf->GetStringWidth(pdf_txt($it['detail'])) * 0.85 / ($w[1] - 2)) * 4.2 : 0) + 8;
+        if ($pdf->GetY() + $need > 297 - 26) { $pdf->AddPage(); $head(); }
+        $y0 = $pdf->GetY() + 3.5;
+        $pdf->SetXY($L, $y0 - 0.6); $pdf->SetFont('Helvetica', '', 13); $pdf->SetTextColor(...$green);
+        $pdf->Cell($w[0], 6, str_pad((string)($n + 1), 2, '0', STR_PAD_LEFT), 0, 0, 'L');
+        $pdf->SetXY($L + $w[0], $y0); $pdf->SetFont('Helvetica', 'B', 9.5); $pdf->SetTextColor(...$ink);
+        $pdf->MultiCell($w[1] - 2, 5, pdf_txt($it['description']), 0, 'L');
+        if ($it['detail']) { $pdf->SetX($L + $w[0]); $pdf->SetFont('Helvetica', '', 8); $pdf->SetTextColor(...$soft); $pdf->MultiCell($w[1] - 2, 4.2, pdf_txt($it['detail']), 0, 'L'); }
         $yEnd = $pdf->GetY();
-        $pdf->SetXY(18 + $w[0], $y0); $pdf->SetFont('Helvetica', '', 9.5); $pdf->SetTextColor(69, 80, 74);
-        $pdf->Cell($w[1], 5, pdf_txt(num($it['qty']) . ' ' . (UNITS[$it['unit']] ?? $it['unit'])), 0, 0, 'R');
-        $pdf->Cell($w[2], 5, pdf_txt(money($it['unit_price'], $cur)), 0, 0, 'R');
-        $pdf->Cell($w[3], 5, pdf_txt((float)$it['discount_pct'] ? num($it['discount_pct']) . '%' : '-'), 0, 0, 'R');
-        $pdf->SetTextColor(...$ink); $pdf->SetFont('Helvetica', 'B', 9.5);
+        $pdf->SetXY($L + $w[0] + $w[1], $y0); $pdf->SetFont('Helvetica', '', 9.5); $pdf->SetTextColor(...$txt);
+        $pdf->Cell($w[2], 5, pdf_txt(num($it['qty']) . ' ' . (UNITS[$it['unit']] ?? $it['unit'])), 0, 0, 'R');
+        $pdf->Cell($w[3], 5, pdf_txt(money($it['unit_price'], $cur) . ((float)$it['discount_pct'] ? '  -' . num($it['discount_pct']) . '%' : '')), 0, 0, 'R');
+        $pdf->SetFont('Helvetica', 'B', 9.5); $pdf->SetTextColor(...$ink);
         $pdf->Cell($w[4], 5, pdf_txt(money($imp, $cur)), 0, 0, 'R');
-        $pdf->SetY($yEnd + 2.5);
-        $pdf->SetDrawColor(...$line); $pdf->Line(18, $pdf->GetY(), 192, $pdf->GetY());
+        $pdf->SetY(max($yEnd, $y0 + 6) + 3);
+        $pdf->SetDrawColor(235, 233, 227); $pdf->Line($L, $pdf->GetY(), $R, $pdf->GetY());
     }
 
-    // Totales
-    if ($pdf->GetY() > 297 - 70) $pdf->AddPage();
-    $pdf->Ln(4);
-    $tot = function (string $l, string $v, bool $big = false) use ($pdf, $ink, $soft) {
-        $pdf->SetX(110);
-        $pdf->SetFont('Helvetica', $big ? 'B' : '', $big ? 12 : 9.5); $pdf->SetTextColor(...($big ? $ink : [69, 80, 74]));
-        $pdf->Cell(44, $big ? 8 : 6, pdf_txt($l), 0, 0, 'L');
-        $pdf->Cell(38, $big ? 8 : 6, pdf_txt($v), 0, 1, 'R');
-    };
-    $tot('Subtotal', money($q['subtotal'], $cur));
-    if ((float)$q['discount_pct']) $tot('Bonificación ' . num($q['discount_pct']) . '%', '-' . money($disc, $cur));
-    if ((float)$q['tax_pct']) $tot('IVA ' . num($q['tax_pct']) . '%', money($tax, $cur));
-    $pdf->SetDrawColor(...$ink); $pdf->Line(110, $pdf->GetY() + 1, 192, $pdf->GetY() + 1); $pdf->Ln(2);
-    $tot('Total', money($q['total'], $cur), true);
-
-    // Condiciones
+    // Cierre: condiciones a la izquierda, totales a la derecha
+    $rows = [['Subtotal', money($q['subtotal'], $cur)]];
+    if ((float)$q['discount_pct']) $rows[] = ['Bonificación ' . num($q['discount_pct']) . '%', '-' . money($disc, $cur)];
+    if ((float)$q['tax_pct']) $rows[] = ['IVA ' . num($q['tax_pct']) . '%', money($tax, $cur)];
+    $boxH = count($rows) * 7.5 + 12;
+    if ($pdf->GetY() + $boxH + 12 > 297 - 26) $pdf->AddPage();
+    $yC = $pdf->GetY() + 8; $bx = 130; $bw = $R - $bx;
+    $pdf->SetDrawColor(...$line); $pdf->Rect($bx, $yC, $bw, $boxH);
+    $yy = $yC;
+    foreach ($rows as [$l, $v]) {
+        $pdf->SetXY($bx + 4, $yy + 1.5); $pdf->SetFont('Helvetica', '', 9); $pdf->SetTextColor(...$txt);
+        $pdf->Cell($bw / 2 - 4, 4.5, pdf_txt($l)); $pdf->Cell($bw / 2 - 4, 4.5, pdf_txt($v), 0, 0, 'R');
+        $yy += 7.5; $pdf->SetDrawColor(235, 233, 227); $pdf->Line($bx, $yy, $R, $yy);
+    }
+    $pdf->SetFillColor(...$graf); $pdf->Rect($bx, $yy, $bw, 12, 'F');
+    $pdf->SetXY($bx + 4, $yy + 3.8); $pdf->SetFont('Helvetica', '', 6.8); $pdf->SetTextColor(200, 206, 201); $pdf->Cell(20, 4.5, 'TOTAL');
+    $pdf->SetXY($bx + 20, $yy + 2.8); $pdf->SetFont('Helvetica', '', 14); $pdf->SetTextColor(255, 255, 255); $pdf->Cell($bw - 24, 6.5, pdf_txt(money($q['total'], $cur)), 0, 0, 'R');
+    $endBox = $yy + 12;
     if ($q['conditions']) {
-        $pdf->Ln(8);
-        if ($pdf->GetY() > 297 - 50) $pdf->AddPage();
-        $pdf->SetFont('Helvetica', '', 7.5); $pdf->SetTextColor(...$soft);
-        $pdf->Cell(174, 5, 'CONDICIONES', 0, 1);
-        $pdf->SetFont('Helvetica', '', 8.8); $pdf->SetTextColor(69, 80, 74);
-        $pdf->MultiCell(174, 4.6, pdf_txt($q['conditions']), 0, 'L');
+        $pdf->SetXY($L, $yC);
+        $pdf->SetFont('Helvetica', '', 6.5); $pdf->SetTextColor(...$soft);
+        $pdf->Cell(100, 4, 'CONDICIONES', 0, 2);
+        $pdf->Ln(1);
+        $pdf->SetFont('Helvetica', '', 8.3); $pdf->SetTextColor(...$txt);
+        $pdf->MultiCell(102, 4.3, pdf_txt($q['conditions']), 0, 'L');
     }
-    $pdf->Ln(6);
-    $pdf->SetFont('Helvetica', '', 8.5); $pdf->SetTextColor(...$soft);
-    $pdf->MultiCell(174, 4.6, pdf_txt('Podés ver y aceptar este presupuesto online en ' . quote_public_url($q)), 0, 'L');
+    $pdf->SetY(max($pdf->GetY(), $endBox) + 10);
+
+    // Garantías
+    if ($pdf->GetY() > 297 - 50) $pdf->AddPage();
+    $yG = $pdf->GetY();
+    $pdf->SetDrawColor(...$line); $pdf->Line($L, $yG, $R, $yG); $pdf->Line($L, $yG + 15, $R, $yG + 15);
+    $g = [['Garantía de 10 años', 'en la colocación de Primer Piso'], ['Llave en mano', 'elegís, medimos y colocamos'], ['Showroom', $E['direccion'] . ', ' . explode(',', $E['barrio'])[0]]];
+    foreach ($g as $i => [$b, $sm]) {
+        $gx = $L + $i * ($W / 3);
+        if ($i) $pdf->Line($gx, $yG, $gx, $yG + 15);
+        $pdf->SetXY($gx + ($i ? 4 : 0), $yG + 3); $pdf->SetFont('Helvetica', 'B', 9); $pdf->SetTextColor(...$ink); $pdf->Cell($W / 3 - 6, 4.5, pdf_txt($b), 0, 2);
+        $pdf->SetFont('Helvetica', '', 7.8); $pdf->SetTextColor(...$soft); $pdf->Cell($W / 3 - 6, 4, pdf_txt($sm), 0, 2);
+    }
+    $pdf->SetY($yG + 22);
+    $pdf->SetFont('Helvetica', '', 8); $pdf->SetTextColor(...$soft);
+    $pdf->MultiCell($W, 4.3, pdf_txt('Podés ver y aceptar esta propuesta online en ' . quote_public_url($q)), 0, 'L');
     return $pdf->Output('S');
 }
 
