@@ -32,6 +32,12 @@ PHP 8.1+ y MySQL (Hostinger compartido). Sin frameworks ni dependencias.
 5. (Recomendado) Terminal SSH: `php tools/importar-medios.php` para copiar las imágenes y el video de Framer a `assets/media/`. También se puede desde el CRM: Ajustes → Imágenes del sitio.
 6. Para que los mails lleguen bien, completar el SMTP de una casilla del dominio (`smtp.hostinger.com`, 465, SSL) y probar desde **CRM → Ajustes → Correo**.
 
+## Publicación automática
+
+Cada cambio en `main` se prueba y, si pasa, se publica en Hostinger (`.github/workflows/publicar.yml`). Sube solo los archivos de `app/`, `assets/`, `index.php` y `.htaccess` que cambiaron; `config.php` y `storage/` (la base del CRM) no se tocan. `version.txt` dice qué versión está publicada.
+
+Necesita el secreto `HOSTINGER_API_TOKEN` en GitHub, con una clave creada en hPanel → API. Si el sitio cambia de dominio, actualizar `HOSTINGER_DOMAIN` en el workflow.
+
 ## Desarrollo local
 
 ```bash

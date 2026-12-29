@@ -49,7 +49,7 @@ function install_seed(): void
         'gtm_id' => (string)cfg('tracking.gtm_id', ''),
         'meta_pixel_id' => (string)cfg('tracking.meta_pixel_id', ''),
         'quote_intro' => "Gracias por elegirnos. Te compartimos la propuesta para tu proyecto, armada a partir de lo que conversamos.",
-        'quote_conditions' => "Precios expresados en pesos argentinos, sujetos a disponibilidad de stock.\nForma de pago: 50% para reservar el material y 50% contra entrega.\nEntrega o retiro a partir de las 72/96 h de abonado el material.\nLa colocación por nuestros instaladores incluye 10 años de garantía.\nReplanteo en obra sin cargo y sin compromiso.",
+        'quote_conditions' => "Precios expresados en la moneda indicada en cada ítem, sujetos a disponibilidad de stock.\nForma de pago: 50% para reservar el material y 50% contra entrega.\nEntrega o retiro a partir de las 72/96 h de abonado el material.\nLa colocación por nuestros instaladores incluye 10 años de garantía.\nReplanteo en obra sin cargo y sin compromiso.",
     ];
     foreach ($defaults as $k => $v) if (setting($k) === null) setting_set($k, $v);
 

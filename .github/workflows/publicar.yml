@@ -1,0 +1,35 @@
+name: Publicar en Hostinger
+
+# Cada cambio en main se prueba y, si pasa, se publica en Hostinger.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publicar-hostinger
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Probar el sitio y el CRM
+        run: bash .github/scripts/probar.sh
+      - name: Publicar
+        env:
+          HOSTINGER_API_TOKEN: ${{ secrets.HOSTINGER_API_TOKEN }}
+          HOSTINGER_DOMAIN: refined-deepskyblue-newt-45.hostingersite.com
+        run: node .github/scripts/publicar.mjs
