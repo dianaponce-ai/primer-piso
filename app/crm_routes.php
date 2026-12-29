@@ -46,8 +46,10 @@ function crm_dashboard(): void
     $month = date('Y-m-01');
     $kpi = [
         'abiertos_n'  => (int)val("SELECT COUNT(*) FROM quotes WHERE status IN ('enviado','visto','negociacion')"),
-        'abiertos_m'  => (float)val("SELECT COALESCE(SUM(total),0) FROM quotes WHERE status IN ('enviado','visto','negociacion') AND currency = 'ARS'"),
-        'ganado_m'    => (float)val("SELECT COALESCE(SUM(total),0) FROM quotes WHERE status = 'aceptado' AND decided_at >= ? AND currency = 'ARS'", [$month]),
+        'abiertos_m'  => (float)val('SELECT COALESCE(SUM(' . quote_amount_sql('ARS') . "),0) FROM quotes WHERE status IN ('enviado','visto','negociacion')"),
+        'abiertos_usd' => (float)val('SELECT COALESCE(SUM(' . quote_amount_sql('USD') . "),0) FROM quotes WHERE status IN ('enviado','visto','negociacion')"),
+        'ganado_m'    => (float)val('SELECT COALESCE(SUM(' . quote_amount_sql('ARS') . "),0) FROM quotes WHERE status = 'aceptado' AND decided_at >= ?", [$month]),
+        'ganado_usd'  => (float)val('SELECT COALESCE(SUM(' . quote_amount_sql('USD') . "),0) FROM quotes WHERE status = 'aceptado' AND decided_at >= ?", [$month]),
         'ganado_n'    => (int)val("SELECT COUNT(*) FROM quotes WHERE status = 'aceptado' AND decided_at >= ?", [$month]),
         'clientes_mes'=> (int)val('SELECT COUNT(*) FROM clients WHERE created_at >= ?', [$month]),
         'consultas'   => (int)val("SELECT COUNT(*) FROM inquiries WHERE status = 'nueva'"),
@@ -58,7 +60,7 @@ function crm_dashboard(): void
 
     $pipeline = [];
     foreach (['borrador', 'enviado', 'visto', 'negociacion', 'aceptado'] as $s) {
-        $pipeline[$s] = row("SELECT COUNT(*) n, COALESCE(SUM(total),0) m FROM quotes WHERE status = ? AND currency = 'ARS'" . ($s === 'aceptado' ? ' AND decided_at >= ?' : ''), $s === 'aceptado' ? [$s, $month] : [$s]);
+        $pipeline[$s] = row('SELECT COUNT(*) n, COALESCE(SUM(' . quote_amount_sql('ARS') . '),0) m, COALESCE(SUM(' . quote_amount_sql('USD') . '),0) usd FROM quotes WHERE status = ?' . ($s === 'aceptado' ? ' AND decided_at >= ?' : ''), $s === 'aceptado' ? [$s, $month] : [$s]);
     }
     $agenda = rows('SELECT a.*, c.name client_name FROM activities a JOIN clients c ON c.id = a.client_id WHERE a.done_at IS NULL AND a.due_at IS NOT NULL ORDER BY a.due_at LIMIT 8');
     $inquiries = rows("SELECT i.*, c.name client_name, c.type client_type FROM inquiries i JOIN clients c ON c.id = i.client_id WHERE i.status = 'nueva' ORDER BY i.created_at DESC LIMIT 6");
@@ -83,7 +85,8 @@ function crm_clients(): void
     if (isset(CLIENT_TYPES[input('tipo')])) { $where[] = 'c.type = ?'; $p[] = input('tipo'); }
     $list = rows('SELECT c.*,
         (SELECT COUNT(*) FROM quotes q WHERE q.client_id = c.id) quotes_n,
-        (SELECT COALESCE(SUM(total),0) FROM quotes q WHERE q.client_id = c.id AND q.status = \'aceptado\') won,
+        (SELECT COALESCE(SUM(' . quote_amount_sql('ARS', 'q') . '),0) FROM quotes q WHERE q.client_id = c.id AND q.status = \'aceptado\') won,
+        (SELECT COALESCE(SUM(' . quote_amount_sql('USD', 'q') . '),0) FROM quotes q WHERE q.client_id = c.id AND q.status = \'aceptado\') won_usd,
         (SELECT MIN(due_at) FROM activities a WHERE a.client_id = c.id AND a.done_at IS NULL AND a.due_at IS NOT NULL) next_due
         FROM clients c WHERE ' . implode(' AND ', $where) . ' ORDER BY c.updated_at DESC LIMIT 500', $p);
     $counts = [];
@@ -103,8 +106,9 @@ function crm_client(int $id): void
     $inq = rows('SELECT * FROM inquiries WHERE client_id = ? ORDER BY created_at DESC', [$id]);
     correo_schema();
     $mails = rows('SELECT id, subject, created_at, status, test_mode FROM emails WHERE client_id = ? ORDER BY created_at DESC, id DESC LIMIT 8', [$id]);
-    $won = array_sum(array_map(fn($q) => $q['status'] === 'aceptado' && $q['currency'] === 'ARS' ? (float)$q['total'] : 0, $quotes));
-    $open = array_sum(array_map(fn($q) => in_array($q['status'], QUOTE_OPEN, true) && $q['currency'] === 'ARS' ? (float)$q['total'] : 0, $quotes));
+    $sum = fn(array $st, string $cur) => array_sum(array_map(fn($q) => in_array($q['status'], $st, true) ? quote_amount($q, $cur) : 0, $quotes));
+    $won = money_both($sum(['aceptado'], 'ARS'), $sum(['aceptado'], 'USD'));
+    $open = money_both($sum(QUOTE_OPEN, 'ARS'), $sum(QUOTE_OPEN, 'USD'));
     crm_render('client', compact('c', 'quotes', 'pending', 'done', 'inq', 'won', 'open', 'mails') + ['nav' => 'clientes', 'title' => $c['name']]);
 }
 
@@ -257,6 +261,7 @@ function crm_quote_form(?int $id = null): void
                 'unit' => isset(UNITS[$it['unit'] ?? '']) ? $it['unit'] : 'u',
                 'qty' => parse_num($it['qty'] ?? 1),
                 'unit_price' => parse_num($it['unit_price'] ?? 0),
+                'currency' => in_array($it['currency'] ?? '', ['ARS', 'USD'], true) ? $it['currency'] : $d['currency'],
                 'discount_pct' => max(0, min(100, parse_num($it['discount_pct'] ?? 0))),
             ];
         }
@@ -311,7 +316,7 @@ function crm_quote_send(int $id): void
         $html = mail_layout('Presupuesto ' . $q['number'],
             '<p style="white-space:pre-line">' . e($msg) . '</p>'
             . '<p style="margin:28px 0"><a href="' . e($link) . '" style="background:#2e382f;color:#fff;padding:14px 22px;text-decoration:none;display:inline-block">Ver presupuesto</a></p>'
-            . '<p style="color:#7b847e;font-size:13px">Total: ' . e(money($q['total'], $q['currency'])) . ($q['valid_until'] ? ' · Válido hasta ' . e(fecha($q['valid_until'])) : '') . '</p>'
+            . '<p style="color:#7b847e;font-size:13px">Total: ' . e(quote_total($q)) . ($q['valid_until'] ? ' · Válido hasta ' . e(fecha($q['valid_until'])) : '') . '</p>'
             . '<p>' . e($me['name']) . '<br>Primer Piso</p>');
         [$ok, $dest] = correo_send($client, $q, $me, $to, 'Presupuesto ' . $q['number'] . ' · Primer Piso', $msg, null, $html);
         if (!$ok) {

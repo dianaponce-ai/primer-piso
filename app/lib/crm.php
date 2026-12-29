@@ -33,15 +33,96 @@ function quote_token(): string
     return rtrim(strtr(base64_encode(random_bytes(18)), '+/', '-_'), '=');
 }
 
+/** Agrega las columnas de moneda por ítem en instalaciones anteriores a esta función. */
+function moneda_schema(): void
+{
+    if (setting('moneda_item_v1')) return;
+    foreach (['quote_items' => ['currency', 'VARCHAR(3) NULL'], 'quotes' => ['total_alt', 'DECIMAL(14,2) NOT NULL DEFAULT 0']] as $table => [$col, $def]) {
+        $has = function () use ($table, $col): bool {
+            try { q("SELECT $col FROM $table LIMIT 1"); return true; } catch (PDOException $e) { return false; }
+        };
+        if ($has()) continue;
+        try {
+            db()->exec("ALTER TABLE $table ADD COLUMN $col $def");
+        } catch (PDOException $e) {
+            if (!$has()) throw $e; // otra visita pudo agregarla al mismo tiempo
+        }
+    }
+    setting_set('moneda_item_v1', now());
+}
+
+/** Moneda de un ítem. Los ítems anteriores a esta función usan la del presupuesto. */
+function item_currency(array $it, array $q): string
+{
+    return ($it['currency'] ?? '') ?: $q['currency'];
+}
+
+function other_currency(string $cur): string
+{
+    return $cur === 'USD' ? 'ARS' : 'USD';
+}
+
+/**
+ * Totales por moneda: ['ARS' => ['sub', 'disc', 'tax', 'total'], 'USD' => …]. No se convierte entre monedas.
+ * La moneda principal va primero; una moneda sin importe no se incluye, salvo que todo esté en cero.
+ */
+function quote_sums(array $q, array $items): array
+{
+    $sub = [];
+    foreach ($items as $it) {
+        $cur = item_currency($it, $q);
+        $sub[$cur] = ($sub[$cur] ?? 0) + $it['qty'] * $it['unit_price'] * (1 - $it['discount_pct'] / 100);
+    }
+    $out = [];
+    foreach ([$q['currency'], other_currency($q['currency'])] as $cur) {
+        if (round($sub[$cur] ?? 0, 2) == 0) continue;
+        $disc = $sub[$cur] * (float)$q['discount_pct'] / 100;
+        $tax = ($sub[$cur] - $disc) * (float)$q['tax_pct'] / 100;
+        $out[$cur] = ['sub' => $sub[$cur], 'disc' => $disc, 'tax' => $tax, 'total' => $sub[$cur] - $disc + $tax];
+    }
+    return $out ?: [$q['currency'] => ['sub' => 0, 'disc' => 0, 'tax' => 0, 'total' => 0]];
+}
+
+/** Total de un presupuesto en una moneda. */
+function quote_amount(array $q, string $cur): float
+{
+    return (float)($q['currency'] === $cur ? $q['total'] : $q['total_alt']);
+}
+
+/** Lo mismo que quote_amount(), para consultas SQL. */
+function quote_amount_sql(string $cur, string $alias = 'quotes'): string
+{
+    return "CASE WHEN $alias.currency = '$cur' THEN $alias.total ELSE $alias.total_alt END";
+}
+
+/** Total como texto; con dos monedas, "$ 100,00 + US$ 50,00". */
+function quote_total(array $q): string
+{
+    $alt = other_currency($q['currency']);
+    return money($q['total'], $q['currency']) . (quote_amount($q, $alt) != 0 ? ' + ' . money(quote_amount($q, $alt), $alt) : '');
+}
+
+/** Suma en pesos y en dólares, sin mostrar la que está en cero. */
+function money_both(float $ars, float $usd): string
+{
+    if (!$usd) return money($ars);
+    return ($ars ? money($ars) . ' + ' : '') . money($usd, 'USD');
+}
+
 /** Recalcula los totales de un presupuesto a partir de sus ítems. */
 function quote_recalc(int $id): void
 {
     $q = row('SELECT * FROM quotes WHERE id = ?', [$id]);
-    $sub = (float)val('SELECT COALESCE(SUM(qty * unit_price * (1 - discount_pct / 100)), 0) FROM quote_items WHERE quote_id = ?', [$id]);
-    $disc = $sub * ((float)$q['discount_pct'] / 100);
-    $net = $sub - $disc;
-    $tax = $net * ((float)$q['tax_pct'] / 100);
-    update('quotes', $id, ['subtotal' => round($sub, 2), 'total' => round($net + $tax, 2), 'updated_at' => now()]);
+    $sums = quote_sums($q, rows('SELECT * FROM quote_items WHERE quote_id = ?', [$id]));
+    // Si nada quedó en la moneda principal, pasa a serlo la que se usó
+    $cur = array_key_first($sums);
+    update('quotes', $id, [
+        'currency'  => $cur,
+        'subtotal'  => round($sums[$cur]['sub'], 2),
+        'total'     => round($sums[$cur]['total'], 2),
+        'total_alt' => round($sums[other_currency($cur)]['total'] ?? 0, 2),
+        'updated_at' => now(),
+    ]);
 }
 
 function log_activity(int $clientId, string $type, string $body, ?int $quoteId = null, ?string $dueAt = null, ?int $userId = null): int

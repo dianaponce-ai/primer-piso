@@ -27,7 +27,7 @@
         <td data-l="Etapa"><?= stage_badge($c['stage']) ?></td>
         <td data-l="Contacto" class="muted"><?= e($c['email'] ?: $c['phone'] ?: '—') ?></td>
         <td data-l="Presupuestos" class="r"><?= (int)$c['quotes_n'] ?></td>
-        <td data-l="Aceptado" class="r"><?= (float)$c['won'] ? e(money($c['won'])) : '—' ?></td>
+        <td data-l="Aceptado" class="r"><?= (float)$c['won'] || (float)$c['won_usd'] ? e(money_both((float)$c['won'], (float)$c['won_usd'])) : '—' ?></td>
         <td data-l="Próximo paso" class="<?= $c['next_due'] && strtotime($c['next_due']) < strtotime('today') ? 'late-t' : 'muted' ?>"><?= $c['next_due'] ? e(fecha($c['next_due'])) : '—' ?></td>
       </tr>
     <?php endforeach; ?>

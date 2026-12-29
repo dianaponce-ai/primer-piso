@@ -23,6 +23,8 @@ $path = trim(rawurldecode($path), '/');
 require APP . '/site.php';
 require APP . '/crm_routes.php';
 
+if (preg_match('#^(crm|p)(/|$)#', $path)) moneda_schema();
+
 $routes = [
     ''                       => 'site_home',
     'categoria/([a-z-]+)'    => 'site_category',

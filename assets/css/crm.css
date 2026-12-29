@@ -322,6 +322,8 @@ a.kpi:hover { background: var(--papel); }
 .totals { margin-left: auto; width: min(100%, 340px); display: flex; flex-direction: column; margin-top: 12px; }
 .totals > div { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 7px 0; font-variant-numeric: tabular-nums; }
 .totals .tot { border-top: 1px solid var(--tinta); margin-top: 6px; padding-top: 12px; font: 400 20px var(--f-tit); color: var(--tinta); }
+.totals > div > span:last-child { text-align: right; }
+.qd-tot > div > span:last-child, .qd-items td[data-l="Unitario"], .qd-items td.imp { white-space: nowrap; flex-shrink: 0; }
 .tot-in input { width: 90px; text-align: right; border: 1px solid var(--linea-2); border-radius: var(--r); padding: 6px 8px; }
 .q-cond { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--linea); }
 .q-cond p { white-space: pre-line; font-size: 13.5px; }
@@ -339,7 +341,7 @@ a.kpi:hover { background: var(--papel); }
 .newclient { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 8px; }
 .newclient input { border: 1px solid var(--linea-2); border-radius: var(--r); padding: 9px 10px; }
 .items { display: flex; flex-direction: column; }
-.it { display: grid; grid-template-columns: minmax(0, 1fr) 80px 84px 120px 72px 130px 32px; gap: 8px; align-items: start; padding: 10px 0; border-top: 1px solid var(--piedra); position: relative; }
+.it { display: grid; grid-template-columns: minmax(0, 1fr) 72px 80px 74px 116px 64px 136px 32px; gap: 8px; align-items: start; padding: 10px 0; border-top: 1px solid var(--piedra); position: relative; }
 .it-h { border: 0; padding: 0 0 6px; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--suave); font-weight: 500; }
 .it input, .it select { width: 100%; border: 1px solid var(--linea-2); border-radius: var(--r); padding: 8px 9px; background: #fff; min-height: 38px; font-size: 14.5px; }
 .it-d { display: flex; flex-direction: column; gap: 6px; position: relative; }
@@ -496,6 +498,7 @@ a.kpi:hover { background: var(--papel); }
 .qd-rot dd small { display: block; color: var(--suave); font-weight: 400; font-size: 12px; }
 .qd-rot-tot { background: var(--papel); padding-right: 30px !important; }
 .qd-rot-tot dd { font: 400 18px/1.2 var(--f-tit); white-space: nowrap; }
+.qd-rot-tot dd span { display: block; }
 .qd-body { padding: 24px 30px 28px; }
 .qd-items th.n, .qd-items td.n { width: 38px; padding-right: 0; }
 .qd-items td.n { font: 300 19px/1.1 var(--f-tit); color: var(--verde); }

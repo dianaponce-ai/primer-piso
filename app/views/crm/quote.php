@@ -1,8 +1,7 @@
 <?php
 $link = quote_public_url($q);
-$disc = (float)$q['subtotal'] * (float)$q['discount_pct'] / 100;
-$net = (float)$q['subtotal'] - $disc;
-$tax = $net * (float)$q['tax_pct'] / 100;
+$sums = quote_sums($q, $items);
+$multi = count($sums) > 1;
 $open = in_array($q['status'], QUOTE_OPEN, true);
 $back = 'crm/presupuestos/' . $q['id'];
 ?>
@@ -32,7 +31,7 @@ $back = 'crm/presupuestos/' . $q['id'];
       <div><dt>Obra</dt><dd><?= e($q['work_address'] ?: 'A definir') ?></dd></div>
       <div><dt>Emitido</dt><dd><?= e(fecha($q['issue_date'])) ?></dd></div>
       <div><dt>Válido hasta</dt><dd><?= e($q['valid_until'] ? fecha($q['valid_until']) : '—') ?></dd></div>
-      <div class="qd-rot-tot"><dt>Total</dt><dd><?= e(money($q['total'], $q['currency'])) ?></dd></div>
+      <div class="qd-rot-tot"><dt>Total</dt><dd><?php foreach ($sums as $cur => $t): ?><span><?= e(money($t['total'], $cur)) ?></span><?php endforeach; ?></dd></div>
     </dl>
     <div class="qd-body">
     <?php if ($q['intro']): ?><p class="q-intro"><?= nl2br(e($q['intro'])) ?></p><?php endif; ?>
@@ -40,17 +39,19 @@ $back = 'crm/presupuestos/' . $q['id'];
       <thead><tr><th class="n"></th><th>Partida</th><th class="r">Cant.</th><th class="r">Unitario</th><th class="r">Desc.</th><th class="r">Importe</th></tr></thead>
       <tbody>
       <?php foreach ($items as $i => $it): $imp = $it['qty'] * $it['unit_price'] * (1 - $it['discount_pct'] / 100); ?>
-        <tr><td class="n"><?= str_pad((string)($i + 1), 2, '0', STR_PAD_LEFT) ?></td><td><b><?= e($it['description']) ?></b><?php if ($it['detail']): ?><small class="muted"><?= e($it['detail']) ?></small><?php endif; ?></td><td class="r" data-l="Cantidad"><?= e(num($it['qty'])) ?> <?= e(UNITS[$it['unit']] ?? $it['unit']) ?></td><td class="r" data-l="Unitario"><?= e(money($it['unit_price'], $q['currency'])) ?></td><td class="r muted<?= (float)$it['discount_pct'] ? '' : ' sin' ?>" data-l="Descuento"><?= (float)$it['discount_pct'] ? e(num($it['discount_pct'])) . '%' : '—' ?></td><td class="r imp" data-l="Importe"><?= e(money($imp, $q['currency'])) ?></td></tr>
+        <tr><td class="n"><?= str_pad((string)($i + 1), 2, '0', STR_PAD_LEFT) ?></td><td><b><?= e($it['description']) ?></b><?php if ($it['detail']): ?><small class="muted"><?= e($it['detail']) ?></small><?php endif; ?></td><td class="r" data-l="Cantidad"><?= e(num($it['qty'])) ?> <?= e(UNITS[$it['unit']] ?? $it['unit']) ?></td><td class="r" data-l="Unitario"><?= e(money($it['unit_price'], item_currency($it, $q))) ?></td><td class="r muted<?= (float)$it['discount_pct'] ? '' : ' sin' ?>" data-l="Descuento"><?= (float)$it['discount_pct'] ? e(num($it['discount_pct'])) . '%' : '—' ?></td><td class="r imp" data-l="Importe"><?= e(money($imp, item_currency($it, $q))) ?></td></tr>
       <?php endforeach; ?>
       </tbody>
     </table>
     <div class="qd-cierre">
       <?php if ($q['conditions']): ?><div class="q-cond"><span class="lbl">Condiciones</span><p><?= nl2br(e($q['conditions'])) ?></p></div><?php else: ?><div></div><?php endif; ?>
       <div class="totals qd-tot">
-        <div><span>Subtotal</span><span><?= e(money($q['subtotal'], $q['currency'])) ?></span></div>
-        <?php if ((float)$q['discount_pct']): ?><div><span>Bonificación <?= e(num($q['discount_pct'])) ?>%</span><span>−<?= e(money($disc, $q['currency'])) ?></span></div><?php endif; ?>
-        <?php if ((float)$q['tax_pct']): ?><div><span>IVA <?= e(num($q['tax_pct'])) ?>%</span><span><?= e(money($tax, $q['currency'])) ?></span></div><?php endif; ?>
-        <div class="tot"><span>Total</span><span><?= e(money($q['total'], $q['currency'])) ?></span></div>
+        <?php foreach ($sums as $cur => $t): $in = $multi ? ($cur === 'USD' ? ' en dólares' : ' en pesos') : ''; ?>
+        <div><span>Subtotal<?= $in ?></span><span><?= e(money($t['sub'], $cur)) ?></span></div>
+        <?php if ((float)$q['discount_pct'] > 0): ?><div><span>Bonificación <?= e(num($q['discount_pct'])) ?>%</span><span>−<?= e(money($t['disc'], $cur)) ?></span></div><?php endif; ?>
+        <?php if ((float)$q['tax_pct'] > 0): ?><div><span>IVA <?= e(num($q['tax_pct'])) ?>%</span><span><?= e(money($t['tax'], $cur)) ?></span></div><?php endif; ?>
+        <div class="tot"><span>Total<?= $in ?></span><span><?= e(money($t['total'], $cur)) ?></span></div>
+        <?php endforeach; ?>
       </div>
     </div>
     <?php if ($q['internal_notes']): ?><div class="notes"><span class="lbl">Notas internas</span><?= nl2br(e($q['internal_notes'])) ?></div><?php endif; ?>

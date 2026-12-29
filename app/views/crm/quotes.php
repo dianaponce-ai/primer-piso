@@ -11,14 +11,14 @@
   <div class="board">
     <?php foreach (['borrador', 'enviado', 'visto', 'negociacion', 'aceptado', 'rechazado'] as $s): $col = array_filter($list, fn($q) => $q['status'] === $s); ?>
       <section class="board-col" data-status="<?= e($s) ?>">
-        <header><span class="dot st-bg-<?= e($s) ?>"></span><h2><?= e(QUOTE_STATUS[$s]) ?></h2><i><?= count($col) ?></i><b><?= e(money(array_sum(array_map(fn($q) => $q['currency'] === 'ARS' ? (float)$q['total'] : 0, $col)))) ?></b></header>
+        <header><span class="dot st-bg-<?= e($s) ?>"></span><h2><?= e(QUOTE_STATUS[$s]) ?></h2><i><?= count($col) ?></i><b><?= e(money_both(array_sum(array_map(fn($q) => quote_amount($q, 'ARS'), $col)), array_sum(array_map(fn($q) => quote_amount($q, 'USD'), $col)))) ?></b></header>
         <div class="board-list">
           <?php foreach ($col as $q): ?>
             <a class="bcard" href="<?= url('crm/presupuestos/' . $q['id']) ?>" draggable="true" data-id="<?= $q['id'] ?>">
               <span class="bcard-n"><?= e($q['number']) ?></span>
               <b><?= e($q['client_name']) ?></b>
               <small><?= e(mb_strimwidth($q['title'], 0, 60, '…')) ?></small>
-              <span class="bcard-f"><span><?= e(money($q['total'], $q['currency'])) ?></span><span class="muted"><?= e(hace($q['updated_at'])) ?></span></span>
+              <span class="bcard-f"><span><?= e(quote_total($q)) ?></span><span class="muted"><?= e(hace($q['updated_at'])) ?></span></span>
             </a>
           <?php endforeach; ?>
         </div>
@@ -48,7 +48,7 @@
           <td data-l="Estado"><?= status_badge($q['status']) ?></td>
           <td data-l="Emitido" class="muted"><?= e(fecha($q['issue_date'])) ?></td>
           <td data-l="Validez" class="<?= $exp ? 'late-t' : 'muted' ?>"><?= e(fecha($q['valid_until'])) ?></td>
-          <td data-l="Total" class="r"><b><?= e(money($q['total'], $q['currency'])) ?></b></td>
+          <td data-l="Total" class="r"><b><?= e(quote_total($q)) ?></b></td>
         </tr>
       <?php endforeach; ?>
       </tbody>

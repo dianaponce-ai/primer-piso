@@ -199,7 +199,7 @@ function public_quote(string $token): void
             update('clients', (int)$client['id'], ['stage' => $client['stage'] === 'prospecto' ? 'activo' : $client['stage'], 'updated_at' => now()]);
             log_activity((int)$client['id'], 'sistema', 'Presupuesto ' . $q['number'] . ' aceptado online por ' . $nombre, (int)$q['id'], null, null);
             $to = notify_email();
-            if ($to) send_mail($to, 'Presupuesto aceptado · ' . $q['number'], mail_layout('Presupuesto aceptado', '<p>' . e($client['name']) . ' aceptó el presupuesto <b>' . e($q['number']) . '</b> (' . e(money($q['total'], $q['currency'])) . ').</p><p>Firmó como: ' . e($nombre) . '</p>'));
+            if ($to) send_mail($to, 'Presupuesto aceptado · ' . $q['number'], mail_layout('Presupuesto aceptado', '<p>' . e($client['name']) . ' aceptó el presupuesto <b>' . e($q['number']) . '</b> (' . e(quote_total($q)) . ').</p><p>Firmó como: ' . e($nombre) . '</p>'));
             redirect('p/' . $token . '?ok=1');
         }
         redirect('p/' . $token);

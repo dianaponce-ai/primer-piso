@@ -60,21 +60,24 @@
     const items = $('#items');
     const tpl = $('#row-tpl');
     const toNum = v => { v = String(v || '').trim(); if (v.includes(',')) v = v.replace(/\./g, '').replace(',', '.'); return parseFloat(v.replace(/[^0-9.\-]/g, '')) || 0; };
-    const cur = () => ($('#currency')?.value === 'USD' ? 'US$ ' : '$ ');
-    const money = n => cur() + n.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const mainCur = () => ($('#currency')?.value === 'USD' ? 'USD' : 'ARS');
+    const money = (n, cur) => (cur === 'USD' ? 'US$\u00a0' : '$\u00a0') + n.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     let idx = $$('[data-row]', items).length + 100;
 
     const calc = () => {
-      let sub = 0;
+      const sub = { ARS: 0, USD: 0 };
       $$('[data-row]', items).forEach(r => {
         const t = toNum($('[data-qty]', r).value) * toNum($('[data-price]', r).value) * (1 - toNum($('[data-disc]', r).value) / 100);
-        $('[data-tot]', r).textContent = money(t);
-        sub += t;
+        $('[data-tot]', r).textContent = money(t, $('[data-cur]', r).value);
+        sub[$('[data-cur]', r).value] += t;
       });
-      const net = sub * (1 - toNum($('[data-gdisc]').value) / 100);
-      const total = net * (1 + toNum($('[data-tax]').value) / 100);
-      $('[data-sub]').textContent = money(sub);
-      $$('[data-total]').forEach(el => (el.textContent = money(total)));
+      // Cada moneda se suma por separado, sin convertir
+      const k = (1 - toNum($('[data-gdisc]').value) / 100) * (1 + toNum($('[data-tax]').value) / 100);
+      const main = mainCur();
+      const used = [main, main === 'USD' ? 'ARS' : 'USD'].filter(c => Math.round(sub[c] * 100));
+      if (!used.length) used.push(main);
+      $('[data-sub]').textContent = used.map(c => money(sub[c], c)).join(' + ');
+      $$('[data-total]').forEach(el => (el.textContent = used.map(c => money(sub[c] * k, c)).join(' + ')));
     };
 
     const addRow = (d = {}) => {
@@ -84,12 +87,14 @@
       if (d.description) $('[data-ac]', row).value = d.description;
       if (d.detail) $('.it-sub', row).value = d.detail;
       if (d.unit) $('[data-unit]', row).value = d.unit;
+      $('[data-cur]', row).value = mainCur();
       items.append(row);
       $('[data-ac]', row).focus();
       calc();
       return row;
     };
 
+    $('#currency')?.addEventListener('change', () => $$('[data-cur]', items).forEach(s => (s.value = mainCur())));
     form.addEventListener('input', calc);
     form.addEventListener('change', calc);
     $('[data-add]')?.addEventListener('click', () => addRow());
@@ -138,7 +143,7 @@
             inp.value = p.line + ' · ' + p.name;
             $('[data-pid]', row).value = p.id;
             $('[data-unit]', row).value = p.unit;
-            if (+p.price) $('[data-price]', row).value = (+p.price).toString();
+            if (+p.price) { $('[data-price]', row).value = (+p.price).toString(); $('[data-cur]', row).value = p.currency === 'USD' ? 'USD' : 'ARS'; }
             closeAc(); calc();
             $('[data-qty]', row).select();
           });

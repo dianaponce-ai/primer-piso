@@ -60,7 +60,7 @@ function correo_vars(?array $client, ?array $quote, array $me): array
         '{empresa}' => (string)($client['company'] ?? ''),
         '{presupuesto}' => (string)($quote['number'] ?? ''),
         '{obra}' => (string)($quote['title'] ?? ''),
-        '{total}' => $quote ? money($quote['total'], $quote['currency']) : '',
+        '{total}' => $quote ? quote_total($quote) : '',
         '{link}' => $quote ? quote_public_url($quote) : '',
         '{vendedor}' => (string)$me['name'],
         '{showroom}' => $E['direccion'] . ', ' . $E['barrio'],

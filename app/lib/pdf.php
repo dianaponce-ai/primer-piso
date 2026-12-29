@@ -15,10 +15,8 @@ function quote_pdf(array $q): string
     $client = row('SELECT * FROM clients WHERE id = ?', [$q['client_id']]) ?: [];
     $items = rows('SELECT * FROM quote_items WHERE quote_id = ? ORDER BY position, id', [$q['id']]);
     $E = content()['empresa'];
-    $cur = $q['currency'];
-    $disc = (float)$q['subtotal'] * (float)$q['discount_pct'] / 100;
-    $net = (float)$q['subtotal'] - $disc;
-    $tax = $net * (float)$q['tax_pct'] / 100;
+    $sums = quote_sums($q, $items);
+    $multi = count($sums) > 1;
     $site = preg_replace('#^https?://(www\.)?#', '', rtrim((string)cfg('app_url', 'https://primerpiso.ar'), '/'));
     $foot = pdf_txt($E['nombre'] . '  ·  ' . $E['direccion'] . ', ' . $E['barrio'] . '  ·  ' . $E['telefono'] . '  ·  WhatsApp ' . $E['whatsapp_txt'] . '  ·  ' . $E['email']);
     unset($site);
@@ -74,7 +72,7 @@ function quote_pdf(array $q): string
 
     // Rótulo
     $y = $coverH; $h = 21;
-    $cols = [['Cliente', $cname, trim(($client['email'] ?? '') . ((!empty($client['email']) && !empty($client['phone'])) ? '  ·  ' : '') . ($client['phone'] ?? ''))], ['Obra', $q['work_address'] ?: 'A definir', ''], ['Emitido', fecha($q['issue_date']), ''], ['Válido hasta', $q['valid_until'] ? fecha($q['valid_until']) : '-', ''], ['Total', money($q['total'], $cur), '']];
+    $cols = [['Cliente', $cname, trim(($client['email'] ?? '') . ((!empty($client['email']) && !empty($client['phone'])) ? '  ·  ' : '') . ($client['phone'] ?? ''))], ['Obra', $q['work_address'] ?: 'A definir', ''], ['Emitido', fecha($q['issue_date']), ''], ['Válido hasta', $q['valid_until'] ? fecha($q['valid_until']) : '-', ''], ['Total', implode("\n", array_map(fn($c, $t) => money($t['total'], $c), array_keys($sums), $sums)), '']];
     $xs = [0, 54, 94, 121, 148, 210];
     $pdf->SetFillColor(...$paper); $pdf->Rect(148, $y, 62, $h, 'F');
     foreach ($cols as $i => [$lab, $val, $sub]) {
@@ -82,7 +80,7 @@ function quote_pdf(array $q): string
         $pdf->SetXY($x0, $y + 4);
         $pdf->SetFont('Helvetica', '', 6.5); $pdf->SetTextColor(...$soft);
         $pdf->Cell($cwid, 3.5, pdf_txt(mb_strtoupper($lab)), 0, 2);
-        if ($lab === 'Total') { $pdf->SetFont('Helvetica', '', 13); $pdf->SetTextColor(...$ink); $pdf->Cell($R - $x0, 7, pdf_txt($val), 0, 2); }
+        if ($lab === 'Total') { $pdf->SetFont('Helvetica', '', 13); $pdf->SetTextColor(...$ink); $pdf->MultiCell($R - $x0, $multi ? 5.8 : 7, pdf_txt($val), 0, 'L'); }
         else {
             $pdf->SetFont('Helvetica', 'B', 8.6); $pdf->SetTextColor(...$ink);
             $pdf->MultiCell($cwid, 4, pdf_txt($val), 0, 'L');
@@ -107,6 +105,7 @@ function quote_pdf(array $q): string
     };
     $head();
     foreach ($items as $n => $it) {
+        $cur = item_currency($it, $q);
         $imp = $it['qty'] * $it['unit_price'] * (1 - $it['discount_pct'] / 100);
         $pdf->SetFont('Helvetica', 'B', 9.5);
         $need = ceil($pdf->GetStringWidth(pdf_txt($it['description'])) / ($w[1] - 2)) * 5 + ($it['detail'] ? ceil($pdf->GetStringWidth(pdf_txt($it['detail'])) * 0.85 / ($w[1] - 2)) * 4.2 : 0) + 8;
@@ -128,23 +127,32 @@ function quote_pdf(array $q): string
     }
 
     // Cierre: condiciones a la izquierda, totales a la derecha
-    $rows = [['Subtotal', money($q['subtotal'], $cur)]];
-    if ((float)$q['discount_pct']) $rows[] = ['Bonificación ' . num($q['discount_pct']) . '%', '-' . money($disc, $cur)];
-    if ((float)$q['tax_pct']) $rows[] = ['IVA ' . num($q['tax_pct']) . '%', money($tax, $cur)];
-    $boxH = count($rows) * 7.5 + 12;
+    $rows = [];
+    foreach ($sums as $c => $t) {
+        $in = $multi ? ($c === 'USD' ? ' en dólares' : ' en pesos') : '';
+        $rows[] = ['Subtotal' . $in, money($t['sub'], $c), false];
+        if ((float)$q['discount_pct']) $rows[] = ['Bonificación ' . num($q['discount_pct']) . '%', '-' . money($t['disc'], $c), false];
+        if ((float)$q['tax_pct']) $rows[] = ['IVA ' . num($q['tax_pct']) . '%', money($t['tax'], $c), false];
+        $rows[] = ['Total' . $in, money($t['total'], $c), true];
+    }
+    $boxH = array_sum(array_map(fn($r) => $r[2] ? 12 : 7.5, $rows));
     if ($pdf->GetY() + $boxH + 12 > 297 - 26) $pdf->AddPage();
     $yC = $pdf->GetY() + 8; $bx = 130; $bw = $R - $bx;
     $pdf->SetDrawColor(...$line); $pdf->Rect($bx, $yC, $bw, $boxH);
     $yy = $yC;
-    foreach ($rows as [$l, $v]) {
+    foreach ($rows as [$l, $v, $isTotal]) {
+        if ($isTotal) {
+            $pdf->SetFillColor(...$graf); $pdf->Rect($bx, $yy, $bw, 12, 'F');
+            $pdf->SetXY($bx + 4, $yy + 3.8); $pdf->SetFont('Helvetica', '', $multi ? 6 : 6.8); $pdf->SetTextColor(200, 206, 201); $pdf->Cell(20, 4.5, pdf_txt(mb_strtoupper($l)));
+            $pdf->SetXY($bx + 20, $yy + 2.8); $pdf->SetFont('Helvetica', '', $multi ? 12 : 14); $pdf->SetTextColor(255, 255, 255); $pdf->Cell($bw - 24, 6.5, pdf_txt($v), 0, 0, 'R');
+            $yy += 12;
+            continue;
+        }
         $pdf->SetXY($bx + 4, $yy + 1.5); $pdf->SetFont('Helvetica', '', 9); $pdf->SetTextColor(...$txt);
         $pdf->Cell($bw / 2 - 4, 4.5, pdf_txt($l)); $pdf->Cell($bw / 2 - 4, 4.5, pdf_txt($v), 0, 0, 'R');
         $yy += 7.5; $pdf->SetDrawColor(235, 233, 227); $pdf->Line($bx, $yy, $R, $yy);
     }
-    $pdf->SetFillColor(...$graf); $pdf->Rect($bx, $yy, $bw, 12, 'F');
-    $pdf->SetXY($bx + 4, $yy + 3.8); $pdf->SetFont('Helvetica', '', 6.8); $pdf->SetTextColor(200, 206, 201); $pdf->Cell(20, 4.5, 'TOTAL');
-    $pdf->SetXY($bx + 20, $yy + 2.8); $pdf->SetFont('Helvetica', '', 14); $pdf->SetTextColor(255, 255, 255); $pdf->Cell($bw - 24, 6.5, pdf_txt(money($q['total'], $cur)), 0, 0, 'R');
-    $endBox = $yy + 12;
+    $endBox = $yy;
     if ($q['conditions']) {
         $pdf->SetXY($L, $yC);
         $pdf->SetFont('Helvetica', '', 6.5); $pdf->SetTextColor(...$soft);

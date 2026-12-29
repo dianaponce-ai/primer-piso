@@ -70,6 +70,7 @@ CREATE TABLE IF NOT EXISTS quotes (
   tax_pct DECIMAL(5,2) NOT NULL DEFAULT 0,
   subtotal DECIMAL(14,2) NOT NULL DEFAULT 0,
   total DECIMAL(14,2) NOT NULL DEFAULT 0,
+  total_alt DECIMAL(14,2) NOT NULL DEFAULT 0,
   intro TEXT NULL,
   conditions TEXT NULL,
   internal_notes TEXT NULL,
@@ -95,6 +96,7 @@ CREATE TABLE IF NOT EXISTS quote_items (
   unit VARCHAR(10) NOT NULL DEFAULT 'm2',
   qty DECIMAL(12,2) NOT NULL DEFAULT 1,
   unit_price DECIMAL(14,2) NOT NULL DEFAULT 0,
+  currency VARCHAR(3) NULL,
   discount_pct DECIMAL(5,2) NOT NULL DEFAULT 0,
   INDEX (quote_id),
   FOREIGN KEY (quote_id) REFERENCES quotes(id) ON DELETE CASCADE

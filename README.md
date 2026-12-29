@@ -18,7 +18,7 @@ PHP 8.1+ y MySQL (Hostinger compartido). Sin frameworks ni dependencias.
 - Tablero: montos en curso, aceptado del mes, conversión, embudo, agenda del día, consultas nuevas y presupuestos sin respuesta.
 - Clientes: ficha con datos, etapa, historial, pendientes, presupuestos y consultas.
 - Consultas del sitio: bandeja con respuesta por WhatsApp en un clic.
-- Presupuestos: ítems desde el catálogo, bonificación, IVA, pesos o dólares, numeración automática, vista en lista o tablero con arrastre.
+- Presupuestos: ítems desde el catálogo, bonificación, IVA, moneda por ítem (pesos o dólares, con un total por moneda), numeración automática, vista en lista o tablero con arrastre.
 - Envío por email o WhatsApp con link para el cliente (`/p/…`), que puede verlo, imprimirlo como PDF y aceptarlo online. El CRM registra cuándo lo abre y cuándo lo acepta.
 - Seguimientos: agenda con vencidos, hoy y próximos; seguimiento automático a los N días de enviar.
 - Catálogo con precios de referencia, usuarios (administrador y vendedor) y ajustes.

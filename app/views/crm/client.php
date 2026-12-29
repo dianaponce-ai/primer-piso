@@ -80,8 +80,8 @@ $back = 'crm/clientes/' . $c['id'];
   <aside class="client-side">
     <section class="card">
       <dl class="facts">
-        <div><dt>Aceptado</dt><dd class="big"><?= e(money($won)) ?></dd></div>
-        <div><dt>En curso</dt><dd class="big"><?= e(money($open)) ?></dd></div>
+        <div><dt>Aceptado</dt><dd class="big"><?= e($won) ?></dd></div>
+        <div><dt>En curso</dt><dd class="big"><?= e($open) ?></dd></div>
       </dl>
     </section>
     <section class="card">
@@ -101,7 +101,7 @@ $back = 'crm/clientes/' . $c['id'];
       <?php if (!$quotes): ?><p class="empty">Sin presupuestos.</p><?php endif; ?>
       <ul class="qlist">
         <?php foreach ($quotes as $q): ?>
-          <li><a href="<?= url('crm/presupuestos/' . $q['id']) ?>"><div><b><?= e($q['number']) ?></b><small><?= e(mb_strimwidth($q['title'], 0, 42, '…')) ?></small></div><div class="r"><?= status_badge($q['status']) ?><small><?= e(money($q['total'], $q['currency'])) ?></small></div></a></li>
+          <li><a href="<?= url('crm/presupuestos/' . $q['id']) ?>"><div><b><?= e($q['number']) ?></b><small><?= e(mb_strimwidth($q['title'], 0, 42, '…')) ?></small></div><div class="r"><?= status_badge($q['status']) ?><small><?= e(quote_total($q)) ?></small></div></a></li>
         <?php endforeach; ?>
       </ul>
     </section>

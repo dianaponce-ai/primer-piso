@@ -6,6 +6,6 @@
   </section>
   <section class="card"><header class="card-h"><h2>Presupuestos</h2><span class="muted"><?= count($quotes) ?></span></header>
     <?php if (!$quotes): ?><p class="empty">Sin resultados.</p><?php endif; ?>
-    <ul class="qlist"><?php foreach ($quotes as $q): ?><li><a href="<?= url('crm/presupuestos/' . $q['id']) ?>"><div><b><?= e($q['number']) ?></b><small><?= e($q['client_name']) ?> · <?= e(mb_strimwidth($q['title'], 0, 40, '…')) ?></small></div><div class="r"><?= status_badge($q['status']) ?><small><?= e(money($q['total'], $q['currency'])) ?></small></div></a></li><?php endforeach; ?></ul>
+    <ul class="qlist"><?php foreach ($quotes as $q): ?><li><a href="<?= url('crm/presupuestos/' . $q['id']) ?>"><div><b><?= e($q['number']) ?></b><small><?= e($q['client_name']) ?> · <?= e(mb_strimwidth($q['title'], 0, 40, '…')) ?></small></div><div class="r"><?= status_badge($q['status']) ?><small><?= e(quote_total($q)) ?></small></div></a></li><?php endforeach; ?></ul>
   </section>
 </div>

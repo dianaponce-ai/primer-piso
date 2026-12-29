@@ -15,8 +15,8 @@ $maxPipe = max(1, ...array_values(array_map(fn($p) => (float)$p["m"], $pipeline)
 </header>
 
 <section class="kpis">
-  <a class="kpi" href="<?= url('crm/presupuestos') ?>?estado=abiertos"><span>En curso</span><b><?= e(money($kpi['abiertos_m'])) ?></b><small><?= $kpi['abiertos_n'] ?> presupuestos abiertos</small></a>
-  <a class="kpi kpi-g" href="<?= url('crm/presupuestos') ?>?estado=aceptado"><span>Aceptado este mes</span><b><?= e(money($kpi['ganado_m'])) ?></b><small><?= $kpi['ganado_n'] ?> presupuestos</small></a>
+  <a class="kpi" href="<?= url('crm/presupuestos') ?>?estado=abiertos"><span>En curso</span><b><?= e(money($kpi['abiertos_m'])) ?></b><small><?= $kpi['abiertos_usd'] ? e('+ ' . money($kpi['abiertos_usd'], 'USD')) . ' · ' : '' ?><?= $kpi['abiertos_n'] ?> presupuestos abiertos</small></a>
+  <a class="kpi kpi-g" href="<?= url('crm/presupuestos') ?>?estado=aceptado"><span>Aceptado este mes</span><b><?= e(money($kpi['ganado_m'])) ?></b><small><?= $kpi['ganado_usd'] ? e('+ ' . money($kpi['ganado_usd'], 'USD')) . ' · ' : '' ?><?= $kpi['ganado_n'] ?> presupuestos</small></a>
   <div class="kpi"><span>Conversión 90 días</span><b><?= $kpi['conversion'] === null ? '—' : $kpi['conversion'] . '%' ?></b><small>aceptados sobre decididos</small></div>
   <a class="kpi" href="<?= url('crm/consultas') ?>"><span>Consultas nuevas</span><b><?= $kpi['consultas'] ?></b><small><?= $kpi['clientes_mes'] ?> clientes nuevos este mes</small></a>
 </section>
@@ -29,7 +29,7 @@ $maxPipe = max(1, ...array_values(array_map(fn($p) => (float)$p["m"], $pipeline)
         <span class="pipe-l"><?= e(QUOTE_STATUS[$s]) ?><?= $s === 'aceptado' ? ' (mes)' : '' ?></span>
         <span class="pipe-bar"><i class="st-bg-<?= e($s) ?>" style="width:<?= max(2, round((float)$p['m'] / $maxPipe * 100)) ?>%"></i></span>
         <span class="pipe-n"><?= (int)$p['n'] ?></span>
-        <span class="pipe-m"><?= e(money($p['m'])) ?></span>
+        <span class="pipe-m"><?= e(money_both((float)$p['m'], (float)$p['usd'])) ?></span>
       </a>
     <?php endforeach; ?>
   </div>
@@ -70,7 +70,7 @@ $maxPipe = max(1, ...array_values(array_map(fn($p) => (float)$p["m"], $pipeline)
   <table class="tbl">
     <tbody>
     <?php foreach ($stale as $q): ?>
-      <tr><td><a href="<?= url('crm/presupuestos/' . $q['id']) ?>"><b><?= e($q['number']) ?></b></a></td><td><?= e($q['client_name']) ?></td><td><?= status_badge($q['status']) ?></td><td class="r"><?= e(money($q['total'], $q['currency'])) ?></td><td class="r muted"><?= e(hace($q['sent_at'])) ?></td></tr>
+      <tr><td><a href="<?= url('crm/presupuestos/' . $q['id']) ?>"><b><?= e($q['number']) ?></b></a></td><td><?= e($q['client_name']) ?></td><td><?= status_badge($q['status']) ?></td><td class="r"><?= e(quote_total($q)) ?></td><td class="r muted"><?= e(hace($q['sent_at'])) ?></td></tr>
     <?php endforeach; ?>
     </tbody>
   </table>
@@ -84,7 +84,7 @@ $maxPipe = max(1, ...array_values(array_map(fn($p) => (float)$p["m"], $pipeline)
     <thead><tr><th>Número</th><th>Cliente</th><th>Obra</th><th>Estado</th><th class="r">Total</th><th class="r">Movimiento</th></tr></thead>
     <tbody>
     <?php foreach ($recent as $q): ?>
-      <tr onclick="location.href='<?= url('crm/presupuestos/' . $q['id']) ?>'"><td data-l="Número"><b><?= e($q['number']) ?></b></td><td data-l="Cliente"><?= e($q['client_name']) ?></td><td data-l="Obra" class="muted"><?= e(mb_strimwidth($q['title'], 0, 48, '…')) ?></td><td data-l="Estado"><?= status_badge($q['status']) ?></td><td data-l="Total" class="r"><?= e(money($q['total'], $q['currency'])) ?></td><td data-l="Movimiento" class="r muted"><?= e(hace($q['updated_at'])) ?></td></tr>
+      <tr onclick="location.href='<?= url('crm/presupuestos/' . $q['id']) ?>'"><td data-l="Número"><b><?= e($q['number']) ?></b></td><td data-l="Cliente"><?= e($q['client_name']) ?></td><td data-l="Obra" class="muted"><?= e(mb_strimwidth($q['title'], 0, 48, '…')) ?></td><td data-l="Estado"><?= status_badge($q['status']) ?></td><td data-l="Total" class="r"><?= e(quote_total($q)) ?></td><td data-l="Movimiento" class="r muted"><?= e(hace($q['updated_at'])) ?></td></tr>
     <?php endforeach; ?>
     </tbody>
   </table>

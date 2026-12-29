@@ -1,6 +1,6 @@
 <?php
 $v = fn($k) => e($q[$k] ?? '');
-if (!$items) $items = [['description' => '', 'detail' => '', 'unit' => 'm2', 'qty' => 1, 'unit_price' => 0, 'discount_pct' => 0, 'product_id' => null]];
+if (!$items) $items = [['description' => '', 'detail' => '', 'unit' => 'm2', 'qty' => 1, 'unit_price' => 0, 'currency' => $q['currency'] ?? 'ARS', 'discount_pct' => 0, 'product_id' => null]];
 $fmt = fn($n) => rtrim(rtrim(number_format((float)$n, 2, '.', ''), '0'), '.');
 ?>
 <header class="ph">
@@ -30,16 +30,16 @@ $fmt = fn($n) => rtrim(rtrim(number_format((float)$n, 2, '.', ''), '0'), '.');
       <div class="grid3">
         <label class="f"><span>Emisión</span><input type="date" name="issue_date" value="<?= $v('issue_date') ?>"></label>
         <label class="f"><span>Validez</span><input type="date" name="valid_until" value="<?= $v('valid_until') ?>"></label>
-        <label class="f"><span>Moneda</span><select name="currency" id="currency"><option value="ARS" <?= ($q['currency'] ?? '') === 'ARS' ? 'selected' : '' ?>>Pesos</option><option value="USD" <?= ($q['currency'] ?? '') === 'USD' ? 'selected' : '' ?>>Dólares</option></select></label>
+        <label class="f"><span>Moneda general</span><select name="currency" id="currency" title="Al cambiarla se aplica a todos los ítems"><option value="ARS" <?= ($q['currency'] ?? '') === 'ARS' ? 'selected' : '' ?>>Pesos</option><option value="USD" <?= ($q['currency'] ?? '') === 'USD' ? 'selected' : '' ?>>Dólares</option></select></label>
       </div>
     </div>
     <label class="f"><span>Introducción</span><textarea name="intro" rows="2"><?= $v('intro') ?></textarea></label>
   </section>
 
   <section class="card">
-    <header class="card-h"><h2>Ítems</h2><span class="muted small">Escribí para buscar en el catálogo</span></header>
+    <header class="card-h"><h2>Ítems</h2><span class="muted small">Escribí para buscar en el catálogo. Cada ítem puede ir en pesos o en dólares.</span></header>
     <div class="items" id="items">
-      <div class="it it-h" aria-hidden="true"><span>Descripción</span><span>Cant.</span><span>Unidad</span><span>Unitario</span><span>Desc. %</span><span class="r">Importe</span><span></span></div>
+      <div class="it it-h" aria-hidden="true"><span>Descripción</span><span>Cant.</span><span>Unidad</span><span>Moneda</span><span>Unitario</span><span>Desc. %</span><span class="r">Importe</span><span></span></div>
       <?php foreach ($items as $i => $it): ?>
         <div class="it" data-row>
           <div class="it-d">
@@ -49,6 +49,7 @@ $fmt = fn($n) => rtrim(rtrim(number_format((float)$n, 2, '.', ''), '0'), '.');
           </div>
           <input name="items[<?= $i ?>][qty]" value="<?= e($fmt($it['qty'])) ?>" inputmode="decimal" data-qty aria-label="Cantidad">
           <select name="items[<?= $i ?>][unit]" data-unit aria-label="Unidad"><?php foreach (UNITS as $k => $l): ?><option value="<?= e($k) ?>" <?= ($it['unit'] ?? '') === $k ? 'selected' : '' ?>><?= e($l) ?></option><?php endforeach; ?></select>
+          <select name="items[<?= $i ?>][currency]" data-cur aria-label="Moneda"><?php foreach (['ARS' => '$', 'USD' => 'US$'] as $k => $l): ?><option value="<?= $k ?>" <?= item_currency($it, $q) === $k ? 'selected' : '' ?>><?= $l ?></option><?php endforeach; ?></select>
           <input name="items[<?= $i ?>][unit_price]" value="<?= e($fmt($it['unit_price'])) ?>" inputmode="decimal" data-price aria-label="Precio unitario">
           <input name="items[<?= $i ?>][discount_pct]" value="<?= e($fmt($it['discount_pct'])) ?>" inputmode="decimal" data-disc aria-label="Descuento">
           <span class="it-tot r" data-tot>—</span>
@@ -96,6 +97,7 @@ $fmt = fn($n) => rtrim(rtrim(number_format((float)$n, 2, '.', ''), '0'), '.');
     </div>
     <input name="items[__][qty]" value="1" inputmode="decimal" data-qty aria-label="Cantidad">
     <select name="items[__][unit]" data-unit aria-label="Unidad"><?php foreach (UNITS as $k => $l): ?><option value="<?= e($k) ?>"><?= e($l) ?></option><?php endforeach; ?></select>
+    <select name="items[__][currency]" data-cur aria-label="Moneda"><option value="ARS">$</option><option value="USD">US$</option></select>
     <input name="items[__][unit_price]" value="0" inputmode="decimal" data-price aria-label="Precio unitario">
     <input name="items[__][discount_pct]" value="0" inputmode="decimal" data-disc aria-label="Descuento">
     <span class="it-tot r" data-tot>—</span>
