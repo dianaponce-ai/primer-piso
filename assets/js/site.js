@@ -184,6 +184,20 @@
     else if (dp?.open && actual) moverProd(d);
   });
 
+  // Videos: se cargan al tocarlos y suena uno solo a la vez
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-video]');
+    if (!b) return;
+    const v = document.createElement('video');
+    v.className = b.className; v.controls = true; v.playsInline = true;
+    v.poster = $('img', b).src; v.src = b.dataset.video;
+    v.setAttribute('aria-label', b.getAttribute('aria-label').replace('Ver video: ', ''));
+    b.replaceWith(v); v.focus();
+    v.play().catch(() => {});
+    track('video_play', { video: b.dataset.video.split('/').pop() });
+  });
+  document.addEventListener('play', e => $$('video[controls]').forEach(v => { if (v !== e.target && e.target.controls) v.pause(); }), true);
+
   // Filtro de obras
   $$('[data-fil]').forEach(b => b.addEventListener('click', () => {
     $$('[data-fil]').forEach(x => x.setAttribute('aria-pressed', x === b));

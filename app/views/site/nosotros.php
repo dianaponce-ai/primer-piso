@@ -19,4 +19,10 @@
     <ul class="ok"><?php foreach ($c['pilares'] as $p): ?><li><?= icon('check', 20) ?><span><b><?= e($p['t']) ?>.</b> <?= e($p['d']) ?></span></li><?php endforeach; ?></ul>
   </div>
 </section>
+<section class="sec vid-s">
+  <div class="wrap">
+    <header class="sec-h sec-h-row"><div><h2>Conocenos en video</h2></div><div class="sc-nav"><button class="sc-btn sc-prev" type="button" data-mueve="-1" aria-label="Anterior"><?= icon('arrow', 20) ?></button><button class="sc-btn" type="button" data-mueve="1" aria-label="Siguiente"><?= icon('arrow', 20) ?></button></div></header>
+  </div>
+  <?= view('partials/videos', ['videos' => ['equipo', 'deposito', 'deposito-detalle', 'fachada'], 'rotulo' => 'Conocenos en video']) ?>
+</section>
 <?= view('partials/testimonios', ['c' => $c]) ?>

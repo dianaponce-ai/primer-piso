@@ -11,7 +11,7 @@
         <a class="btn btn-line" href="mailto:<?= e($E['email']) ?>?subject=Planos%20para%20cotizar"><?= icon('mail') ?> <?= e($E['email']) ?></a>
       </div>
     </div>
-    <figure class="alta"><img src="<?= e(media($P['img'], 1000)) ?>" alt="Planos y muestras de piso sobre una mesa"></figure>
+    <figure class="alta"><video autoplay muted loop playsinline preload="metadata" poster="<?= e(media('pv-profesionales.webp')) ?>" aria-label="Planos y muestras de piso sobre una mesa"><source src="<?= e(media('pv-profesionales.mp4')) ?>" type="video/mp4"></video></figure>
   </div>
 </section>
 <section class="sec show">

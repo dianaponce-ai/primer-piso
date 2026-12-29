@@ -9,6 +9,12 @@
     </div>
   </div>
 </section>
+<section class="sec vid-s">
+  <div class="wrap">
+    <header class="sec-h sec-h-row"><div><h2>Obras en video</h2></div></header>
+  </div>
+  <?= view('partials/videos', ['videos' => $c['videos_obras'], 'rotulo' => 'Obras en video']) ?>
+</section>
 <section class="sec sec-t0">
   <div class="wrap">
     <div class="masonry" id="galeria" data-fotos>
