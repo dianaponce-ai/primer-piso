@@ -221,6 +221,7 @@ function icon(string $n, int $s = 18): string
 {
     $p = [
         'wa'     => '<path d="M20 11.6a8.3 8.3 0 0 1-12.3 7.3L4 20l1.1-3.6A8.3 8.3 0 1 1 20 11.6Z"/><path d="M9 8.5c0 3.2 2.6 6.5 6 6.5l1.2-1.4-1.8-1-1 .7c-1-.4-2-1.4-2.4-2.4l.7-1-1-1.8L9.3 8.3"/>',
+        'play'   => '<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>',
         'arrow'  => '<path d="M5 12h14M13 6l6 6-6 6"/>',
         'plus'   => '<path d="M12 5v14M5 12h14"/>',
         'search' => '<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>',

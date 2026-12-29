@@ -110,6 +110,13 @@ $total = array_sum(array_map(fn($l) => count($l['items']), $cat));
   </ul>
 </section>
 
+<section class="sec vid-s vid-papel">
+  <div class="wrap">
+    <header class="sec-h sec-h-row"><div><h2>Miralo en video</h2><p class="lead">Materiales, obras y el showroom, en menos de un minuto cada uno.</p></div><div class="sc-nav"><button class="sc-btn sc-prev" type="button" data-mueve="-1" aria-label="Anterior"><?= icon('arrow', 20) ?></button><button class="sc-btn" type="button" data-mueve="1" aria-label="Siguiente"><?= icon('arrow', 20) ?></button></div></header>
+  </div>
+  <?= view('partials/videos', ['videos' => $c['videos_inicio'], 'rotulo' => 'Miralo en video']) ?>
+</section>
+
 <?php $X = $c['escaleras']; ?>
 <section class="cara">
   <figure class="cara-f"><img src="<?= e(media($X['img'], 1400)) ?>" alt="Escalera de madera con baranda de vidrio" loading="lazy"></figure>

@@ -1,4 +1,4 @@
-<?php $S = $c['showroom']; $E = $c['empresa']; $H = $c['hero']; ?>
+<?php $S = $c['showroom']; $E = $c['empresa']; ?>
 <section class="sec fic">
   <div class="wrap dos">
     <div>
@@ -29,7 +29,23 @@
   </div>
 </section>
 <section class="cine">
-  <video muted loop playsinline controls preload="metadata" poster="<?= e(media($H['poster'], 1800)) ?>" aria-label="Recorrido por el showroom"><source src="<?= e(media($H['video'])) ?>" type="video/mp4"></video>
+  <button type="button" class="vid vid-cine" data-video="<?= e(media('pv-showroom.mp4')) ?>" aria-label="Ver video: recorrido por el showroom">
+    <img src="<?= e(media('pv-showroom.webp')) ?>" alt="" loading="lazy">
+    <span class="vid-p"><?= icon('play', 34) ?></span>
+    <span class="vid-d">Recorré el showroom · 0:44</span>
+  </button>
+</section>
+<section class="sec">
+  <div class="wrap">
+    <header class="sec-h"><h2>El showroom por dentro</h2><span class="cota" aria-hidden="true"></span></header>
+    <?= view('partials/fotos', ['fotos' => $c['showroom_fotos'], 'clase' => 'masonry masonry-2']) ?>
+  </div>
+</section>
+<section class="sec vid-s vid-papel">
+  <div class="wrap">
+    <header class="sec-h sec-h-row"><div><h2>Encuentros y charlas</h2><p class="lead">Un encuentro en el showroom para hablar de maderas, parquet y restauración.</p></div></header>
+  </div>
+  <?= view('partials/videos', ['videos' => $c['videos_eventos'], 'rotulo' => 'Encuentros y charlas']) ?>
 </section>
 <section class="map">
   <iframe title="Mapa del showroom" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Av.+del+Libertador+6600,+Nu%C3%B1ez,+CABA&amp;output=embed"></iframe>

@@ -55,3 +55,9 @@ tools/importar-medios.php
 ```
 
 Desarrollado por Nifty Agency.
+
+## Videos y fotos propias
+
+- Los videos están en `assets/media/pv-<clave>.mp4` con su portada `pv-<clave>.webp`, y se listan en `videos` de `app/content.php`. Cada línea del catálogo elige los suyos con `'videos' => [...]` y sus fotos con `'fotos' => [...]`.
+- Formato: H.264 de 720 px de ancho (1280 los horizontales), AAC, con `faststart`. Se cargan recién cuando alguien los toca.
+- Las fotos del showroom son `pp-foto-<número>.webp`, con el número de la foto original (`DSC00<número>.jpg`).

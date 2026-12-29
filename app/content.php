@@ -168,6 +168,72 @@ return [
     ['img' => 'L4stPUfoFAsSn2O4IYDmgGEG93w.webp', 'tipo' => 'exteriores', 'alt' => 'Terraza'],
   ],
 
+  // Videos propios: assets/media/pv-<clave>.mp4 y su portada .webp ('h' = horizontal).
+  'videos' => [
+    'showroom' => ['t' => 'Recorré el showroom', 's' => '0:44', 'h' => true],
+    'recorrido' => ['t' => 'Así es visitarnos', 's' => '0:12'],
+    'fachada' => ['t' => 'Nuestra esquina en Núñez', 's' => '0:12'],
+    'evento' => ['t' => 'Encuentro en el showroom', 's' => '0:21'],
+    'charla-parquet' => ['t' => 'Charla: parquet y restauración', 's' => '0:52'],
+    'charla-madera' => ['t' => 'Charla: cómo trabaja la madera', 's' => '0:19'],
+    'equipo' => ['t' => 'Cómo te acompañamos', 's' => '0:42', 'h' => true],
+    'deposito' => ['t' => 'Nuestro depósito', 's' => '0:26', 'h' => true],
+    'deposito-detalle' => ['t' => 'Preparación de pedidos', 's' => '0:11'],
+    'profesionales' => ['t' => 'Planos y muestras sobre la mesa', 's' => '0:13'],
+    'combinaciones' => ['t' => 'Tres combinaciones de materiales', 's' => '0:41'],
+    'elegir' => ['t' => 'Cómo elegir tu piso', 's' => '0:47'],
+    'obra-roble-eslavonia' => ['t' => 'Piso de roble de Eslavonia', 's' => '0:21'],
+    'obra-escalera' => ['t' => 'Escalera de roble de Eslavonia', 's' => '0:18'],
+    'obra-revestimiento' => ['t' => 'Revestimiento alistonado en pared y cielorraso', 's' => '0:15'],
+    'ingenieria' => ['t' => 'Pisos de ingeniería', 's' => '0:13'],
+    'roble-eslavonia' => ['t' => 'Ingeniería en roble de Eslavonia', 's' => '0:28'],
+    'roble-americano' => ['t' => 'Ingeniería en roble americano', 's' => '0:32'],
+    'spc' => ['t' => 'Pisos SPC', 's' => '0:27'],
+    'pvc' => ['t' => 'Colores de pisos vinílicos', 's' => '0:10'],
+    'espesores-spc' => ['t' => 'Qué capa de uso elegir', 's' => '0:26'],
+    'madera-maciza' => ['t' => 'Pisos de madera maciza', 's' => '0:27'],
+    'lapacho' => ['t' => 'Lapacho: macizo o de ingeniería', 's' => '0:10'],
+    'melaminicos' => ['t' => 'Melamínicos resistentes al agua', 's' => '0:49', 'h' => true],
+    'melaminico-explicado' => ['t' => 'El melamínico, explicado', 's' => '0:30'],
+    'deck-wpc' => ['t' => 'Deck de WPC', 's' => '0:29'],
+    'deck-wpc-explicado' => ['t' => 'Cómo es y cómo se coloca el deck de WPC', 's' => '0:46'],
+    'wpc-exterior' => ['t' => 'Revestimientos de WPC para exterior', 's' => '0:42', 'h' => true],
+    'revestimiento-exterior' => ['t' => 'Detalles y terminaciones', 's' => '0:10'],
+    'revestimiento-explicado' => ['t' => 'Los revestimientos de exterior, explicados', 's' => '0:35'],
+    'pergola' => ['t' => 'De la muestra al resultado', 's' => '0:11'],
+    'revestimiento-interior' => ['t' => 'Revestimientos de interior', 's' => '0:32'],
+  ],
+
+  'videos_inicio' => ['recorrido', 'elegir', 'obra-escalera', 'deck-wpc', 'madera-maciza', 'combinaciones', 'revestimiento-interior', 'obra-roble-eslavonia'],
+  'videos_obras' => ['obra-roble-eslavonia', 'obra-escalera', 'obra-revestimiento'],
+  'videos_eventos' => ['evento', 'charla-parquet', 'charla-madera'],
+
+  // Fotos del showroom (2026)
+  'showroom_fotos' => [
+    ['pp-foto-851.webp', 'Fachada sobre Av. del Libertador'],
+    ['pp-foto-885.webp', 'Recepción'],
+    ['pp-foto-546.webp', 'Pisos de madera en la planta baja'],
+    ['pp-foto-887.webp', 'Mesa de asesoramiento y muestrarios'],
+    ['pp-foto-797.webp', 'Paneles de pisos melamínicos'],
+    ['pp-foto-812.webp', 'Revestimientos y pérgola de WPC'],
+    ['pp-foto-772.webp', 'Asesoramiento en la planta alta'],
+    ['pp-foto-568.webp', 'Panel de piso en espiga con guarda'],
+    ['pp-foto-668.webp', 'Muestrario de decks'],
+    ['pp-foto-707.webp', 'Paneles de revestimiento interior'],
+    ['pp-foto-557.webp', 'Pisos de madera en exhibición'],
+    ['pp-foto-761.webp', 'Comparando muestras con los paneles'],
+    ['pp-foto-734.webp', 'Planos y muestras sobre la mesa'],
+    ['pp-foto-816.webp', 'Pérgola y alistonado de WPC'],
+    ['pp-foto-730.webp', 'Revestimiento interior con luz integrada'],
+    ['pp-foto-798.webp', 'Mesa de trabajo de la planta alta'],
+    ['pp-foto-549.webp', 'Muestras de piso'],
+    ['pp-foto-775.webp', 'Eligiendo el tono'],
+    ['pp-foto-632.webp', 'Muestrario de revestimientos de exterior'],
+    ['pp-foto-807.webp', 'Planta alta'],
+    ['pp-foto-723.webp', 'Combinación de revestimientos'],
+    ['pp-foto-782.webp', 'Asesoramiento personal'],
+  ],
+
   'categorias' => [
 
     'pisos' => [
@@ -179,22 +245,22 @@ return [
       'resumen'=> 'Desde la calidez de la madera maciza hasta la practicidad del vinílico, ofrecemos una amplia variedad de formatos, texturas y terminaciones para cada proyecto.',
       'img'    => 'pp-pisos-hd.webp', 'hero_pos' => '50% 64%',
       'lineas' => [
-        ['id' => 'ingenieria', 'n' => 'Ingeniería prefinished', 'd' => 'Pisos de ingeniería prefinished fabricados con múltiples capas de madera y una capa superior de madera natural. Vienen terminados de fábrica y listos para instalar, combinando la estética de la madera real con gran estabilidad y durabilidad. En una amplia variedad de anchos, largos, texturas y acabados.', 'items' => [
+        ['id' => 'ingenieria', 'videos' => ['roble-eslavonia', 'roble-americano', 'ingenieria'], 'fotos' => [['pp-foto-529.webp', 'Roble americano de ingeniería'], ['pp-foto-542.webp', 'Espesor de una tabla de ingeniería'], ['pp-foto-539.webp', 'Muestrario de pisos de ingeniería'], ['pp-foto-590.webp', 'Paneles de roble en el showroom']], 'n' => 'Ingeniería prefinished', 'd' => 'Pisos de ingeniería prefinished fabricados con múltiples capas de madera y una capa superior de madera natural. Vienen terminados de fábrica y listos para instalar, combinando la estética de la madera real con gran estabilidad y durabilidad. En una amplia variedad de anchos, largos, texturas y acabados.', 'items' => [
           ['Lapacho','Y1eDcQ3aeNoyULYtrpxPoEukU.webp'],['Roble amazónico Tauarí','gIIQwZh6xxhCQNNUV2bgzdab4w.webp'],['Roble americano','jm5yY20lK0Kw5jONa8zMSvI1GY.webp'],['Roble americano blanco','rch8RQ7fwFTiolARmTjrya8o6d4.webp'],['Roble americano Ivory','kyASHnmccdC9fd5VV23hk5OZIZE.webp'],['Roble americano rústico','chjIAcTYYNsZRaaZiK915Omnds.webp'],['Roble americano mate Chevron','ILWz2uKPRZcgWOwuOyfjnzIoII.webp'],['Roble americano mate tabla angosta','1XfVlPdVLsvpkTggD4sygv9Blco.webp'],['Roble americano semi-mate tabla ancha','uGyqIH7HtBsaUqUztvdVlfYNuuA.webp'],['Roble americano semi-mate tabla angosta','YxFUzdAIXRU39kgdAA1XAEyxxIs.webp'],['Roble americano semi-mate XL','yUG3oCOq4gX00ED0OOjfiT8ZKU.webp'],['Roble eslavonia','5nFwvOepMuiyhfE6t4JYRu94M3M.webp'],['Roble eslavonia natural tabla angosta','3MKl58XCYg7KhmdkzN6WJbHIo78.webp'],['Roble eslavonia natural XL','1kh3BpiL7FmBDG6pmDXPTa0Iu8.webp'],['Roble eslavonia tostado tabla angosta','oFS5XLVvyDWmgtEaHmgWnf3oQ8.webp'],['Roble eslavonia tostado XL','bFPXot28hlYW5foxeOYHLge9BVM.webp'],
         ]],
-        ['id' => 'spc', 'n' => 'Vinílicos SPC', 'd' => 'Pisos vinílicos de última generación, con una base mineral de alta resistencia y una capa decorativa que reproduce fielmente la madera natural. Una solución práctica y versátil para renovar cualquier ambiente sin obra, ya que se instalan sobre pisos existentes. Excelente relación entre estética, durabilidad y mantenimiento, para hogares y espacios comerciales.', 'items' => [
+        ['id' => 'spc', 'videos' => ['spc', 'espesores-spc', 'pvc'], 'fotos' => [['pp-foto-606.webp', 'Vinílico con dibujo en espiga'], ['pp-foto-627.webp', 'Veta de un piso vinílico'], ['pp-foto-877.webp', 'Colores de pisos vinílicos'], ['pp-foto-870.webp', 'Muestrario de pisos vinílicos']], 'n' => 'Vinílicos SPC', 'd' => 'Pisos vinílicos de última generación, con una base mineral de alta resistencia y una capa decorativa que reproduce fielmente la madera natural. Una solución práctica y versátil para renovar cualquier ambiente sin obra, ya que se instalan sobre pisos existentes. Excelente relación entre estética, durabilidad y mantenimiento, para hogares y espacios comerciales.', 'items' => [
           ['Chevron Gris','tIZUkjmA0Ux02azLnfcJL2BpII.webp'],['Chevron Milán','taM2zLXYV3fXIcJ9pqvM96yjYE.webp'],['Chevron Oslo','bpasYf8hDIJRV8o35s0gzwQKp5k.webp'],['Chevron París','UEDMMoxvNFrsNuyfnSVr1ziMc3w.webp'],['Chevron París 2','zpoGrlmwl7hxnCQ5AgWm72MzXs.webp'],['Chevron Roble Gris','P4t6UGlEbzsgz15jKFVYT7ZOWvY.webp'],['Gris Amalfi','2JMgpjD9bNdFcwcJX4NUkhznzU.webp'],['Gris Calabria','j7BrEMdobMQlT7T4ol86nJrQmQ.webp'],['Gris Country','k0ElLV0WGLFqJ3VbJKMwFTCbI.webp'],['Gris Nevado','h3RV1A8DhVv6yaBMnpTQ3uJC3I.webp'],['Gris Supreme','W7MidBTfMCUbZX3vXlfGvsOw.webp'],['Habano','2k2Qwqr6P29IGyOzMp45tM1m8E.webp'],['Incienso','5g64aMsQmHxeofI5e6DPeWswkXw.webp'],['Kansas','oT2GoCNaFFSoyo5loBRJ7XWylU.webp'],['Montecarlo','cOynYck2QnilKCUJG0PSACjH8U.webp'],['Nexus','WLozAZXnhED85QewktveLQGd1SQ.webp'],['Nogal','XBVljdqdloKUMtqFPyhemXiUFNg.webp'],['Piedra','B1HksX4OyXu1HBgpXFXk7VMtOhs.webp'],['Positano','xacSbA2NVsf2lZSzhGFCIc2S5o.webp'],['Rustic Gray','0Ip29WPR9NQgSw9uwE0B9T6qE98.webp'],['Roble Golden','H1LrJgK6ddzOv0qq2BG7UlQUvAk.webp'],['Rústico','BHTgM1CEbgFrYx28zKczCs0Nyc.webp'],['Santorini','vc00LbbbYSZW1NsRStzWUFpBXQw.webp'],['Texas','9ZYHCPFJElmHZiBkhvj772pHUBg.webp'],['Toscana','ykYiytiVxR9cRGtBzGjHiWmGY.webp'],['Visón','ohrO0wU7ESrh1wt0TNMKfirQi58.webp'],['Visón Rústico','BKg7026vrFD2NDgdBRtqKQLSw.webp'],
         ]],
-        ['id' => 'maciza', 'n' => 'Madera maciza', 'd' => 'La calidez de la madera natural, para disfrutarla durante muchos años. Elegir madera maciza es elegir un material natural que puede acompañarte durante muchos años. Se puede pulir y renovar varias veces, y adaptar su terminación a tu gusto para que el piso vaya cambiando con vos.', 'items' => [
+        ['id' => 'maciza', 'videos' => ['madera-maciza', 'lapacho'], 'fotos' => [['pp-foto-565.webp', 'Lapacho macizo'], ['pp-foto-575.webp', 'Roble americano macizo'], ['pp-foto-570.webp', 'Roble en espiga'], ['pp-foto-564.webp', 'Detalle de lapacho']], 'n' => 'Madera maciza', 'd' => 'La calidez de la madera natural, para disfrutarla durante muchos años. Elegir madera maciza es elegir un material natural que puede acompañarte durante muchos años. Se puede pulir y renovar varias veces, y adaptar su terminación a tu gusto para que el piso vaya cambiando con vos.', 'items' => [
           ['Lapacho','RJ8Jk5tidya9ZUKhgymYplBJq4.webp'],['Parquet Roble americano','NJJtJ30GGWm31Ww10MeWAYtDd58.webp'],['Unfinished Roble americano','UcRPkyj7VZbLaqctoRMazRkAWcY.webp'],
         ]],
-        ['id' => 'melaminicos-agua', 'n' => 'Melamínicos resistentes al agua', 'd' => 'Diseños que reproducen la textura y apariencia de la madera, combinados con una estructura resistente al uso diario y al agua. Una alternativa versátil, con diferentes formatos y terminaciones para crear ambientes cálidos y contemporáneos.', 'items' => [
+        ['id' => 'melaminicos-agua', 'videos' => ['melaminicos', 'melaminico-explicado'], 'fotos' => [['pp-foto-842.webp', 'Agua sobre un melamínico resistente'], ['pp-foto-847.webp', 'Prueba de agua en el showroom'], ['pp-foto-788.webp', 'Muestras de melamínico']], 'n' => 'Melamínicos resistentes al agua', 'd' => 'Diseños que reproducen la textura y apariencia de la madera, combinados con una estructura resistente al uso diario y al agua. Una alternativa versátil, con diferentes formatos y terminaciones para crear ambientes cálidos y contemporáneos.', 'items' => [
           ['Berlín','mmrQy9Bnx6x7ZqJkx8YHDQnG6M.webp'],['Blanco','0K7LcA4pznDgV2OFkj1dgTNU5U.webp'],['Braun Oak','BHUNd9tlbumNLkyf1YW42hqTc3g.webp'],['Bremen','zF3CGg2hC0NuegFpcvSjToJquL8.webp'],['Colonia','wEKFvp9olOkE6FozFUYHsIYGDk.webp'],['Dakota Ontario','e93IXTdomOG54bix2vI7HpcKgZw.webp'],['Evoke Classic','vKAWBPnvgLpMyISQZNVfVLZuUk.webp'],['Evoke Knot Sunset','3JZP6g49hbr1c1DlY70AjU1ldkg.webp'],['Ferrari Beachlin','rk98F2VNq7WVQOiSI0BgpXA8E.webp'],['Frankfurt','RUOuaRkXC4URP3Jyv0yyRyBhUiM.webp'],['Hamburgo','FZwkoJ6FB44JDf6VeekvlsOw0eQ.webp'],['Incienso','VHPkItYfs06946IEg747XAnC5w.webp'],['Incienso Claro','FqEmb3kNPyipCqjOLhB8n6xy3vU.webp'],['Málaga','vWdmcVquBUCrIqhgIIavjWfBxM.webp'],['Pretzel','qyC4D4b3jvOqMxZE47tiDyKBXg.webp'],['Roble Nancy','1qFqviUlmHK0ih07XVp1WPzD50.webp'],['Roble Roma','qjt7dHcsQPhHn9ZVACctAmPOEQ8.webp'],['Visón','a127i5Yk69vyyFThqQq0CDkTcmY.webp'],
         ]],
         ['id' => 'melaminicos', 'n' => 'Melamínicos tradicionales', 'd' => 'Diseños que reproducen la textura y la apariencia de la madera, combinados con una estructura resistente al uso diario. Una alternativa versátil y accesible, con diferentes formatos y terminaciones para crear ambientes cálidos y contemporáneos.', 'items' => [
           ['Bamboo','d1D9rkQwuE3hcWcASU0ZoYtnps.webp'],['Blanco Océano','fWMT8UujgkntMug7rJt6YBwy2cg.webp'],['Blanco','P3MCQ9Re1T80J1ioncqduwys.webp'],['Gris Rústico','ELpGUFJg1svZL1jf9swu2ppcY40.webp'],['Incienso Pardo','Hl5cWh5wp511G5Y6bFSOjZnqipU.webp'],['Incienso','Paggo5P015vfhQT9WZ7UGxzfhXU.webp'],['Lapacho Brown','HgB3oSDMF07rkJKwJrE038ZrpM.webp'],['Lapacho','ycAYsdsnSBFYDC7acsb9wdRSwaU.webp'],['Nogal','Qs6okd4qCSKKHVriZERce6MpqI.webp'],['Roble americano','CtqosEZckskcDr7oVKoGclzVk.webp'],['Roble premium','YHm0awRraUCYAmbbRGRZjoTAtcg.webp'],['Roble suizo','jO3ohaMb2k0DHjySB9pTgAoWt4U.webp'],['Tamarindo','1hxBb3d1rThwm1A7tXiPvGgJ9iU.webp'],['Viraró','gqTSmPzlRy2HwU65uutXpZryWaI.webp'],
         ]],
-        ['id' => 'escaleras', 'n' => 'Escaleras', 'd' => 'Diseñamos y fabricamos escaleras a medida utilizando los materiales que comercializamos. Desde madera maciza hasta otros pisos de nuestra colección, podemos revestir cada escalón y crear narices personalizadas para lograr una terminación integrada y única.', 'img' => 'pp-escaleras-hd.webp', 'img2' => 'pp-escaleras-voladizo.webp', 'items' => []],
+        ['id' => 'escaleras', 'videos' => ['obra-escalera'], 'n' => 'Escaleras', 'd' => 'Diseñamos y fabricamos escaleras a medida utilizando los materiales que comercializamos. Desde madera maciza hasta otros pisos de nuestra colección, podemos revestir cada escalón y crear narices personalizadas para lograr una terminación integrada y única.', 'img' => 'pp-escaleras-hd.webp', 'img2' => 'pp-escaleras-voladizo.webp', 'items' => []],
         ['id' => 'marqueteria', 'n' => 'Marquetería, filetes y guardas', 'd' => 'Creamos pisos únicos en madera maciza con diseños totalmente personalizados. Desarrollamos cada proyecto junto a arquitectos, diseñadores y constructores para lograr piezas exclusivas que combinan artesanía, diseño y la belleza atemporal de la madera natural.', 'items' => []],
         ['id' => 'terminaciones', 'n' => 'Terminaciones', 'd' => 'Los detalles que completan cada proyecto. La terminación ideal para acompañar tu piso y lograr un resultado prolijo y completo: zócalos y perfiles en distintos materiales y alturas.', 'items' => []],
       ],
@@ -220,13 +286,13 @@ return [
         ['id' => 'deck-madera', 'n' => 'Decks de madera', 'd' => 'Revestimientos para exteriores que combinan estética, resistencia y durabilidad. Ideales para terrazas, balcones, jardines y áreas de piscina, ofrecen una excelente performance frente al sol, la humedad y el uso diario. Destacamos el Lapacho Natural Importado, una de las maderas más nobles y valoradas del mercado.', 'img' => 'mGmXnKxfMQXqmB9mQbkN53qB3Lo.webp', 'items' => [
           ['Lapacho','FU8gPFDT64Ijws0YwZ1mrxOm8Jo.webp'],
         ]],
-        ['id' => 'deck-wpc', 'n' => 'Decks de WPC', 'banner' => 'pp-wpc-muestras.webp', 'd' => 'La estética de la madera con el bajo mantenimiento del WPC. Una opción resistente a la intemperie, estable y pensada para exteriores de uso intensivo, en distintos colores y terminaciones.', 'items' => [
+        ['id' => 'deck-wpc', 'videos' => ['deck-wpc', 'deck-wpc-explicado'], 'fotos' => [['pp-foto-656.webp', 'Colores de deck de WPC'], ['pp-foto-660.webp', 'Muestrario de deck de WPC'], ['pp-foto-639.webp', 'Cantero y deck de WPC'], ['pp-foto-641.webp', 'Deck de WPC en el showroom'], ['pp-foto-653.webp', 'Textura del deck']], 'n' => 'Decks de WPC', 'banner' => 'pp-wpc-muestras.webp', 'd' => 'La estética de la madera con el bajo mantenimiento del WPC. Una opción resistente a la intemperie, estable y pensada para exteriores de uso intensivo, en distintos colores y terminaciones.', 'items' => [
           ['Ébano','Uwer4OWZxuPurZ1k12XFyVvcv3o.webp'],['Fresno nórdico','Z1ShTtCkP47xC5d2FDDlICYlk2A.webp'],['Gris clásico','4dgbhzv9ipIA43SNwHAIGdpqyVQ.webp'],['Gris nevado','KYChZtAguPWYbZtU47bRdKzxzoc.webp'],['Lapacho','GqPzx0QX8HyezcIM6xDLdL6OA8.webp'],['Roble clásico','d7p6qHvm4SkGrjZaLLfzzkPH6k.webp'],['Roble natural','6EArVNVpciX17u1nAsvvaGoX8M.webp'],['Tamarindo','XBc5PraT3YaXptpAkdHvf8hfm5Q.webp'],['Teak','UeP3czb3K1ab0CeHnftJ2Mrw.webp'],['Visón','DW1BkOKjTLjDkw96RhuPckX6HVg.webp'],
         ]],
-        ['id' => 'revestimiento-exterior', 'n' => 'Revestimientos de exterior', 'd' => 'Wall Panel WPC, sidings, machimbres y tirantes estructurales en distintas medidas para fachadas y espacios exteriores. Diseñados para aportar estética, resistencia y bajo mantenimiento, con terminaciones modernas y duraderas para proyectos residenciales y comerciales.', 'items' => [
+        ['id' => 'revestimiento-exterior', 'videos' => ['wpc-exterior', 'revestimiento-explicado', 'revestimiento-exterior'], 'fotos' => [['pp-foto-702.webp', 'Muestrario de revestimientos de exterior'], ['pp-foto-690.webp', 'Perfil de Wall Panel exterior'], ['pp-foto-676.webp', 'Perfil de revestimiento plano'], ['pp-foto-822.webp', 'Wall Panel y vigas en gris ceniza']], 'n' => 'Revestimientos de exterior', 'd' => 'Wall Panel WPC, sidings, machimbres y tirantes estructurales en distintas medidas para fachadas y espacios exteriores. Diseñados para aportar estética, resistencia y bajo mantenimiento, con terminaciones modernas y duraderas para proyectos residenciales y comerciales.', 'items' => [
           ['Ébano','o6JIslOMJnxId99sGgsXE8Z77E.webp'],['Grey Smoke','N2IzYHeO1VXYeXdDbqmbcEl3eGI.webp'],['Gris Ceniza','hfj6IH99Yz6M7xY5whbEqBbU5eQ.webp'],['Lapacho','6OcpwdXsNrMM5xzNwztQLll9Cs.webp'],['Lapacho Negro','8Wk40IDh54BqtfYLdgAlJD7n4s4.webp'],['Maple','48hmxvdvfY7G3MIU7ukelxR0HM.webp'],['Negro','WK9QJhS00Hoi7ZghvgmfmmcQb8o.webp'],['Nevado','1liEuyAfMYGoXrD4zUKuc9oOnQ.webp'],['Tamarindo','8jdyA9v3ZOGjqFr7abrqUqbgYg.webp'],
         ]],
-        ['id' => 'sidings', 'n' => 'Sidings y tirantes', 'd' => 'Perfiles y revestimientos WPC pensados para sumar diseño y presencia a espacios exteriores. Los tirantes aportan profundidad y estructura, ideales para pérgolas, celosías y separadores de ambientes; los sidings, de mayor ancho, dan continuidad visual a fachadas y muros. Ambos son resistentes a la intemperie, de bajo mantenimiento, y logran una terminación moderna y uniforme.', 'items' => [
+        ['id' => 'sidings', 'videos' => ['pergola'], 'fotos' => [['pp-foto-684.webp', 'Siding color roble'], ['pp-foto-832.webp', 'Interior de una viga de WPC'], ['pp-foto-815.webp', 'Pérgola de WPC'], ['pp-foto-686.webp', 'Textura del siding']], 'n' => 'Sidings y tirantes', 'd' => 'Perfiles y revestimientos WPC pensados para sumar diseño y presencia a espacios exteriores. Los tirantes aportan profundidad y estructura, ideales para pérgolas, celosías y separadores de ambientes; los sidings, de mayor ancho, dan continuidad visual a fachadas y muros. Ambos son resistentes a la intemperie, de bajo mantenimiento, y logran una terminación moderna y uniforme.', 'items' => [
           ['Siding ceniza','EZLqpWLeP3kQEmqd8OjzqvPPjE.webp'],['Siding roble','Uua7iGjO5LhPfwLcgfJVt3Zpc.webp'],['Siding tabaco','KbinuQwii4ug6vlL5ygXArVL1Y.webp'],['Tirante 40 mm Negro','qzLf2o4ir7U1UmSC2NPbAq4Q40.webp'],['Tirante 40 mm Roble','I1GutP4c4MDRTAS8qix3XDkcvXc.webp'],['Tirante 40 mm Tabaco','KbIHuCmcDVeGokOZhyM4IUwO1U.webp'],['Tirante 50 mm Negro','HkV58b0DAeI95wRX3zyLaOgag.webp'],['Tirante 50 mm Roble','CePkkeM606Arm7rLUn3nb2tAo.webp'],['Tirante 50 mm Tabaco','eXqzgy0x9Qqqft9VqL6I8pSfSLI.webp'],
         ]],
       ],
@@ -247,7 +313,7 @@ return [
       'img'    => 'VfXCMePPyAtnf9PoFms8tLcKrE.webp',
       'hero'   => 'WuSHew1FZAsMSkpTXNgt5ldVc.webp',
       'lineas' => [
-        ['id' => 'wall-panel', 'n' => 'Wall Panel PVC interior', 'd' => 'Revestimiento decorativo alistonado que aporta textura visual a los ambientes. Ideal para livings, dormitorios, recepciones, oficinas y respaldos de TV, con una estética moderna y bajo mantenimiento.', 'items' => [
+        ['id' => 'wall-panel', 'videos' => ['revestimiento-interior', 'obra-revestimiento'], 'fotos' => [['pp-foto-720.webp', 'Alistonado en tonos madera'], ['pp-foto-711.webp', 'Wall Panel en tonos claros'], ['pp-foto-728.webp', 'Alistonados en el showroom'], ['pp-foto-712.webp', 'Textura de un Wall Panel']], 'n' => 'Wall Panel PVC interior', 'd' => 'Revestimiento decorativo alistonado que aporta textura visual a los ambientes. Ideal para livings, dormitorios, recepciones, oficinas y respaldos de TV, con una estética moderna y bajo mantenimiento.', 'items' => [
           ['Arce','o3vl96FmuJFyuZUj9v0k9EPGLo.webp'],['Claro','qjXV2K0nxdQyayqVFvrH77FLDRo.webp'],['Gris nevado','RihqUFL4not9cdhYLdZUXu8pbVk.webp'],['Max Incienso','zHBkITfpeJjtMXu5tqYZiaafXmo.webp'],['Max Onix','mkSpzho9m9cKEvD3Va739XOQ0o.webp'],['Max Perla','KTlNTZbHQEBCdOaYyewhi7MgaE.webp'],['Max Roble','AknH1DB6zs5379AFlAStxyoec.webp'],['Medio','a9CyEYq4BJ2AeCAnRe0gmgfI5nc.webp'],
         ]],
         ['id' => 'placas-pvc', 'n' => 'Placas PVC', 'd' => 'Placas de PVC para revestir paredes de forma rápida y económica, fáciles de limpiar y resistentes a la humedad. Ideales para renovaciones simples en ambientes residenciales y comerciales.', 'img' => 'pbY5mEaWr9BO34L1X5D45xTYwk.webp', 'items' => [

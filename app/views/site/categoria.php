@@ -53,7 +53,9 @@
     <?php elseif (!empty($l['img'])): ?>
       <figure class="line-img"><img src="<?= e(media($l['img'], 1600)) ?>" alt="<?= e($l['n']) ?>" loading="lazy"></figure>
     <?php endif; ?>
+    <?php if (!empty($l['fotos'])): ?><?= view('partials/fotos', ['fotos' => $l['fotos'], 'clase' => 'fotos']) ?><?php endif; ?>
   </div>
+  <?php if (!empty($l['videos'])): ?><?= view('partials/videos', ['videos' => $l['videos'], 'rotulo' => 'Videos de ' . $l['n']]) ?><?php endif; ?>
 </section>
 <?php endforeach; ?>
 
